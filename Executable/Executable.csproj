@@ -80,13 +80,6 @@
     <Reference Include="System" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Plugin\Plugin.csproj">
-      <Project>{D84B661B-503E-4C22-892B-7499B72C7E04}</Project>
-      <Name>Plugin</Name>
-      <Private>False</Private>
-    </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
     <Compile Include="Main.cs" />
     <Compile Include="UIRoot.cs" />
   </ItemGroup>
@@ -95,5 +88,12 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Plugin\Plugin.csproj">
+      <Project>{d84b661b-503e-4c22-892b-7499b72c7e04}</Project>
+      <Name>Plugin</Name>
+      <Private>False</Private>
+    </ProjectReference>
   </ItemGroup>
 </Project>
