@@ -40,7 +40,7 @@ namespace Poderosa.View {
     /// 
     /// </summary>
     /// <exclude/>
-    public class CharacterDocumentViewer : Control, IPoderosaControl, ISelectionListener, SplitMarkSupport.ISite {
+    public class CharacterDocumentViewer : Control, IPoderosaControl, ISelectionListener {
 
         public const int BORDER = 2; //内側の枠線のサイズ
         internal const int TIMER_INTERVAL = 50; //再描画最適化とキャレット処理を行うタイマーの間隔
@@ -51,7 +51,6 @@ namespace Poderosa.View {
         private readonly List<GLine> _glinePool;
         private bool _requiresPeriodicRedraw;
         private TextSelection _textSelection;
-        private SplitMarkSupport _splitMark;
         private bool _enabled; //ドキュメントがアタッチされていないときを示す 変更するときはEnabledExプロパティで！
 
         private Cursor _documentCursor = Cursors.IBeam;
@@ -78,17 +77,11 @@ namespace Poderosa.View {
             this.DoubleBuffered = true;
             _caret = new Caret();
 
-            _splitMark = new SplitMarkSupport(this, this);
-            Pen p = new Pen(SystemColors.ControlDark);
-            p.DashStyle = System.Drawing.Drawing2D.DashStyle.Dot;
-            _splitMark.Pen = p;
-
             _textSelection = new TextSelection(this);
             _textSelection.AddSelectionListener(this);
 
             _mouseHandlerManager = new MouseHandlerManager();
             _mouseHandlerManager.AddLastHandler(new TextSelectionUIHandler(this));
-            _mouseHandlerManager.AddLastHandler(new SplitMarkUIHandler(_splitMark));
             _mouseHandlerManager.AttachControl(this);
 
             SetStyle(ControlStyles.SupportsTransparentBackColor, true);
@@ -128,7 +121,6 @@ namespace Poderosa.View {
             set {
                 _enabled = value;
                 _VScrollBar.Visible = value; //スクロールバーとは連動
-                _splitMark.Pen.Color = value ? SystemColors.ControlDark : SystemColors.Window; //このBackColorと逆で
                 this.Cursor = GetDocumentCursor(); //Splitter.ISiteを援用
                 this.BackColor = value ? GetRenderProfile().BackColor : SystemColors.ControlDark;
                 this.ImeMode = value ? ImeMode.NoControl : ImeMode.Disable;
@@ -385,7 +377,6 @@ namespace Poderosa.View {
                 _caret.Dispose();
                 if (_timer != null)
                     _timer.Close();
-                _splitMark.Pen.Dispose();
             }
         }
 
@@ -462,8 +453,6 @@ namespace Poderosa.View {
                             DrawUnderLineCaret(g, param, _caret.X, _caret.Y);
                     }
                 }
-                //マークの描画
-                _splitMark.OnPaint(e);
             }
             catch (Exception ex) {
                 if (!_errorRaisedInDrawing) { //この中で一度例外が発生すると繰り返し起こってしまうことがままある。なので初回のみ表示してとりあえず切り抜ける
@@ -706,66 +695,6 @@ namespace Poderosa.View {
             OnMouseWheelCore(e);
         }
 
-
-        //SplitMark関係
-        #region SplitMark.ISite
-        protected override void OnMouseLeave(EventArgs e) {
-            base.OnMouseLeave(e);
-            if (_splitMark.IsSplitMarkVisible)
-                _mouseHandlerManager.EndCapture();
-            _splitMark.ClearMark();
-        }
-
-        public bool CanSplit {
-            get {
-                IContentReplaceableView v = AsControlReplaceableView();
-                return v == null ? false : GetSplittableViewManager().CanSplit(v);
-            }
-        }
-        public int SplitClientWidth {
-            get {
-                return this.ClientSize.Width - (_enabled ? _VScrollBar.Width : 0);
-            }
-        }
-        public int SplitClientHeight {
-            get {
-                return this.ClientSize.Height;
-            }
-        }
-        public void OverrideCursor(Cursor cursor) {
-            this.Cursor = cursor;
-        }
-        public void RevertCursor() {
-            this.Cursor = GetDocumentCursor();
-        }
-
-        public void SplitVertically() {
-            GetSplittableViewManager().SplitVertical(AsControlReplaceableView(), null);
-        }
-        public void SplitHorizontally() {
-            GetSplittableViewManager().SplitHorizontal(AsControlReplaceableView(), null);
-        }
-
-        public SplitMarkSupport SplitMark {
-            get {
-                return _splitMark;
-            }
-        }
-
-        #endregion
-
-        private ISplittableViewManager GetSplittableViewManager() {
-            IContentReplaceableView v = AsControlReplaceableView();
-            if (v == null)
-                return null;
-            else
-                return (ISplittableViewManager)v.ViewManager.GetAdapter(typeof(ISplittableViewManager));
-        }
-        private IContentReplaceableView AsControlReplaceableView() {
-            IContentReplaceableViewSite site = (IContentReplaceableViewSite)this.GetAdapter(typeof(IContentReplaceableViewSite));
-            return site == null ? null : site.CurrentContentReplaceableView;
-        }
-
         #region ISelectionListener
         public void OnSelectionStarted() {
         }
@@ -938,36 +867,4 @@ namespace Poderosa.View {
 
         }
     }
-
-    //スプリットマークのハンドラ
-    internal class SplitMarkUIHandler : DefaultMouseHandler {
-        private SplitMarkSupport _splitMark;
-        public SplitMarkUIHandler(SplitMarkSupport split)
-            : base("splitmark") {
-            _splitMark = split;
-        }
-
-        public override UIHandleResult OnMouseDown(MouseEventArgs args) {
-            return UIHandleResult.Pass;
-        }
-        public override UIHandleResult OnMouseMove(MouseEventArgs args) {
-            bool v = _splitMark.IsSplitMarkVisible;
-            if (v || WindowManagerPlugin.Instance.WindowPreference.OriginalPreference.ViewSplitModifier == Control.ModifierKeys)
-                _splitMark.OnMouseMove(args);
-            //直前にキャプチャーしていたらEndCapture
-            return _splitMark.IsSplitMarkVisible ? UIHandleResult.Capture : v ? UIHandleResult.EndCapture : UIHandleResult.Pass;
-        }
-        public override UIHandleResult OnMouseUp(MouseEventArgs args) {
-            bool visible = _splitMark.IsSplitMarkVisible;
-            if (visible) {
-                //例えば、マーク表示位置から選択したいような場合を考慮し、マーク上で右クリックすると選択が消えるようにする。
-                _splitMark.OnMouseUp(args);
-                return UIHandleResult.EndCapture;
-            }
-            else
-                return UIHandleResult.Pass;
-        }
-    }
-
-
 }
