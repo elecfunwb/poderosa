@@ -1,153 +1,259 @@
-﻿<root>
-  <resheader name="ResMimeType">
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
   </resheader>
-  <resheader name="Version">
-    <value>1.0.0.0</value>
+  <resheader name="version">
+    <value>2.0</value>
   </resheader>
-  <resheader name="Reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=1.0.3102.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <resheader name="Writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=1.0.3102.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Common.OK">
+  <data name="Common.OK" xml:space="preserve">
     <value>OK</value>
   </data>
-  <data name="Common.Cancel">
+  <data name="Common.Cancel" xml:space="preserve">
     <value>Cancel</value>
   </data>
-  <data name="Common.DoNot">
+  <data name="Common.DoNot" xml:space="preserve">
     <value>Don't</value>
   </data>
-  <data name="Common.Do">
+  <data name="Common.Do" xml:space="preserve">
     <value>Do</value>
   </data>
-  <data name="Menu.OpenPipe">
+  <data name="Menu.OpenPipe" xml:space="preserve">
     <value>Open pipe...</value>
   </data>
-  <data name="Command.OpenPipe">
+  <data name="Command.OpenPipe" xml:space="preserve">
     <value>Open pipe</value>
   </data>
-  <data name="Form.OpenPipeDialog.Title">
+  <data name="Form.OpenPipeDialog.Title" xml:space="preserve">
     <value>Open pipe</value>
   </data>
-  <data name="Form.OpenPipeDialog._radioButtonProcess">
+  <data name="Form.OpenPipeDialog._radioButtonProcess" xml:space="preserve">
     <value>Process</value>
   </data>
-  <data name="Form.OpenPipeDialog._radioButtonPipe">
+  <data name="Form.OpenPipeDialog._radioButtonPipe" xml:space="preserve">
     <value>Named pipe</value>
   </data>
-  <data name="Form.OpenPipeDialog._groupBoxProcess">
+  <data name="Form.OpenPipeDialog._groupBoxProcess" xml:space="preserve">
     <value>Process</value>
   </data>
-  <data name="Form.OpenPipeDialog._groupBoxPipe">
+  <data name="Form.OpenPipeDialog._groupBoxPipe" xml:space="preserve">
     <value>Named pipe</value>
   </data>
-  <data name="Form.OpenPipeDialog._labelExePath">
+  <data name="Form.OpenPipeDialog._labelExePath" xml:space="preserve">
     <value>Executable file</value>
   </data>
-  <data name="Form.OpenPipeDialog._labelCommandLineOptions">
+  <data name="Form.OpenPipeDialog._labelCommandLineOptions" xml:space="preserve">
     <value>Options</value>
   </data>
-  <data name="Form.OpenPipeDialog._labelInputPath">
+  <data name="Form.OpenPipeDialog._labelInputPath" xml:space="preserve">
     <value>Path (Input)</value>
   </data>
-  <data name="Form.OpenPipeDialog._labelOutputPath">
+  <data name="Form.OpenPipeDialog._labelOutputPath" xml:space="preserve">
     <value>Path (Output)</value>
   </data>
-  <data name="Form.OpenPipeDialog._checkBoxBidirectinal">
+  <data name="Form.OpenPipeDialog._checkBoxBidirectinal" xml:space="preserve">
     <value>Bidirectional: Above path is used also for output.</value>
   </data>
-  <data name="Form.OpenPipeDialog._buttonEnvironmentVariables">
+  <data name="Form.OpenPipeDialog._buttonEnvironmentVariables" xml:space="preserve">
     <value>Add environment variables...</value>
   </data>
-  <data name="Form.OpenPipeDialog._labelLocalEcho">
+  <data name="Form.OpenPipeDialog._labelLocalEcho" xml:space="preserve">
     <value>Local ech&amp;o</value>
   </data>
-  <data name="Form.OpenPipeDialog._labelNewLine">
+  <data name="Form.OpenPipeDialog._labelNewLine" xml:space="preserve">
     <value>&amp;New Line</value>
   </data>
-  <data name="Form.OpenPipeDialog._labelLogFile">
+  <data name="Form.OpenPipeDialog._labelLogFile" xml:space="preserve">
     <value>Log &amp;File</value>
   </data>
-  <data name="Form.OpenPipeDialog._labelEncoding">
+  <data name="Form.OpenPipeDialog._labelEncoding" xml:space="preserve">
     <value>&amp;Encoding</value>
   </data>
-  <data name="Form.OpenPipeDialog._labelLogType">
+  <data name="Form.OpenPipeDialog._labelLogType" xml:space="preserve">
     <value>&amp;Log type</value>
   </data>
-  <data name="Form.OpenPipeDialog._labelTerminalType">
+  <data name="Form.OpenPipeDialog._labelTerminalType" xml:space="preserve">
     <value>Terminal T&amp;ype</value>
   </data>
-  <data name="Form.OpenPipeDialog._labelAutoExecMacroPath">
+  <data name="Form.OpenPipeDialog._labelAutoExecMacroPath" xml:space="preserve">
     <value>Auto Exec Macro</value>
   </data>
-  <data name="Form.OpenPipeDialog.SelectExeFile.Title">
+  <data name="Form.OpenPipeDialog.SelectExeFile.Title" xml:space="preserve">
     <value>Select executable file</value>
   </data>
-  <data name="Form.OpenPipeDialog.SelectExeFile.ExeFiles">
+  <data name="Form.OpenPipeDialog.SelectExeFile.ExeFiles" xml:space="preserve">
     <value>Executable files</value>
   </data>
-  <data name="Form.OpenPipeDialog.SelectExeFile.AllFiles">
+  <data name="Form.OpenPipeDialog.SelectExeFile.AllFiles" xml:space="preserve">
     <value>All files</value>
   </data>
-  <data name="Form.OpenPipeDialog.Error.NoExePath">
+  <data name="Form.OpenPipeDialog.Error.NoExePath" xml:space="preserve">
     <value>Specify an executable file.</value>
   </data>
-  <data name="Form.OpenPipeDialog.Error.NoOpenMode">
+  <data name="Form.OpenPipeDialog.Error.NoOpenMode" xml:space="preserve">
     <value>Specify open mode (Process or Pipe).</value>
   </data>
-  <data name="Form.OpenPipeDialog.Error.NoInputPath">
+  <data name="Form.OpenPipeDialog.Error.NoInputPath" xml:space="preserve">
     <value>Enter a path (input).</value>
   </data>
-  <data name="Form.OpenPipeDialog.Error.NoOutputPath">
+  <data name="Form.OpenPipeDialog.Error.NoOutputPath" xml:space="preserve">
     <value>Enter a path (output).</value>
   </data>
-  <data name="Form.EditVariableDialog.Title">
+  <data name="Form.EditVariableDialog.Title" xml:space="preserve">
     <value>Variable</value>
   </data>
-  <data name="Form.EditVariableDialog._labelName">
+  <data name="Form.EditVariableDialog._labelName" xml:space="preserve">
     <value>Name</value>
   </data>
-  <data name="Form.EditVariableDialog._labelValue">
+  <data name="Form.EditVariableDialog._labelValue" xml:space="preserve">
     <value>Value</value>
   </data>
-  <data name="Form.EditVariableDialog.Error.NameHasIllegalCharacter">
+  <data name="Form.EditVariableDialog.Error.NameHasIllegalCharacter" xml:space="preserve">
     <value>Variable name has an illegal letter.</value>
   </data>
-  <data name="Form.EditVariableDialog.Error.EnterName">
+  <data name="Form.EditVariableDialog.Error.EnterName" xml:space="preserve">
     <value>Enter a variable name.</value>
   </data>
-  <data name="Form.EditVariableDialog.Error.EnterValue">
+  <data name="Form.EditVariableDialog.Error.EnterValue" xml:space="preserve">
     <value>Enter a value.</value>
   </data>
-  <data name="Form.EnvironmentVariablesDialog.Title">
+  <data name="Form.EnvironmentVariablesDialog.Title" xml:space="preserve">
     <value>Environment variables to add</value>
   </data>
-  <data name="Form.EnvironmentVariablesDialog._columnName">
+  <data name="Form.EnvironmentVariablesDialog._columnName" xml:space="preserve">
     <value>Name</value>
   </data>
-  <data name="Form.EnvironmentVariablesDialog._columnValue">
+  <data name="Form.EnvironmentVariablesDialog._columnValue" xml:space="preserve">
     <value>Value</value>
   </data>
-  <data name="Form.EnvironmentVariablesDialog._labelDescription">
+  <data name="Form.EnvironmentVariablesDialog._labelDescription" xml:space="preserve">
     <value>A text string enclosed by % symbols in a value will be expanded using the corresponding environment variable.</value>
   </data>
-  <data name="Form.EnvironmentVariablesDialog._buttonAdd">
+  <data name="Form.EnvironmentVariablesDialog._buttonAdd" xml:space="preserve">
     <value>&amp;Add...</value>
   </data>
-  <data name="Form.EnvironmentVariablesDialog._buttonEdit">
+  <data name="Form.EnvironmentVariablesDialog._buttonEdit" xml:space="preserve">
     <value>&amp;Edit...</value>
   </data>
-  <data name="Form.EnvironmentVariablesDialog._buttonDelete">
+  <data name="Form.EnvironmentVariablesDialog._buttonDelete" xml:space="preserve">
     <value>&amp;Delete</value>
   </data>
-  <data name="PipeCreator.LaunchingApplicationFailed">
+  <data name="PipeCreator.LaunchingApplicationFailed" xml:space="preserve">
     <value>Could not launch the application.
 See the log file for more information of the error.</value>
   </data>
-  <data name="PipeCreator.OpeningPipeFailed">
+  <data name="PipeCreator.OpeningPipeFailed" xml:space="preserve">
     <value>Could not open the named pipe.
 See the log file for more information of the error.</value>
   </data>

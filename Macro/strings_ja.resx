@@ -1,160 +1,266 @@
-﻿<root>
-  <resheader name="ResMimeType">
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
   </resheader>
-  <resheader name="Version">
-    <value>1.0.0.0</value>
+  <resheader name="version">
+    <value>2.0</value>
   </resheader>
-  <resheader name="Reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=1.0.3102.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <resheader name="Writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=1.0.3102.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Common.OK">
+  <data name="Common.OK" xml:space="preserve">
     <value>OK</value>
   </data>
-  <data name="Common.Cancel">
+  <data name="Common.Cancel" xml:space="preserve">
     <value>キャンセル</value>
   </data>
-  <data name="Menu.Macro">
+  <data name="Menu.Macro" xml:space="preserve">
     <value>マクロ(&amp;M)</value>
   </data>
-  <data name="Menu.MacroList">
+  <data name="Menu.MacroList" xml:space="preserve">
     <value>環境設定(&amp;C)...</value>
   </data>
-  <data name="Menu._menuStopMacro">
+  <data name="Menu._menuStopMacro" xml:space="preserve">
     <value>実行中のマクロの停止(&amp;S)</value>
   </data>
-  <data name="Command.MacroList">
+  <data name="Command.MacroList" xml:space="preserve">
     <value>マクロの設定ダイアログを開く</value>
   </data>
-  <data name="Command.StopMacro">
+  <data name="Command.StopMacro" xml:space="preserve">
     <value>実行中のマクロを強制終了</value>
   </data>
-  <data name="Message.MacroEnv.WidthIsOutOfRange">
+  <data name="Message.MacroEnv.WidthIsOutOfRange" xml:space="preserve">
     <value>幅は1から255までが指定できます。</value>
   </data>
-  <data name="Message.MacroEnv.HeightIsOutOfRange">
+  <data name="Message.MacroEnv.HeightIsOutOfRange" xml:space="preserve">
     <value>高さは1から255までが指定できます。</value>
   </data>
-  <data name="Message.MacroEnv.ShellExecuteError">
+  <data name="Message.MacroEnv.ShellExecuteError" xml:space="preserve">
     <value>ShellExecute:{0} - {1} の実行に失敗しました。</value>
   </data>
-  <data name="Message.MacroEnv.ExecError">
+  <data name="Message.MacroEnv.ExecError" xml:space="preserve">
     <value>{0} の実行に失敗しました。指定したアプリケーションの名前とパスを確認してください。</value>
   </data>
-  <data name="Message.MacroExec.MissingAssemblies">
+  <data name="Message.MacroExec.MissingAssemblies" xml:space="preserve">
     <value>いくつかの必要なアセンブリが見つかりません。</value>
   </data>
-  <data name="Message.MacroExec.FailedToCompileScript">
+  <data name="Message.MacroExec.FailedToCompileScript" xml:space="preserve">
     <value>スクリプトのコンパイルエラーです。
 </value>
   </data>
-  <data name="Message.MacroExec.ExceptionWithoutTraceWindow">
+  <data name="Message.MacroExec.ExceptionWithoutTraceWindow" xml:space="preserve">
     <value>マクロの実行中に例外がスローされました。
 [{0}]
 
 エラーの詳細を見るにはこのマクロの実行中にトレースウィンドウを
 表示するように設定してから、もう一度マクロを実行してください。</value>
   </data>
-  <data name="Message.MacroExec.ExceptionInMacro">
+  <data name="Message.MacroExec.ExceptionInMacro" xml:space="preserve">
     <value>マクロの実行中に例外がスローされました。</value>
   </data>
-  <data name="Form.MacroList._titleHeader">
+  <data name="Form.MacroList._titleHeader" xml:space="preserve">
     <value>タイトル</value>
   </data>
-  <data name="Form.MacroList._pathHeader">
+  <data name="Form.MacroList._pathHeader" xml:space="preserve">
     <value>パス</value>
   </data>
-  <data name="Form.MacroList._shortCutHeader">
+  <data name="Form.MacroList._shortCutHeader" xml:space="preserve">
     <value>ショートカット</value>
   </data>
-  <data name="Form.MacroList._infoHeader">
+  <data name="Form.MacroList._infoHeader" xml:space="preserve">
     <value>情報</value>
   </data>
-  <data name="Form.MacroList._runButton">
+  <data name="Form.MacroList._runButton" xml:space="preserve">
     <value>実行(&amp;E)</value>
   </data>
-  <data name="Form.MacroList._stopButton">
+  <data name="Form.MacroList._stopButton" xml:space="preserve">
     <value>停止(&amp;S)</value>
   </data>
-  <data name="Form.MacroList._propButton">
+  <data name="Form.MacroList._propButton" xml:space="preserve">
     <value>プロパティ...(&amp;P)</value>
   </data>
-  <data name="Form.MacroList._downButton">
+  <data name="Form.MacroList._downButton" xml:space="preserve">
     <value>↓</value>
   </data>
-  <data name="Form.MacroList._upButton">
+  <data name="Form.MacroList._upButton" xml:space="preserve">
     <value>↑</value>
   </data>
-  <data name="Form.MacroList._addButton">
+  <data name="Form.MacroList._addButton" xml:space="preserve">
     <value>新規...(&amp;N)</value>
   </data>
-  <data name="Form.MacroList._deleteButton">
+  <data name="Form.MacroList._deleteButton" xml:space="preserve">
     <value>削除(&amp;R)</value>
   </data>
-  <data name="Form.MacroList._environmentButton">
+  <data name="Form.MacroList._environmentButton" xml:space="preserve">
     <value>環境変数...(&amp;V)</value>
   </data>
-  <data name="Form.MacroList.Text">
+  <data name="Form.MacroList.Text" xml:space="preserve">
     <value>マクロ</value>
   </data>
-  <data name="Caption.MacroList.Trace">
+  <data name="Caption.MacroList.Trace" xml:space="preserve">
     <value>トレース</value>
   </data>
-  <data name="Message.MacroModule.AlreadyRunning">
+  <data name="Message.MacroModule.AlreadyRunning" xml:space="preserve">
     <value>現在別のマクロを実行中です。</value>
   </data>
-  <data name="Message.MacroModule.NoEntryPoint">
+  <data name="Message.MacroModule.NoEntryPoint" xml:space="preserve">
     <value>アセンブリのエントリポイントがみつかりません。</value>
   </data>
-  <data name="Message.MacroModule.UnknownModuleType">
+  <data name="Message.MacroModule.UnknownModuleType" xml:space="preserve">
     <value>マクロの種別が判別できません。</value>
   </data>
-  <data name="Caption.MacroModule.SampleTitleHelloWorld">
+  <data name="Caption.MacroModule.SampleTitleHelloWorld" xml:space="preserve">
     <value>サンプル - Hello World</value>
   </data>
-  <data name="Caption.MacroModule.SampleTitleAutoTelnet">
+  <data name="Caption.MacroModule.SampleTitleAutoTelnet" xml:space="preserve">
     <value>サンプル - Telnet自動ログイン</value>
   </data>
-  <data name="Caption.MacroModule.SampleTitleOpenBashrc">
+  <data name="Caption.MacroModule.SampleTitleOpenBashrc" xml:space="preserve">
     <value>サンプル - ~/.bashrcを開く</value>
   </data>
-  <data name="Message.MacroPlugin.AnotherMacroIsRunningInThisSession">
+  <data name="Message.MacroPlugin.AnotherMacroIsRunningInThisSession" xml:space="preserve">
     <value>このセッションで他のマクロが実行中です。</value>
   </data>
-  <data name="Caption.MacroTrace.Title">
+  <data name="Caption.MacroTrace.Title" xml:space="preserve">
     <value>マクロトレースウィンドウ - </value>
   </data>
-  <data name="Form.ModuleProperty._titleLabel">
+  <data name="Form.ModuleProperty._titleLabel" xml:space="preserve">
     <value>タイトル(&amp;T)</value>
   </data>
-  <data name="Form.ModuleProperty._pathLabel">
+  <data name="Form.ModuleProperty._pathLabel" xml:space="preserve">
     <value>ファイル(&amp;F)</value>
   </data>
-  <data name="Form.ModuleProperty._additionalAssemblyLabel">
+  <data name="Form.ModuleProperty._additionalAssemblyLabel" xml:space="preserve">
     <value>追加のアセンブリ(&amp;A)</value>
   </data>
-  <data name="Form.ModuleProperty._shortcutLabel">
+  <data name="Form.ModuleProperty._shortcutLabel" xml:space="preserve">
     <value>ショートカット(&amp;S)</value>
   </data>
-  <data name="Form.ModuleProperty._debugOption">
+  <data name="Form.ModuleProperty._debugOption" xml:space="preserve">
     <value>このマクロを実行するときトレースウィンドウを開く(&amp;W)</value>
   </data>
-  <data name="Form.ModuleProperty.Text">
+  <data name="Form.ModuleProperty.Text" xml:space="preserve">
     <value>マクロのプロパティ</value>
   </data>
-  <data name="Caption.ModuleProperty.SelectMacroFile">
+  <data name="Caption.ModuleProperty.SelectMacroFile" xml:space="preserve">
     <value>マクロファイルの選択</value>
   </data>
-  <data name="Message.ModuleProperty.FileNotExist">
+  <data name="Message.ModuleProperty.FileNotExist" xml:space="preserve">
     <value>ファイル {0} は存在しません。</value>
   </data>
-  <data name="Message.ModuleProperty.TooLongTitle">
+  <data name="Message.ModuleProperty.TooLongTitle" xml:space="preserve">
     <value>マクロのタイトルは30文字までです。</value>
   </data>
-  <data name="Message.ModuleProperty.DuplicatedKey">
+  <data name="Message.ModuleProperty.DuplicatedKey" xml:space="preserve">
     <value>このキーは \"{0}\" に割り当て済みです。</value>
   </data>
 </root>

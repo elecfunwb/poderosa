@@ -1,107 +1,213 @@
-﻿<root>
-  <resheader name="ResMimeType">
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
   </resheader>
-  <resheader name="Version">
-    <value>1.0.0.0</value>
+  <resheader name="version">
+    <value>2.0</value>
   </resheader>
-  <resheader name="Reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=1.0.3102.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <resheader name="Writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=1.0.3102.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Common.OK">
+  <data name="Common.OK" xml:space="preserve">
     <value>OK</value>
   </data>
-  <data name="Common.Cancel">
+  <data name="Common.Cancel" xml:space="preserve">
     <value>キャンセル</value>
   </data>
-  <data name="Common.Reception">
+  <data name="Common.Reception" xml:space="preserve">
     <value>受信</value>
   </data>
-  <data name="Common.Transmission">
+  <data name="Common.Transmission" xml:space="preserve">
     <value>送信</value>
   </data>
-  <data name="Menu.XZModem">
+  <data name="Menu.XZModem" xml:space="preserve">
     <value>X/ZMODEM(&amp;X)...</value>
   </data>
-  <data name="Command.XZModem">
+  <data name="Command.XZModem" xml:space="preserve">
     <value>X/ZMODEM(&amp;X)による送受信</value>
   </data>
-  <data name="Form.XZModemDialog._okButton">
+  <data name="Form.XZModemDialog._okButton" xml:space="preserve">
     <value>開始</value>
   </data>
-  <data name="Form.XZModemDialog._fileNameLabel">
+  <data name="Form.XZModemDialog._fileNameLabel" xml:space="preserve">
     <value>ファイル名(&amp;F)</value>
   </data>
-  <data name="Form.XZModemDialog._protocolLabel">
+  <data name="Form.XZModemDialog._protocolLabel" xml:space="preserve">
     <value>プロトコル(&amp;P)</value>
   </data>
-  <data name="Form.XZModemDialog._directionLabel">
+  <data name="Form.XZModemDialog._directionLabel" xml:space="preserve">
     <value>送信/受信(&amp;T)</value>
   </data>
-  <data name="Caption.XZModemDialog.Reception">
+  <data name="Caption.XZModemDialog.Reception" xml:space="preserve">
     <value>ホストからの受信</value>
   </data>
-  <data name="Caption.XZModemDialog.Transmission">
+  <data name="Caption.XZModemDialog.Transmission" xml:space="preserve">
     <value>ホストへの送信</value>
   </data>
-  <data name="Caption.XZModemDialog.DialogTitle">
+  <data name="Caption.XZModemDialog.DialogTitle" xml:space="preserve">
     <value>X/ZModem - {0}</value>
   </data>
-  <data name="Caption.XZModemDialog.ReceptionFileSelect">
+  <data name="Caption.XZModemDialog.ReceptionFileSelect" xml:space="preserve">
     <value>保存するファイルの選択</value>
   </data>
-  <data name="Caption.XZModemDialog.TransmissionFileSelect">
+  <data name="Caption.XZModemDialog.TransmissionFileSelect" xml:space="preserve">
     <value>送信するファイルの選択</value>
   </data>
-  <data name="Caption.XZModemDialog.ReceptionProgress">
+  <data name="Caption.XZModemDialog.ReceptionProgress" xml:space="preserve">
     <value>{0} バイト受信...</value>
   </data>
-  <data name="Caption.XZModemDialog.TransmissionProgress">
+  <data name="Caption.XZModemDialog.TransmissionProgress" xml:space="preserve">
     <value>{0} バイト送信, {1}%...</value>
   </data>
-  <data name="Caption.XZModemDialog.InitialPrompt">
+  <data name="Caption.XZModemDialog.InitialPrompt" xml:space="preserve">
     <value>ホスト側で用意ができたら開始してください。</value>
   </data>
-  <data name="Caption.XZModemDialog.Negotiating">
+  <data name="Caption.XZModemDialog.Negotiating" xml:space="preserve">
     <value>通信中...</value>
   </data>
-  <data name="Caption.XZModemDialog.FileMustBeSpecified">
+  <data name="Caption.XZModemDialog.FileMustBeSpecified" xml:space="preserve">
     <value>ファイルを指定してください。</value>
   </data>
-  <data name="Message.XModem.ReceivingTimedOut">
+  <data name="Message.XModem.ReceivingTimedOut" xml:space="preserve">
     <value>受信がタイムアウトしました。</value>
   </data>
-  <data name="Message.XModem.ReceiveComplete">
+  <data name="Message.XModem.ReceiveComplete" xml:space="preserve">
     <value>受信を完了しました。</value>
   </data>
-  <data name="Message.XModem.SendComplete">
+  <data name="Message.XModem.SendComplete" xml:space="preserve">
     <value>送信が完了しました。</value>
   </data>
-  <data name="Message.XModem.NoResponse">
+  <data name="Message.XModem.NoResponse" xml:space="preserve">
     <value>応答がありません。中止します。</value>
   </data>
-  <data name="Message.XModem.CouldNotReceiveCorrectData">
+  <data name="Message.XModem.CouldNotReceiveCorrectData" xml:space="preserve">
     <value>正常なデータを受信できませんでした。中止します。</value>
   </data>
-  <data name="Message.XModem.Cancelled">
+  <data name="Message.XModem.Cancelled" xml:space="preserve">
     <value>ファイル転送はキャンセルされました。</value>
   </data>
-  <data name="Message.ZModem.CRCError">
+  <data name="Message.ZModem.CRCError" xml:space="preserve">
     <value>CRCエラー。</value>
   </data>
-  <data name="Message.ZModem.BufferFull">
+  <data name="Message.ZModem.BufferFull" xml:space="preserve">
     <value>バッファが一杯です。</value>
   </data>
-  <data name="Message.ZModem.InvalidHeader">
+  <data name="Message.ZModem.InvalidHeader" xml:space="preserve">
     <value>不正なヘッダ。</value>
   </data>
-  <data name="Message.ZModem.Aborted">
+  <data name="Message.ZModem.Aborted" xml:space="preserve">
     <value>相手側から中止されました。</value>
   </data>
-  <data name="Message.ZModem.FileSkipped">
+  <data name="Message.ZModem.FileSkipped" xml:space="preserve">
     <value>ファイルがスキップされました。(ファイルがすでに存在しているかもしれません)</value>
   </data>
 </root>

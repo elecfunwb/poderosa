@@ -274,11 +274,11 @@ namespace Poderosa.Preferences {
         /// <param name="folder"><ja>親となるフォルダです。</ja><en>Folder that becomes parents</en></param>
         /// <remarks>
         /// <ja>
-        /// 開発者は、このメソッド内で<paramref name="bulder"/>の各メソッドを呼び出して、
+        /// 開発者は、このメソッド内で<paramref name="builder"/>の各メソッドを呼び出して、
         /// 設定値を登録します。
         /// </ja>
         /// <en>
-        /// The developer calls each method of <paramref name="bulder"/> in this method, and registers a set value. 
+        /// The developer calls each method of <paramref name="builder"/> in this method, and registers a set value. 
         /// </en>
         /// </remarks>
         void InitializePreference(IPreferenceBuilder builder, IPreferenceFolder folder);

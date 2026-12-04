@@ -115,7 +115,7 @@ namespace Poderosa.SerialPort {
         /// <summary>
         /// <ja>デフォルト設定で初期化します。</ja>
         /// <en>Initializes with default values.</en>
-        /// <seealso cref="Poderosa.Macro.ConnectionList.Open"/>
+        /// <seealso href="Poderosa.Macro.ConnectionList.Open"/>
         /// </summary>
         /// <remarks>
         /// <ja>パラメータは次のように初期化されます。</ja>
@@ -131,8 +131,8 @@ namespace Poderosa.SerialPort {
         ///   <item><term><ja>ストップビット</ja><en>Stop Bits</en></term><description><ja>１ビット</ja><en>1 bit</en></description></item>
         ///   <item><term><ja>フローコントロール</ja><en>Flow Control</en></term><description><ja>なし</ja><en>None</en></description></item>
         /// </list>
-        /// <ja>接続を開くには、<see cref="Poderosa.Macro.ConnectionList.Open"/>メソッドの引数としてSerialTerminalParamオブジェクトを渡します。</ja>
-        /// <en>To open a new connection, pass the SerialTerminalParam object to the <see cref="Poderosa.Macro.ConnectionList.Open"/> method.</en>
+        /// <ja>接続を開くには、<see href="Poderosa.Macro.ConnectionList.Open"/>メソッドの引数としてSerialTerminalParamオブジェクトを渡します。</ja>
+        /// <en>To open a new connection, pass the SerialTerminalParam object to the <see href="Poderosa.Macro.ConnectionList.Open"/> method.</en>
         /// </remarks>
         public SerialTerminalSettings() {
             _baudRate = 9600;

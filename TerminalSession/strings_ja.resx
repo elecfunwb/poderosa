@@ -1,339 +1,439 @@
-﻿<root>
-  <resheader name="ResMimeType">
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
   </resheader>
-  <resheader name="Version">
-    <value>1.0.0.0</value>
+  <resheader name="version">
+    <value>2.0</value>
   </resheader>
-  <resheader name="Reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=1.0.3102.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <resheader name="Writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=1.0.3102.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Common.OK">
+  <data name="Common.OK" xml:space="preserve">
     <value>OK</value>
   </data>
-  <data name="Common.Cancel">
+  <data name="Common.Cancel" xml:space="preserve">
     <value>キャンセル</value>
   </data>
-  <data name="Common.DoNot">
+  <data name="Common.DoNot" xml:space="preserve">
     <value>しない</value>
   </data>
-  <data name="Common.Do">
+  <data name="Common.Do" xml:space="preserve">
     <value>する</value>
   </data>
-  <data name="Caption.Disconnected">
+  <data name="Caption.Disconnected" xml:space="preserve">
     <value>(切断)</value>
   </data>
-  <data name="Caption.HowToCancel">
+  <data name="Caption.HowToCancel" xml:space="preserve">
     <value>ESCで中止</value>
   </data>
-  <data name="CommandCategory.Connection">
+  <data name="CommandCategory.Connection" xml:space="preserve">
     <value>接続</value>
   </data>
-  <data name="Command.TelnetSSH">
+  <data name="Command.TelnetSSH" xml:space="preserve">
     <value>Telnet/SSH接続</value>
   </data>
-  <data name="Command.Cygwin">
+  <data name="Command.Cygwin" xml:space="preserve">
     <value>Cygwin接続</value>
   </data>
-  <data name="Command.TerminalReproduce">
+  <data name="Command.TerminalReproduce" xml:space="preserve">
     <value>接続の複製/再接続</value>
   </data>
-  <data name="Form.CygwinLoginDialog._homeDirectoryLabel">
+  <data name="Form.CygwinLoginDialog._homeDirectoryLabel" xml:space="preserve">
     <value>ホームディレクトリ(&amp;H)</value>
   </data>
-  <data name="Form.CygwinLoginDialog._lMessage">
+  <data name="Form.CygwinLoginDialog._lMessage" xml:space="preserve">
     <value>シェルがうまく起動できないときはCygTermをコンパイルしなおしてください。</value>
   </data>
-  <data name="Form.CygwinLoginDialog._advancedOptionCheck">
+  <data name="Form.CygwinLoginDialog._advancedOptionCheck" xml:space="preserve">
     <value>高度な設定(&amp;A)</value>
   </data>
-  <data name="Form.CygwinLoginDialog._shellLabel">
+  <data name="Form.CygwinLoginDialog._shellLabel" xml:space="preserve">
     <value>シェル(&amp;S)</value>
   </data>
-  <data name="Form.CygwinLoginDialog.TextCygwin">
+  <data name="Form.CygwinLoginDialog.TextCygwin" xml:space="preserve">
     <value>cygwinへの接続</value>
   </data>
-  <data name="Form.CygwinLoginDialog.TextSFU">
+  <data name="Form.CygwinLoginDialog.TextSFU" xml:space="preserve">
     <value>SFUへの接続</value>
   </data>
-  <data name="Form.CygwinLoginDialog._logTypeLabel">
+  <data name="Form.CygwinLoginDialog._logTypeLabel" xml:space="preserve">
     <value>ログの種別(&amp;T)</value>
   </data>
-  <data name="Form.CygwinLoginDialog._logFileLabel">
+  <data name="Form.CygwinLoginDialog._logFileLabel" xml:space="preserve">
     <value>ログの保存先(&amp;L)</value>
   </data>
-  <data name="Form.CygwinLoginDialog._encodingLabel">
+  <data name="Form.CygwinLoginDialog._encodingLabel" xml:space="preserve">
     <value>エンコーディング(&amp;E)</value>
   </data>
-  <data name="Form.CygwinLoginDialog._terminalTypeLabel">
+  <data name="Form.CygwinLoginDialog._terminalTypeLabel" xml:space="preserve">
     <value>ターミナル種別(&amp;Y)</value>
   </data>
-  <data name="Form.CygwinLoginDialog._cygwinDirLabel">
+  <data name="Form.CygwinLoginDialog._cygwinDirLabel" xml:space="preserve">
     <value>Cygwinディレクトリ(&amp;D) (オプション)</value>
   </data>
-  <data name="Form.CygwinLoginDialog.SelectCygwinDir">
+  <data name="Form.CygwinLoginDialog.SelectCygwinDir" xml:space="preserve">
     <value>Cygwinディレクトリ選択</value>
   </data>
-  <data name="Form.CygwinLoginDialog._autoExecMacroPathLabel">
+  <data name="Form.CygwinLoginDialog._autoExecMacroPathLabel" xml:space="preserve">
     <value>自動開始マクロ</value>
   </data>
-  <data name="Message.CygwinLoginDialog.EmptyHomeDirectory">
+  <data name="Message.CygwinLoginDialog.EmptyHomeDirectory" xml:space="preserve">
     <value>ホームディレクトリが入力されていません。</value>
   </data>
-  <data name="Message.CygwinLoginDialog.EmptyShell">
+  <data name="Message.CygwinLoginDialog.EmptyShell" xml:space="preserve">
     <value>シェルが入力されていません。</value>
   </data>
-  <data name="Caption.CygwinLoginDialog.ConnectingCygwin">
+  <data name="Caption.CygwinLoginDialog.ConnectingCygwin" xml:space="preserve">
     <value>cygwinへの接続 - 接続中 (Ctrl+Cで中止します)</value>
   </data>
-  <data name="Caption.CygwinLoginDialog.ConnectingSFU">
+  <data name="Caption.CygwinLoginDialog.ConnectingSFU" xml:space="preserve">
     <value>SFUへの接続 - 接続中 (Ctrl+Cで中止します)</value>
   </data>
-  <data name="Message.CygwinLoginDialog.ConnectionError">
+  <data name="Message.CygwinLoginDialog.ConnectionError" xml:space="preserve">
     <value>接続エラー</value>
   </data>
-  <data name="Form.LoginDialog._hostLabel">
+  <data name="Form.LoginDialog._hostLabel" xml:space="preserve">
     <value>ホスト(&amp;H)</value>
   </data>
-  <data name="Form.LoginDialog._portLabel">
+  <data name="Form.LoginDialog._portLabel" xml:space="preserve">
     <value>ポート(&amp;T)</value>
   </data>
-  <data name="Form.LoginDialog._methodLabel">
+  <data name="Form.LoginDialog._methodLabel" xml:space="preserve">
     <value>プロトコル(&amp;R)</value>
   </data>
-  <data name="Form.LoginDialog._sshGroup">
+  <data name="Form.LoginDialog._sshGroup" xml:space="preserve">
     <value>SSHパラメータ</value>
   </data>
-  <data name="Form.LoginDialog._privateKeyLabel">
+  <data name="Form.LoginDialog._privateKeyLabel" xml:space="preserve">
     <value>鍵ファイル(&amp;K)</value>
   </data>
-  <data name="Form.LoginDialog._authenticationLabel">
+  <data name="Form.LoginDialog._authenticationLabel" xml:space="preserve">
     <value>認証方法(&amp;U)</value>
   </data>
-  <data name="Form.LoginDialog._passphraseLabel">
+  <data name="Form.LoginDialog._passphraseLabel" xml:space="preserve">
     <value>パスフレーズ(&amp;P)</value>
   </data>
-  <data name="Form.LoginDialog._usernameLabel">
+  <data name="Form.LoginDialog._usernameLabel" xml:space="preserve">
     <value>アカウント(&amp;A)</value>
   </data>
-  <data name="Form.LoginDialog._terminalGroup">
+  <data name="Form.LoginDialog._terminalGroup" xml:space="preserve">
     <value>ターミナル</value>
   </data>
-  <data name="Form.LoginDialog._localEchoLabel">
+  <data name="Form.LoginDialog._localEchoLabel" xml:space="preserve">
     <value>ローカルエコー(&amp;O)</value>
   </data>
-  <data name="Form.LoginDialog._newLineLabel">
+  <data name="Form.LoginDialog._newLineLabel" xml:space="preserve">
     <value>改行の送信(&amp;N)</value>
   </data>
-  <data name="Form.LoginDialog._logFileLabel">
+  <data name="Form.LoginDialog._logFileLabel" xml:space="preserve">
     <value>ログの保存先(&amp;F)</value>
   </data>
-  <data name="Form.LoginDialog._encodingLabel">
+  <data name="Form.LoginDialog._encodingLabel" xml:space="preserve">
     <value>エンコーディング(&amp;E)</value>
   </data>
-  <data name="Form.LoginDialog._logTypeLabel">
+  <data name="Form.LoginDialog._logTypeLabel" xml:space="preserve">
     <value>ログの種別(&amp;L)</value>
   </data>
-  <data name="Form.LoginDialog._terminalTypeLabel">
+  <data name="Form.LoginDialog._terminalTypeLabel" xml:space="preserve">
     <value>種類(&amp;Y)</value>
   </data>
-  <data name="Form.LoginDialog._autoExecMacroPathLabel">
+  <data name="Form.LoginDialog._autoExecMacroPathLabel" xml:space="preserve">
     <value>自動開始マクロ</value>
   </data>
-  <data name="Form.LoginDialog._telnetNewLine">
+  <data name="Form.LoginDialog._telnetNewLine" xml:space="preserve">
     <value>Telnet
 New Line</value>
   </data>
-  <data name="Form.LoginDialog.Text">
+  <data name="Form.LoginDialog.Text" xml:space="preserve">
     <value>新規接続</value>
   </data>
-  <data name="Form.LoginDialog.Title">
+  <data name="Form.LoginDialog.Title" xml:space="preserve">
     <value>新規セッション</value>
   </data>
-  <data name="Form.LoginDialog._useX11ForwardingCheckBox">
+  <data name="Form.LoginDialog._useX11ForwardingCheckBox" xml:space="preserve">
     <value>X11フォワーディングを使用</value>
   </data>
-  <data name="Form.LoginDialog._x11DisplayLabel">
+  <data name="Form.LoginDialog._x11DisplayLabel" xml:space="preserve">
     <value>ディスプレイ番号</value>
   </data>
-  <data name="Form.LoginDialog._x11DisplayNote">
+  <data name="Form.LoginDialog._x11DisplayNote" xml:space="preserve">
     <value>(ローカルXサーバ)</value>
   </data>
-  <data name="Form.LoginDialog._x11DisplayText_ToolTip">
+  <data name="Form.LoginDialog._x11DisplayText_ToolTip" xml:space="preserve">
     <value>ローカルのXサーバのディスプレイ番号です。</value>
   </data>
-  <data name="Form.LoginDialog._x11ScreenLabel">
+  <data name="Form.LoginDialog._x11ScreenLabel" xml:space="preserve">
     <value>スクリーン番号</value>
   </data>
-  <data name="Form.LoginDialog._x11ScreenText_ToolTip">
+  <data name="Form.LoginDialog._x11ScreenText_ToolTip" xml:space="preserve">
     <value>X11フォワーディングで使用するスクリーン番号です。</value>
   </data>
-  <data name="Form.LoginDialog._x11NeedAuthCheckBox">
+  <data name="Form.LoginDialog._x11NeedAuthCheckBox" xml:space="preserve">
     <value>Xサーバは認証が必要</value>
   </data>
-  <data name="Form.LoginDialog._x11XauthorityLabel">
+  <data name="Form.LoginDialog._x11XauthorityLabel" xml:space="preserve">
     <value>.Xauthorityファイル</value>
   </data>
-  <data name="Form.LoginDialog._x11UseCygwinDomainSocketCheckBox">
+  <data name="Form.LoginDialog._x11UseCygwinDomainSocketCheckBox" xml:space="preserve">
     <value>CygwinのUnixドメインソケットを使用</value>
   </data>
-  <data name="Form.LoginDialog._x11CygwinX11UnixFolderLabel">
+  <data name="Form.LoginDialog._x11CygwinX11UnixFolderLabel" xml:space="preserve">
     <value>.X11-unixフォルダ</value>
   </data>
-  <data name="Form.LoginDialog._x11CygwinX11UnixFolderExampleLabel">
+  <data name="Form.LoginDialog._x11CygwinX11UnixFolderExampleLabel" xml:space="preserve">
     <value>例 C:\Cygwin\tmp\.X11-unix</value>
   </data>
-  <data name="Form.LoginDialog._useAgentForwardingCheckBox">
+  <data name="Form.LoginDialog._useAgentForwardingCheckBox" xml:space="preserve">
     <value>エージェントフォワーディングを使用 (SSH2のみ)</value>
   </data>
-  <data name="Form.LoginDialog._agentForwardingConfigButton">
+  <data name="Form.LoginDialog._agentForwardingConfigButton" xml:space="preserve">
     <value>秘密鍵の設定...</value>
   </data>
-  <data name="Message.LoginDialog.InvalidPort">
+  <data name="Message.LoginDialog.InvalidPort" xml:space="preserve">
     <value>ポートの指定 {0} は正しくありません。</value>
   </data>
-  <data name="Caption.LoginDialog.SelectXauthorityFile">
+  <data name="Caption.LoginDialog.SelectXauthorityFile" xml:space="preserve">
     <value>.Xauthorityファイルの選択</value>
   </data>
-  <data name="Caption.LoginDialog.Connecting">
+  <data name="Caption.LoginDialog.Connecting" xml:space="preserve">
     <value>新規接続 - 接続中 (Ctrl+Cで中止します)</value>
   </data>
-  <data name="Message.LoginDialog.HostIsEmpty">
+  <data name="Message.LoginDialog.HostIsEmpty" xml:space="preserve">
     <value>ホスト名が入力されていません。</value>
   </data>
-  <data name="Message.LoginDialog.KeyFileNotExist">
+  <data name="Message.LoginDialog.KeyFileNotExist" xml:space="preserve">
     <value>秘密鍵ファイルが存在しません。</value>
   </data>
-  <data name="Message.LoginDialog.ProtocolVersionIsNotSpecified">
+  <data name="Message.LoginDialog.ProtocolVersionIsNotSpecified" xml:space="preserve">
     <value>プロトコルバージョンが指定されていません。</value>
   </data>
-  <data name="Message.LoginDialog.PrivateKeyFileIsNotSpecified">
+  <data name="Message.LoginDialog.PrivateKeyFileIsNotSpecified" xml:space="preserve">
     <value>鍵ファイルが指定されていません。</value>
   </data>
-  <data name="Message.LoginDialog.X11DisplayIsNotEntered">
+  <data name="Message.LoginDialog.X11DisplayIsNotEntered" xml:space="preserve">
     <value>X11ディスプレイ番号が入力されていません。</value>
   </data>
-  <data name="Message.LoginDialog.InvalidX11Display">
+  <data name="Message.LoginDialog.InvalidX11Display" xml:space="preserve">
     <value>X11ディスプレイ番号が正しくありません。</value>
   </data>
-  <data name="Message.LoginDialog.X11ScreenIsNotEntered">
+  <data name="Message.LoginDialog.X11ScreenIsNotEntered" xml:space="preserve">
     <value>X11スクリーン番号が入力されていません。</value>
   </data>
-  <data name="Message.LoginDialog.InvalidX11Screen">
+  <data name="Message.LoginDialog.InvalidX11Screen" xml:space="preserve">
     <value>X11スクリーン番号が正しくありません。</value>
   </data>
-  <data name="Message.LoginDialog.XauthorityFileIsNotSpecified">
+  <data name="Message.LoginDialog.XauthorityFileIsNotSpecified" xml:space="preserve">
     <value>.Xauthorityファイルが指定されていません。</value>
   </data>
-  <data name="Message.LoginDialog.X11UnixFolderIsNotSpecified">
+  <data name="Message.LoginDialog.X11UnixFolderIsNotSpecified" xml:space="preserve">
     <value>.X11-unixフォルダが指定されていません。</value>
   </data>
-  <data name="Caption.LoginDialog.ConnectionError">
+  <data name="Caption.LoginDialog.ConnectionError" xml:space="preserve">
     <value>接続エラー</value>
   </data>
-  <data name="Form.SSHShortcutLoginDialog._privateKeyLabel">
+  <data name="Form.SSHShortcutLoginDialog._privateKeyLabel" xml:space="preserve">
     <value>秘密鍵(&amp;K)</value>
   </data>
-  <data name="Form.SSHShortcutLoginDialog._passphraseLabel">
+  <data name="Form.SSHShortcutLoginDialog._passphraseLabel" xml:space="preserve">
     <value>パスフレーズ(&amp;P)</value>
   </data>
-  <data name="Form.SSHShortcutLoginDialog._logFileLabel">
+  <data name="Form.SSHShortcutLoginDialog._logFileLabel" xml:space="preserve">
     <value>ログの保存先(&amp;F)</value>
   </data>
-  <data name="Form.SSHShortcutLoginDialog._hostLabel">
+  <data name="Form.SSHShortcutLoginDialog._hostLabel" xml:space="preserve">
     <value>ホスト</value>
   </data>
-  <data name="Form.SSHShortcutLoginDialog._methodLabel">
+  <data name="Form.SSHShortcutLoginDialog._methodLabel" xml:space="preserve">
     <value>接続</value>
   </data>
-  <data name="Form.SSHShortcutLoginDialog._accountLabel">
+  <data name="Form.SSHShortcutLoginDialog._accountLabel" xml:space="preserve">
     <value>アカウント</value>
   </data>
-  <data name="Form.SSHShortcutLoginDialog._authenticationTypeLabel">
+  <data name="Form.SSHShortcutLoginDialog._authenticationTypeLabel" xml:space="preserve">
     <value>認証方法</value>
   </data>
-  <data name="Form.SSHShortcutLoginDialog._encodingLabel">
+  <data name="Form.SSHShortcutLoginDialog._encodingLabel" xml:space="preserve">
     <value>エンコーディング</value>
   </data>
-  <data name="Form.SSHShortcutLoginDialog._logTypeLabel">
+  <data name="Form.SSHShortcutLoginDialog._logTypeLabel" xml:space="preserve">
     <value>ログの種別(&amp;L)</value>
   </data>
-  <data name="Form.SSHShortcutLoginDialog._autoExecMacroPathLabel">
+  <data name="Form.SSHShortcutLoginDialog._autoExecMacroPathLabel" xml:space="preserve">
     <value>自動開始マクロ</value>
   </data>
-  <data name="Form.SSHShortcutLoginDialog.Text">
+  <data name="Form.SSHShortcutLoginDialog.Text" xml:space="preserve">
     <value>SSH ログイン</value>
   </data>
-  <data name="Caption.SSHShortcutLoginDialog.NotStandardPort">
+  <data name="Caption.SSHShortcutLoginDialog.NotStandardPort" xml:space="preserve">
     <value>(ポート{0})</value>
   </data>
-  <data name="Caption.SSHShortcutLoginDialog.Connecting">
+  <data name="Caption.SSHShortcutLoginDialog.Connecting" xml:space="preserve">
     <value>SSH ログイン - 接続中 (Ctrl+Cで中止します)</value>
   </data>
-  <data name="Message.SSHShortcutLoginDialog.ConnectionError">
+  <data name="Message.SSHShortcutLoginDialog.ConnectionError" xml:space="preserve">
     <value>接続エラー</value>
   </data>
-  <data name="Message.SSHShortcutLoginDialog.KeyFileNotExist">
+  <data name="Message.SSHShortcutLoginDialog.KeyFileNotExist" xml:space="preserve">
     <value>秘密鍵ファイルが存在しません。</value>
   </data>
-  <data name="Menu.NewConnection">
+  <data name="Menu.NewConnection" xml:space="preserve">
     <value>新規Telnet/SSH接続(&amp;N)...</value>
   </data>
-  <data name="Menu.SerialNewConnection">
+  <data name="Menu.SerialNewConnection" xml:space="preserve">
     <value>新規シリアル接続(&amp;E)...</value>
   </data>
-  <data name="Menu.CygwinNewConnection">
+  <data name="Menu.CygwinNewConnection" xml:space="preserve">
     <value>新規cygwin接続(&amp;C)...</value>
   </data>
-  <data name="Menu.SFUNewConnection">
+  <data name="Menu.SFUNewConnection" xml:space="preserve">
     <value>新規Services for Unix接続(&amp;U)...</value>
   </data>
-  <data name="Menu.ReproduceTerminal">
+  <data name="Menu.ReproduceTerminal" xml:space="preserve">
     <value>複製(&amp;R)</value>
   </data>
-  <data name="Menu.ReviveTerminal">
+  <data name="Menu.ReviveTerminal" xml:space="preserve">
     <value>再接続(&amp;R)</value>
   </data>
-  <data name="Util.SelectLogFileByDialog.Caption">
+  <data name="Util.SelectLogFileByDialog.Caption" xml:space="preserve">
     <value>ログの保存</value>
   </data>
-  <data name="Util.SelectPrivateKey.Caption">
+  <data name="Util.SelectPrivateKey.Caption" xml:space="preserve">
     <value>秘密鍵の選択</value>
   </data>
-  <data name="Util.SelectPicture.Caption">
+  <data name="Util.SelectPicture.Caption" xml:space="preserve">
     <value>画像の選択</value>
   </data>
-  <data name="Menu.OpenShortcutFile">
+  <data name="Menu.OpenShortcutFile" xml:space="preserve">
     <value>接続へのショートカットを開く(&amp;O)...</value>
   </data>
-  <data name="Menu.SaveShortcutFile">
+  <data name="Menu.SaveShortcutFile" xml:space="preserve">
     <value>接続へのショートカットを保存(&amp;S)...</value>
   </data>
-  <data name="Message.AskCloseTerminalSession">
+  <data name="Message.AskCloseTerminalSession" xml:space="preserve">
     <value>{0} への接続があります。切断しますか？</value>
   </data>
-  <data name="Caption.OpenShortcutFile">
+  <data name="Caption.OpenShortcutFile" xml:space="preserve">
     <value>接続へのショートカットを開く</value>
   </data>
-  <data name="Caption.SaveShortcutFile">
+  <data name="Caption.SaveShortcutFile" xml:space="preserve">
     <value>接続へのショートカットを保存</value>
   </data>
-  <data name="Menu.OpenShortcutFile">
-    <value>接続へのショートカットを開く(&amp;O)...</value>
-  </data>
-  <data name="Menu.SaveShortcutFile">
-    <value>接続へのショートカットを保存(&amp;S)...</value>
-  </data>
-  <data name="Command.OpenShortcutFile">
+  <data name="Command.OpenShortcutFile" xml:space="preserve">
     <value>接続へのショートカットを開く</value>
   </data>
-  <data name="Command.SaveShortcutFile">
+  <data name="Command.SaveShortcutFile" xml:space="preserve">
     <value>接続へのショートカットを保存</value>
   </data>
-  <data name="Message.AskPasteNewLineChar">
+  <data name="Message.AskPasteNewLineChar" xml:space="preserve">
     <value>クリップボードのデータに改行が含まれています。貼り付けますか？</value>
   </data>
 </root>

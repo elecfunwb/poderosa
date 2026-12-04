@@ -1,164 +1,270 @@
-﻿<root>
-  <resheader name="ResMimeType">
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
   </resheader>
-  <resheader name="Version">
-    <value>1.0.0.0</value>
+  <resheader name="version">
+    <value>2.0</value>
   </resheader>
-  <resheader name="Reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=1.0.3102.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <resheader name="Writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=1.0.3102.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="ConnectionClosed">
+  <data name="ConnectionClosed" xml:space="preserve">
     <value>连接已关闭</value>
   </data>
-  <data name="ServerDoesntRespond">
+  <data name="ServerDoesntRespond" xml:space="preserve">
     <value>服务器无响应</value>
   </data>
-  <data name="RequestedTaskIsAlreadyRunning">
+  <data name="RequestedTaskIsAlreadyRunning" xml:space="preserve">
     <value>任务已经在运行</value>
   </data>
-  <data name="HostKeyDenied">
+  <data name="HostKeyDenied" xml:space="preserve">
     <value>密钥已被拒绝</value>
   </data>
-  <data name="AlgorithmNegotiationFailed">
+  <data name="AlgorithmNegotiationFailed" xml:space="preserve">
     <value>算法协商失败</value>
   </data>
-  <data name="HostKeyAlgorithmMismatch">
+  <data name="HostKeyAlgorithmMismatch" xml:space="preserve">
     <value>与主机密钥算法不匹配</value>
   </data>
-  <data name="UnsupportedHostKeyAlgorithm">
+  <data name="UnsupportedHostKeyAlgorithm" xml:space="preserve">
     <value>主机密钥算法不支持</value>
   </data>
-  <data name="AlgorithmNotSupportedByServer">
+  <data name="AlgorithmNotSupportedByServer" xml:space="preserve">
     <value>主机不支持"{1}"的"{0}"算法</value>
   </data>
-  <data name="KeyExchangeAlgorithmNegotiationFailed">
+  <data name="KeyExchangeAlgorithmNegotiationFailed" xml:space="preserve">
     <value>协商密钥交换算法失败</value>
   </data>
-  <data name="HostKeyAlgorithmNegotiationFailed">
+  <data name="HostKeyAlgorithmNegotiationFailed" xml:space="preserve">
     <value>协商主机密钥算法失败</value>
   </data>
-  <data name="EncryptionAlgorithmNegotiationFailed">
+  <data name="EncryptionAlgorithmNegotiationFailed" xml:space="preserve">
     <value>协商加密算法失败</value>
   </data>
-  <data name="InvalidAuthenticationType">
+  <data name="InvalidAuthenticationType" xml:space="preserve">
     <value>认证类型无效</value>
   </data>
-  <data name="AuthenticationFailed">
+  <data name="AuthenticationFailed" xml:space="preserve">
     <value>用户认证失败</value>
   </data>
-  <data name="BrokenKeyFile">
+  <data name="BrokenKeyFile" xml:space="preserve">
     <value>{0} 无效的私钥文件</value>
   </data>
-  <data name="WrongPassphrase">
+  <data name="WrongPassphrase" xml:space="preserve">
     <value>密码错误</value>
   </data>
-  <data name="NotSSHServer">
+  <data name="NotSSHServer" xml:space="preserve">
     <value>目标不是一个正确的SSH服务器</value>
   </data>
-  <data name="IncompatibleProtocolVersion">
+  <data name="IncompatibleProtocolVersion" xml:space="preserve">
     <value>服务器[{0}]的协议版本与{1}匹配</value>
   </data>
-  <data name="InvalidServerVersionFormat">
+  <data name="InvalidServerVersionFormat" xml:space="preserve">
     <value>服务器版本格式不正确：[{0}]</value>
   </data>
-  <data name="ServerNotSupportedPassword">
+  <data name="ServerNotSupportedPassword" xml:space="preserve">
     <value>服务器不支持普通密码认证</value>
   </data>
-  <data name="ServerNotSupportedRSA">
+  <data name="ServerNotSupportedRSA" xml:space="preserve">
     <value>服务器不支持RSA认证</value>
   </data>
-  <data name="ServerNotSupportedX">
+  <data name="ServerNotSupportedX" xml:space="preserve">
     <value>服务器不支持 {0}</value>
   </data>
-  <data name="ServerRefusedRSA">
+  <data name="ServerRefusedRSA" xml:space="preserve">
     <value>服务器拒绝RSA认证</value>
   </data>
-  <data name="UnexpectedResponse">
+  <data name="UnexpectedResponse" xml:space="preserve">
     <value>收到未预料到的响应 [{0}]</value>
   </data>
-  <data name="UnexpectedEOF">
+  <data name="UnexpectedEOF" xml:space="preserve">
     <value>未预料到的结束符</value>
   </data>
-  <data name="UnsupportedPrivateKeyFormat">
+  <data name="UnsupportedPrivateKeyFormat" xml:space="preserve">
     <value>不支持的私钥格式</value>
   </data>
-  <data name="NotValidPrivateKeyFile">
+  <data name="NotValidPrivateKeyFile" xml:space="preserve">
     <value>不是一个有效的私钥文件</value>
   </data>
-  <data name="UnsupportedAuthenticationMethod">
+  <data name="UnsupportedAuthenticationMethod" xml:space="preserve">
     <value>私钥文件显示不支持的认证方式</value>
   </data>
-  <data name="Reason_UnsupportedDSAKeyFormat">
+  <data name="Reason_UnsupportedDSAKeyFormat" xml:space="preserve">
     <value>不支持的DSA格式</value>
   </data>
-  <data name="Reason_UnsupportedProcType">
+  <data name="Reason_UnsupportedProcType" xml:space="preserve">
     <value>不支持协议类型</value>
   </data>
-  <data name="Reason_UnsupportedEncryptionType">
+  <data name="Reason_UnsupportedEncryptionType" xml:space="preserve">
     <value>不支持的加密方式</value>
   </data>
-  <data name="OnlySingleInteractiveSessionCanBeStarted">
+  <data name="OnlySingleInteractiveSessionCanBeStarted" xml:space="preserve">
     <value>只能有一个活动连接</value>
   </data>
-  <data name="X11ForwardingRejectedFromServer">
+  <data name="X11ForwardingRejectedFromServer" xml:space="preserve">
     <value>服务器已拒绝X11转发</value>
   </data>
-  <data name="XauthorityFileNotFound">
+  <data name="XauthorityFileNotFound" xml:space="preserve">
     <value>没有找到.Xauthority文件</value>
   </data>
-  <data name="ReadingXauthorityFileFailed">
+  <data name="ReadingXauthorityFileFailed" xml:space="preserve">
     <value>读取.Xauthority文件失败</value>
   </data>
-  <data name="SuitableAuthorizationInformationNotFound">
+  <data name="SuitableAuthorizationInformationNotFound" xml:space="preserve">
     <value>.Xauthority文件中没有找到合适的认证信息</value>
   </data>
-  <data name="FailedToSendMessageToXServer">
+  <data name="FailedToSendMessageToXServer" xml:space="preserve">
     <value>向X服务器发送消息失败</value>
   </data>
-  <data name="XServerDoesntRespond">
+  <data name="XServerDoesntRespond" xml:space="preserve">
     <value>X服务器无响应</value>
   </data>
-  <data name="X11AuthorizationFailed">
+  <data name="X11AuthorizationFailed" xml:space="preserve">
     <value>X11认证失败</value>
   </data>
-  <data name="InvalidDisplayNumber">
+  <data name="InvalidDisplayNumber" xml:space="preserve">
     <value>无效的显示数字</value>
   </data>
-  <data name="FailedConnectXServer">
+  <data name="FailedConnectXServer" xml:space="preserve">
     <value>连接X服务器时失败</value>
   </data>
-  <data name="FailedConnectXServerWithCygwinDomainSocket">
+  <data name="FailedConnectXServerWithCygwinDomainSocket" xml:space="preserve">
     <value>使用Cygwin主机协议连接X服务器时失败</value>
   </data>
-  <data name="X11UnixDirectoryPathRequired">
+  <data name="X11UnixDirectoryPathRequired" xml:space="preserve">
     <value>需要.X11-unix文件夹的路径</value>
   </data>
-  <data name="DomainSocketFileNotFound">
+  <data name="DomainSocketFileNotFound" xml:space="preserve">
     <value>主机的连接文件没找到</value>
   </data>
-  <data name="FailedToReadDomainSocketFile">
+  <data name="FailedToReadDomainSocketFile" xml:space="preserve">
     <value>读取主机连接文件时失败</value>
   </data>
-  <data name="FailedToOpenCygwinDomainSocket">
+  <data name="FailedToOpenCygwinDomainSocket" xml:space="preserve">
     <value>打开Cygwin的主机连接时失败</value>
   </data>
-  <data name="UnsupportedEllipticCurveInKeyPair">
+  <data name="UnsupportedEllipticCurveInKeyPair" xml:space="preserve">
     <value>只能有一个活动连接</value>
   </data>
-  <data name="UnsupportedEllipticCurve">
+  <data name="UnsupportedEllipticCurve" xml:space="preserve">
     <value>不支持的椭圆曲线</value>
   </data>
-  <data name="KeysAreBroken">
+  <data name="KeysAreBroken" xml:space="preserve">
     <value>密钥已损坏</value>
   </data>
-  <data name="InvalidECPublicKey">
+  <data name="InvalidECPublicKey" xml:space="preserve">
     <value>无效的椭圆曲线公钥</value>
   </data>
-  <data name="FailedSigning">
+  <data name="FailedSigning" xml:space="preserve">
     <value>签名失败</value>
   </data>
 </root>

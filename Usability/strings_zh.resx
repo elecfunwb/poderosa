@@ -1,821 +1,925 @@
-﻿<root>
-  <resheader name="ResMimeType">
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
   </resheader>
-  <resheader name="Version">
-    <value>1.0.0.0</value>
+  <resheader name="version">
+    <value>2.0</value>
   </resheader>
-  <resheader name="Reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=1.0.3102.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <resheader name="Writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=1.0.3102.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Common.OK">
+  <data name="Common.OK" xml:space="preserve">
     <value>确定</value>
   </data>
-  <data name="Common.Cancel">
+  <data name="Common.Cancel" xml:space="preserve">
     <value>取消</value>
   </data>
-  <data name="Common.FontSample">
+  <data name="Common.FontSample" xml:space="preserve">
     <value>Poderosa</value>
   </data>
-  <data name="Common.CJKFontSample">
-    <value>
-    </value>
+  <data name="Common.CJKFontSample" xml:space="preserve">
+    <value />
   </data>
-  <data name="CommandCategory.SSH">
+  <data name="CommandCategory.SSH" xml:space="preserve">
     <value>SSH</value>
   </data>
-  <data name="Command.OptionDialog">
+  <data name="Command.OptionDialog" xml:space="preserve">
     <value>设置对话框</value>
   </data>
-  <data name="Command.GenerateKeyPair">
+  <data name="Command.GenerateKeyPair" xml:space="preserve">
     <value>SSH密钥生成向导</value>
   </data>
-  <data name="Command.ChangePassphrase">
+  <data name="Command.ChangePassphrase" xml:space="preserve">
     <value>更改私钥密码</value>
   </data>
-  <data name="Command.AgentKeyListDialog">
+  <data name="Command.AgentKeyListDialog" xml:space="preserve">
     <value>代理转发配置</value>
   </data>
-  <data name="Command.EditRenderProfile">
+  <data name="Command.EditRenderProfile" xml:space="preserve">
     <value>编辑显示配置文件</value>
   </data>
-  <data name="Command.RenameTab">
+  <data name="Command.RenameTab" xml:space="preserve">
     <value>重命名标签</value>
   </data>
-  <data name="Command.CommentLog">
+  <data name="Command.CommentLog" xml:space="preserve">
     <value>在log中插入注释</value>
   </data>
-  <data name="Command.ChangeLog">
+  <data name="Command.ChangeLog" xml:space="preserve">
     <value>更改日志设置</value>
   </data>
-  <data name="Command.PoderosaLog">
+  <data name="Command.PoderosaLog" xml:space="preserve">
     <value>显示Poderosa事件日志</value>
   </data>
-  <data name="Menu.EditRenderProfile">
+  <data name="Menu.EditRenderProfile" xml:space="preserve">
     <value>编辑显示配置文件(&amp;D)...</value>
   </data>
-  <data name="Menu.RenameTab">
+  <data name="Menu.RenameTab" xml:space="preserve">
     <value>重命名标签(&amp;T)...</value>
   </data>
-  <data name="Caption.RenameTab">
+  <data name="Caption.RenameTab" xml:space="preserve">
     <value>重命名标签</value>
   </data>
-  <data name="Menu.CommentLog">
+  <data name="Menu.CommentLog" xml:space="preserve">
     <value>在日志中插入注释(&amp;G)...</value>
   </data>
-  <data name="Menu.ChangeLog">
+  <data name="Menu.ChangeLog" xml:space="preserve">
     <value>更改日志设置(&amp;L)...</value>
   </data>
-  <data name="Menu.PoderosaLog">
+  <data name="Menu.PoderosaLog" xml:space="preserve">
     <value>显示Poderosa事件日志(&amp;E)...</value>
   </data>
-  <data name="Form.ChangeLog.Text">
+  <data name="Form.ChangeLog.Text" xml:space="preserve">
     <value>日志设置</value>
   </data>
-  <data name="Form.ChangeLog._logTypeLabel">
+  <data name="Form.ChangeLog._logTypeLabel" xml:space="preserve">
     <value>日志类型(&amp;T)</value>
   </data>
-  <data name="Form.ChangeLog._fileNameLabel">
+  <data name="Form.ChangeLog._fileNameLabel" xml:space="preserve">
     <value>文件名(&amp;F)</value>
   </data>
-  <data name="Form.CommentLog._insertButton">
+  <data name="Form.CommentLog._insertButton" xml:space="preserve">
     <value>插入(&amp;I)...</value>
   </data>
-  <data name="Form.CommentLog.Text">
+  <data name="Form.CommentLog.Text" xml:space="preserve">
     <value>在log中插入注释</value>
   </data>
-  <data name="Menu.CommentLog.Time">
+  <data name="Menu.CommentLog.Time" xml:space="preserve">
     <value>时间(&amp;T)</value>
   </data>
-  <data name="Menu.CommentLog.DateTime">
+  <data name="Menu.CommentLog.DateTime" xml:space="preserve">
     <value>日期和时间(&amp;D)</value>
   </data>
-  <data name="Form.EditRenderProfile._bgColorLabel">
+  <data name="Form.EditRenderProfile._bgColorLabel" xml:space="preserve">
     <value>背景色(&amp;B)</value>
   </data>
-  <data name="Form.EditRenderProfile._textColorLabel">
+  <data name="Form.EditRenderProfile._textColorLabel" xml:space="preserve">
     <value>文本颜色(&amp;T)</value>
   </data>
-  <data name="Form.EditRenderProfile._editEscapeSequenceColorBox">
+  <data name="Form.EditRenderProfile._editEscapeSequenceColorBox" xml:space="preserve">
     <value>转义序列的颜色设置...(&amp;E)</value>
   </data>
-  <data name="Form.EditRenderProfile._fontSelectButton">
+  <data name="Form.EditRenderProfile._fontSelectButton" xml:space="preserve">
     <value>更改...</value>
   </data>
-  <data name="Form.EditRenderProfile._fontLabel">
+  <data name="Form.EditRenderProfile._fontLabel" xml:space="preserve">
     <value>字体(&amp;F)</value>
   </data>
-  <data name="Form.EditRenderProfile._backgroungImageLabel">
+  <data name="Form.EditRenderProfile._backgroungImageLabel" xml:space="preserve">
     <value>背景图片(&amp;P)</value>
   </data>
-  <data name="Form.EditRenderProfile._imageStyleLabel">
+  <data name="Form.EditRenderProfile._imageStyleLabel" xml:space="preserve">
     <value>图片位置(&amp;L)</value>
   </data>
-  <data name="Form.EditRenderProfile._setToDefaultButton">
+  <data name="Form.EditRenderProfile._setToDefaultButton" xml:space="preserve">
     <value>默认(&amp;R)</value>
   </data>
-  <data name="Form.EditRenderProfile.Text">
+  <data name="Form.EditRenderProfile.Text" xml:space="preserve">
     <value>编辑显示配置文件</value>
   </data>
-  <data name="Message.EditRenderProfile.InvalidPicture">
+  <data name="Message.EditRenderProfile.InvalidPicture" xml:space="preserve">
     <value>{0} 不是一个有效的图片文件。</value>
   </data>
-  <data name="Util.SelectPicture.Caption">
+  <data name="Util.SelectPicture.Caption" xml:space="preserve">
     <value>选择图片文件</value>
   </data>
-  <data name="Form.EditEscapesequenceColor.Text">
+  <data name="Form.EditEscapesequenceColor.Text" xml:space="preserve">
     <value>转义序列的颜色设置</value>
   </data>
-  <data name="Form.EditEscapesequenceColor._setDefaultButton">
+  <data name="Form.EditEscapesequenceColor._setDefaultButton" xml:space="preserve">
     <value>恢复默认设置(&amp;D)</value>
   </data>
-  <data name="Caption.EditEscapesequenceColor.DefaultColor">
+  <data name="Caption.EditEscapesequenceColor.DefaultColor" xml:space="preserve">
     <value>默认</value>
   </data>
-  <data name="Caption.EditEscapesequenceColor.BackColor">
+  <data name="Caption.EditEscapesequenceColor.BackColor" xml:space="preserve">
     <value>背景</value>
   </data>
-  <data name="Form.GFontDialog._lAsciiFont">
+  <data name="Form.GFontDialog._lAsciiFont" xml:space="preserve">
     <value>字体</value>
   </data>
-  <data name="Form.GFontDialog._lCJKFont">
+  <data name="Form.GFontDialog._lCJKFont" xml:space="preserve">
     <value>CJK字体</value>
   </data>
-  <data name="Form.GFontDialog._lFontSize">
+  <data name="Form.GFontDialog._lFontSize" xml:space="preserve">
     <value>字体大小(&amp;S)</value>
   </data>
-  <data name="Form.GFontDialog._checkClearType">
+  <data name="Form.GFontDialog._checkClearType" xml:space="preserve">
     <value>尽量使用ClearType字体(&amp;C)</value>
   </data>
-  <data name="Form.GFontDialog._checkBoldStyle">
+  <data name="Form.GFontDialog._checkBoldStyle" xml:space="preserve">
     <value>允许使用粗体(&amp;B)</value>
   </data>
-  <data name="Form.GFontDialog._checkForceBoldStyle">
+  <data name="Form.GFontDialog._checkForceBoldStyle" xml:space="preserve">
     <value>强制使用粗体(&amp;F)</value>
   </data>
-  <data name="Form.GFontDialog._labelNotice">
-    <value>
-    </value>
+  <data name="Form.GFontDialog._labelNotice" xml:space="preserve">
+    <value />
   </data>
-  <data name="Form.GFontDialog.Text">
+  <data name="Form.GFontDialog.Text" xml:space="preserve">
     <value>选择字体</value>
   </data>
-  <data name="Message.GFontDialog.NotTrueTypeWarning">
+  <data name="Message.GFontDialog.NotTrueTypeWarning" xml:space="preserve">
     <value>字体大小{0}不是TrueType字体，已更改为{1}</value>
   </data>
-  <data name="Menu.OptionDialog">
+  <data name="Menu.OptionDialog" xml:space="preserve">
     <value>选项(&amp;O)...</value>
   </data>
-  <data name="Form.OptionDialog.Text">
+  <data name="Form.OptionDialog.Text" xml:space="preserve">
     <value>选项设置</value>
   </data>
-  <data name="Form.OptionDialog._displayPanel">
+  <data name="Form.OptionDialog._displayPanel" xml:space="preserve">
     <value>显示</value>
   </data>
-  <data name="Form.OptionDialog._colorFontGroup">
+  <data name="Form.OptionDialog._colorFontGroup" xml:space="preserve">
     <value>颜色/字体/背景</value>
   </data>
-  <data name="Form.OptionDialog._bgColorLabel">
+  <data name="Form.OptionDialog._bgColorLabel" xml:space="preserve">
     <value>背景颜色(&amp;B)</value>
   </data>
-  <data name="Form.OptionDialog._textColorLabel">
+  <data name="Form.OptionDialog._textColorLabel" xml:space="preserve">
     <value>字体颜色(&amp;T)</value>
   </data>
-  <data name="Form.OptionDialog._editEscapeSequenceColorBox">
+  <data name="Form.OptionDialog._editEscapeSequenceColorBox" xml:space="preserve">
     <value>转义序列的颜色设置...(&amp;E)</value>
   </data>
-  <data name="Form.OptionDialog._darkenEsColorForBackground">
+  <data name="Form.OptionDialog._darkenEsColorForBackground" xml:space="preserve">
     <value>使用暗色作为背景颜色</value>
   </data>
-  <data name="Form.OptionDialog._fontLabel">
+  <data name="Form.OptionDialog._fontLabel" xml:space="preserve">
     <value>字体(&amp;F)</value>
   </data>
-  <data name="Form.OptionDialog._fontSelectButton">
+  <data name="Form.OptionDialog._fontSelectButton" xml:space="preserve">
     <value>更改...</value>
   </data>
-  <data name="Form.OptionDialog._backgroundImageLabel">
+  <data name="Form.OptionDialog._backgroundImageLabel" xml:space="preserve">
     <value>背景图片(&amp;I)</value>
   </data>
-  <data name="Form.OptionDialog._imageStyleLabel">
+  <data name="Form.OptionDialog._imageStyleLabel" xml:space="preserve">
     <value>图片位置(&amp;L)</value>
   </data>
-  <data name="Form.OptionDialog._applyRenderProfileButton">
+  <data name="Form.OptionDialog._applyRenderProfileButton" xml:space="preserve">
     <value>应用到所有</value>
   </data>
-  <data name="Form.OptionDialog._caretGroup">
+  <data name="Form.OptionDialog._caretGroup" xml:space="preserve">
     <value>光标</value>
   </data>
-  <data name="Form.OptionDialog._caretStyleLabel">
+  <data name="Form.OptionDialog._caretStyleLabel" xml:space="preserve">
     <value>样式(&amp;S)</value>
   </data>
-  <data name="Form.OptionDialog._caretSpecifyColor">
+  <data name="Form.OptionDialog._caretSpecifyColor" xml:space="preserve">
     <value>指定颜色(&amp;C)</value>
   </data>
-  <data name="Form.OptionDialog._caretBlink">
+  <data name="Form.OptionDialog._caretBlink" xml:space="preserve">
     <value>闪烁(&amp;K)</value>
   </data>
-  <data name="Form.OptionDialog._lineSpacingLabel">
+  <data name="Form.OptionDialog._lineSpacingLabel" xml:space="preserve">
     <value>行间距</value>
   </data>
-  <data name="Form.OptionDialog._pixelsLabel">
+  <data name="Form.OptionDialog._pixelsLabel" xml:space="preserve">
     <value>像素</value>
   </data>
-  <data name="Form.OptionDialog._terminalPanel">
+  <data name="Form.OptionDialog._terminalPanel" xml:space="preserve">
     <value>终端</value>
   </data>
-  <data name="Form.OptionDialog._charDecodeErrorBehaviorLabel">
+  <data name="Form.OptionDialog._charDecodeErrorBehaviorLabel" xml:space="preserve">
     <value>无效数据时(&amp;U)</value>
   </data>
-  <data name="Form.OptionDialog._bufferSizeLabel">
+  <data name="Form.OptionDialog._bufferSizeLabel" xml:space="preserve">
     <value>缓冲区大小(&amp;Z)</value>
   </data>
-  <data name="Form.OptionDialog._disconnectNotificationLabel">
+  <data name="Form.OptionDialog._disconnectNotificationLabel" xml:space="preserve">
     <value>断开时提示方法(&amp;N)</value>
   </data>
-  <data name="Form.OptionDialog._closeOnDisconnect">
+  <data name="Form.OptionDialog._closeOnDisconnect" xml:space="preserve">
     <value>断开时关闭窗口(&amp;P)</value>
   </data>
-  <data name="Form.OptionDialog._beepOnBellChar">
+  <data name="Form.OptionDialog._beepOnBellChar" xml:space="preserve">
     <value>收到铃声字符时发出声音(&amp;B)</value>
   </data>
-  <data name="Form.OptionDialog._adjustsTabTitleToWindowTitle">
+  <data name="Form.OptionDialog._adjustsTabTitleToWindowTitle" xml:space="preserve">
     <value>将选项卡名称与xterm窗口标题对应(&amp;T)</value>
   </data>
-  <data name="Form.OptionDialog._allowsScrollInAppMode">
+  <data name="Form.OptionDialog._allowsScrollInAppMode" xml:space="preserve">
     <value>在应用程序模式下允许滚动(&amp;S)</value>
   </data>
-  <data name="Form.OptionDialog._keepAliveCheck">
+  <data name="Form.OptionDialog._keepAliveCheck" xml:space="preserve">
     <value>自动发送心跳包(&amp;K)</value>
   </data>
-  <data name="Form.OptionDialog._keepAliveLabel">
+  <data name="Form.OptionDialog._keepAliveLabel" xml:space="preserve">
     <value>分钟</value>
   </data>
-  <data name="Form.OptionDialog._defaultLogTypeLabel">
+  <data name="Form.OptionDialog._defaultLogTypeLabel" xml:space="preserve">
     <value>日志类型(&amp;L)</value>
   </data>
-  <data name="Form.OptionDialog._defaultLogDirectoryLabel">
+  <data name="Form.OptionDialog._defaultLogDirectoryLabel" xml:space="preserve">
     <value>保存路径(&amp;D)</value>
   </data>
-  <data name="Form.OptionDialog._autoLogCheckBox">
+  <data name="Form.OptionDialog._autoLogCheckBox" xml:space="preserve">
     <value>自动设置日志文件名称(&amp;A)</value>
   </data>
-  <data name="Form.OptionDialog._peripheralPanel">
+  <data name="Form.OptionDialog._peripheralPanel" xml:space="preserve">
     <value>操作</value>
   </data>
-  <data name="Form.OptionDialog._mouseGroup">
+  <data name="Form.OptionDialog._mouseGroup" xml:space="preserve">
     <value>鼠标</value>
   </data>
-  <data name="Form.OptionDialog._keyboardGroup">
+  <data name="Form.OptionDialog._keyboardGroup" xml:space="preserve">
     <value>键盘</value>
   </data>
-  <data name="Form.OptionDialog._leftAltKeyLabel">
+  <data name="Form.OptionDialog._leftAltKeyLabel" xml:space="preserve">
     <value>左Alt用途(&amp;L)</value>
   </data>
-  <data name="Form.OptionDialog._rightAltKeyLabel">
+  <data name="Form.OptionDialog._rightAltKeyLabel" xml:space="preserve">
     <value>右Alt用途(&amp;R)</value>
   </data>
-  <data name="Form.OptionDialog._send0x7FByDel">
+  <data name="Form.OptionDialog._send0x7FByDel" xml:space="preserve">
     <value>Delete键按下时发送0x7F(&amp;D)</value>
   </data>
-  <data name="Form.OptionDialog._send0x7FByBack">
+  <data name="Form.OptionDialog._send0x7FByBack" xml:space="preserve">
     <value>BackSpace键按下时发送0x7F(&amp;K)</value>
   </data>
-  <data name="Form.OptionDialog._zone0x1FLabel">
+  <data name="Form.OptionDialog._zone0x1FLabel" xml:space="preserve">
     <value>0x1C-0x1F发送方法(&amp;0)</value>
   </data>
-  <data name="Form.OptionDialog._autoKeySettingsLabel">
+  <data name="Form.OptionDialog._autoKeySettingsLabel" xml:space="preserve">
     <value>按键定义</value>
   </data>
-  <data name="Form.OptionDialog._customKeySettingsLabel">
+  <data name="Form.OptionDialog._customKeySettingsLabel" xml:space="preserve">
     <value>更多按键定义(&amp;B)</value>
   </data>
-  <data name="Form.OptionDialog._autoCopyByLeftButton">
+  <data name="Form.OptionDialog._autoCopyByLeftButton" xml:space="preserve">
     <value>鼠标选中时自动复制(&amp;A)</value>
   </data>
-  <data name="Form.OptionDialog._additionalWordElementLabel">
+  <data name="Form.OptionDialog._additionalWordElementLabel" xml:space="preserve">
     <value>单词自动追加字符(&amp;E)</value>
   </data>
-  <data name="Form.OptionDialog._rightButtonActionLabel">
+  <data name="Form.OptionDialog._rightButtonActionLabel" xml:space="preserve">
     <value>单击右键(&amp;R)</value>
   </data>
-  <data name="Form.OptionDialog._middleButtonActionLabel">
+  <data name="Form.OptionDialog._middleButtonActionLabel" xml:space="preserve">
     <value>单击中键(&amp;M)</value>
   </data>
-  <data name="Form.OptionDialog._wheelAmountLabel">
+  <data name="Form.OptionDialog._wheelAmountLabel" xml:space="preserve">
     <value>鼠标每次滚动行数(&amp;W)</value>
   </data>
-  <data name="Form.OptionDialog._viewSplitModifierLabel">
+  <data name="Form.OptionDialog._viewSplitModifierLabel" xml:space="preserve">
     <value>窗体分割修饰键(&amp;P)</value>
   </data>
-  <data name="Caption.KeysNone">
+  <data name="Caption.KeysNone" xml:space="preserve">
     <value>无</value>
   </data>
-  <data name="Form.OptionDialog._localBufferScrollModifierLabel">
+  <data name="Form.OptionDialog._localBufferScrollModifierLabel" xml:space="preserve">
     <value>本地缓冲区滚动的修饰键(&amp;S)</value>
   </data>
-  <data name="Form.OptionDialog._shellSupportGroup">
+  <data name="Form.OptionDialog._shellSupportGroup" xml:space="preserve">
     <value>脚本支持</value>
   </data>
-  <data name="Form.OptionDialog._enableComplementForNewConnections">
+  <data name="Form.OptionDialog._enableComplementForNewConnections" xml:space="preserve">
     <value>在新连接中启用字符自动完成(&amp;C)</value>
   </data>
-  <data name="Form.OptionDialog._commandPopupAlwaysOnTop">
+  <data name="Form.OptionDialog._commandPopupAlwaysOnTop" xml:space="preserve">
     <value>在前端显示命令结果(&amp;T)</value>
   </data>
-  <data name="Form.OptionDialog._commandPopupInTaskBar">
+  <data name="Form.OptionDialog._commandPopupInTaskBar" xml:space="preserve">
     <value>在任务栏中显示命令结果(&amp;R)</value>
   </data>
-  <data name="Form.OptionDialog._alertOnPasteNewLineCharCheck">
+  <data name="Form.OptionDialog._alertOnPasteNewLineCharCheck" xml:space="preserve">
     <value>粘贴后会换行时弹出提示框</value>
   </data>
-  <data name="Form.OptionDialog._commandPanel">
+  <data name="Form.OptionDialog._commandPanel" xml:space="preserve">
     <value>命令</value>
   </data>
-  <data name="Form.OptionDialog._commandCategoryHeader">
+  <data name="Form.OptionDialog._commandCategoryHeader" xml:space="preserve">
     <value>类别</value>
   </data>
-  <data name="Form.OptionDialog._commandNameHeader">
+  <data name="Form.OptionDialog._commandNameHeader" xml:space="preserve">
     <value>命令</value>
   </data>
-  <data name="Form.OptionDialog._commandConfigHeader">
+  <data name="Form.OptionDialog._commandConfigHeader" xml:space="preserve">
     <value>快捷方式</value>
   </data>
-  <data name="Form.OptionDialog._resetKeyConfigButton">
+  <data name="Form.OptionDialog._resetKeyConfigButton" xml:space="preserve">
     <value>恢复默认设置</value>
   </data>
-  <data name="Form.OptionDialog._clearKeyConfigButton">
+  <data name="Form.OptionDialog._clearKeyConfigButton" xml:space="preserve">
     <value>清除所有设置</value>
   </data>
-  <data name="Form.OptionDialog._commandConfigGroup">
+  <data name="Form.OptionDialog._commandConfigGroup" xml:space="preserve">
     <value>命令设置</value>
   </data>
-  <data name="Form.OptionDialog._commandNameLabel">
+  <data name="Form.OptionDialog._commandNameLabel" xml:space="preserve">
     <value>命令名称</value>
   </data>
-  <data name="Form.OptionDialog._currentConfigLabel">
+  <data name="Form.OptionDialog._currentConfigLabel" xml:space="preserve">
     <value>当前快捷键</value>
   </data>
-  <data name="Form.OptionDialog._newAllocationLabel">
+  <data name="Form.OptionDialog._newAllocationLabel" xml:space="preserve">
     <value>新快捷键</value>
   </data>
-  <data name="Form.OptionDialog._allocateKeyButton">
+  <data name="Form.OptionDialog._allocateKeyButton" xml:space="preserve">
     <value>分配</value>
   </data>
-  <data name="Form.OptionDialog._sshPanel">
+  <data name="Form.OptionDialog._sshPanel" xml:space="preserve">
     <value>SSH</value>
   </data>
-  <data name="Form.OptionDialog._cipherOrderGroup">
+  <data name="Form.OptionDialog._cipherOrderGroup" xml:space="preserve">
     <value>密码算法的优先级</value>
   </data>
-  <data name="Form.OptionDialog._algorithmOrderUp">
+  <data name="Form.OptionDialog._algorithmOrderUp" xml:space="preserve">
     <value>上移(&amp;U)</value>
   </data>
-  <data name="Form.OptionDialog._algorithmOrderDown">
+  <data name="Form.OptionDialog._algorithmOrderDown" xml:space="preserve">
     <value>下移(&amp;D)</value>
   </data>
-  <data name="Form.OptionDialog._ssh2OptionGroup">
+  <data name="Form.OptionDialog._ssh2OptionGroup" xml:space="preserve">
     <value>协议选项(仅SSH2有效)</value>
   </data>
-  <data name="Form.OptionDialog._hostKeyLabel">
+  <data name="Form.OptionDialog._hostKeyLabel" xml:space="preserve">
     <value>主机密钥认证算法(&amp;H)</value>
   </data>
-  <data name="Form.OptionDialog._hostKeyAlgorithmOrderUp">
+  <data name="Form.OptionDialog._hostKeyAlgorithmOrderUp" xml:space="preserve">
     <value>上移</value>
   </data>
-  <data name="Form.OptionDialog._hostKeyAlgorithmOrderDown">
+  <data name="Form.OptionDialog._hostKeyAlgorithmOrderDown" xml:space="preserve">
     <value>下移</value>
   </data>
-  <data name="Form.OptionDialog._windowSizeLabel">
+  <data name="Form.OptionDialog._windowSizeLabel" xml:space="preserve">
     <value>SSH通道大小(&amp;W)</value>
   </data>
-  <data name="Form.OptionDialog._sshMiscGroup">
+  <data name="Form.OptionDialog._sshMiscGroup" xml:space="preserve">
     <value>杂项</value>
   </data>
-  <data name="Form.OptionDialog._retainsPassphrase">
+  <data name="Form.OptionDialog._retainsPassphrase" xml:space="preserve">
     <value>存储密码短语直到应用程序终止(&amp;M)</value>
   </data>
-  <data name="Form.OptionDialog._sshCheckMAC">
+  <data name="Form.OptionDialog._sshCheckMAC" xml:space="preserve">
     <value>检查MAC(&amp;C)
 (如果关闭性能略有提升但存在安全风险)</value>
   </data>
-  <data name="Form.OptionDialog._sshEventLog">
+  <data name="Form.OptionDialog._sshEventLog" xml:space="preserve">
     <value>SSH协商过程保存到Poderosa事件日志中(&amp;L)</value>
   </data>
-  <data name="Form.OptionDialog._connectionPanel">
+  <data name="Form.OptionDialog._connectionPanel" xml:space="preserve">
     <value>连接</value>
   </data>
-  <data name="Form.OptionDialog._useSocks">
+  <data name="Form.OptionDialog._useSocks" xml:space="preserve">
     <value>使用SOCKS5(&amp;S)</value>
   </data>
-  <data name="Form.OptionDialog._socksServerLabel">
+  <data name="Form.OptionDialog._socksServerLabel" xml:space="preserve">
     <value>服务器名称(&amp;N)</value>
   </data>
-  <data name="Form.OptionDialog._socksPortLabel">
+  <data name="Form.OptionDialog._socksPortLabel" xml:space="preserve">
     <value>端口(&amp;O)</value>
   </data>
-  <data name="Form.OptionDialog._socksAccountLabel">
+  <data name="Form.OptionDialog._socksAccountLabel" xml:space="preserve">
     <value>用户名(&amp;A)</value>
   </data>
-  <data name="Form.OptionDialog._socksPasswordLabel">
+  <data name="Form.OptionDialog._socksPasswordLabel" xml:space="preserve">
     <value>密码(&amp;P)</value>
   </data>
-  <data name="Form.OptionDialog._socksNANetworksLabel">
+  <data name="Form.OptionDialog._socksNANetworksLabel" xml:space="preserve">
     <value>排除以下SOCKS网络(举例：192.168.10.0/24)(&amp;P)</value>
   </data>
-  <data name="Form.OptionDialog._IPv6Group">
+  <data name="Form.OptionDialog._IPv6Group" xml:space="preserve">
     <value>IPv6</value>
   </data>
-  <data name="Form.OptionDialog._IPv6PriorityLabel">
+  <data name="Form.OptionDialog._IPv6PriorityLabel" xml:space="preserve">
     <value>IPv4优先级(&amp;P)</value>
   </data>
-  <data name="Form.OptionDialog._genericPanel">
+  <data name="Form.OptionDialog._genericPanel" xml:space="preserve">
     <value>通用</value>
   </data>
-  <data name="Form.OptionDialog._actionOnLaunchLabel">
+  <data name="Form.OptionDialog._actionOnLaunchLabel" xml:space="preserve">
     <value>启动时执行(&amp;A)</value>
   </data>
-  <data name="Form.OptionDialog._MRUSizeLabel">
+  <data name="Form.OptionDialog._MRUSizeLabel" xml:space="preserve">
     <value>记录最近的连接数量(&amp;N)</value>
   </data>
-  <data name="Form.OptionDialog._serialCountLabel">
+  <data name="Form.OptionDialog._serialCountLabel" xml:space="preserve">
     <value>列出的串口数(&amp;P)</value>
   </data>
-  <data name="Form.OptionDialog._showToolBar">
+  <data name="Form.OptionDialog._showToolBar" xml:space="preserve">
     <value>显示工具栏(&amp;B)</value>
   </data>
-  <data name="Form.OptionDialog._showTabBar">
+  <data name="Form.OptionDialog._showTabBar" xml:space="preserve">
     <value>显示标签栏(&amp;T)</value>
   </data>
-  <data name="Form.OptionDialog._showStatusBar">
+  <data name="Form.OptionDialog._showStatusBar" xml:space="preserve">
     <value>显示状态栏(&amp;S)</value>
   </data>
-  <data name="Form.OptionDialog._askCloseOnExit">
+  <data name="Form.OptionDialog._askCloseOnExit" xml:space="preserve">
     <value>关闭活动连接时提醒(&amp;W)</value>
   </data>
-  <data name="Form.OptionDialog._quitAppWithLastPane">
+  <data name="Form.OptionDialog._quitAppWithLastPane" xml:space="preserve">
     <value>关闭最后一个连接时退出程序(&amp;Q)</value>
   </data>
-  <data name="Form.OptionDialog._optionPreservePlaceLabel">
+  <data name="Form.OptionDialog._optionPreservePlaceLabel" xml:space="preserve">
     <value>设置保存位置(&amp;O)</value>
   </data>
-  <data name="Form.OptionDialog._languageLabel">
+  <data name="Form.OptionDialog._languageLabel" xml:space="preserve">
     <value>语言(&amp;L)</value>
   </data>
-  <data name="Form.OptionDialog._startupOptionLabel">
+  <data name="Form.OptionDialog._startupOptionLabel" xml:space="preserve">
     <value>启动时执行(&amp;S)</value>
   </data>
-  <data name="Form.OptionDialog._fileAssociationGroup">
+  <data name="Form.OptionDialog._fileAssociationGroup" xml:space="preserve">
     <value>文件关联</value>
   </data>
-  <data name="Form.OptionDialog._makeFileAssociationGts">
+  <data name="Form.OptionDialog._makeFileAssociationGts" xml:space="preserve">
     <value>关联.gts文件</value>
   </data>
-  <data name="Form.OptionDialog.MakeFileAssociationGtsConfirmation">
+  <data name="Form.OptionDialog.MakeFileAssociationGtsConfirmation" xml:space="preserve">
     <value>你确定要更改.gts文件的关联吗？</value>
   </data>
-  <data name="Form.OptionDialog.FileAssociationFailed">
+  <data name="Form.OptionDialog.FileAssociationFailed" xml:space="preserve">
     <value>文件类型关联失败</value>
   </data>
-  <data name="Form.OptionDialog.FileAssociationChanged">
+  <data name="Form.OptionDialog.FileAssociationChanged" xml:space="preserve">
     <value>文件类型关联成功</value>
   </data>
-  <data name="Form.OptionDialog._tabBarGroup">
+  <data name="Form.OptionDialog._tabBarGroup" xml:space="preserve">
     <value>配置</value>
   </data>
-  <data name="Form.OptionDialog._tabStyleLabel">
+  <data name="Form.OptionDialog._tabStyleLabel" xml:space="preserve">
     <value>样式(&amp;E)</value>
   </data>
-  <data name="Form.OptionDialog._splitterRatioBox">
+  <data name="Form.OptionDialog._splitterRatioBox" xml:space="preserve">
     <value>更改大小时保留分割比率(&amp;R)</value>
   </data>
-  <data name="Caption.OptionDialog.CaretStyle0">
+  <data name="Caption.OptionDialog.CaretStyle0" xml:space="preserve">
     <value>方框</value>
   </data>
-  <data name="Caption.OptionDialog.CaretStyle1">
+  <data name="Caption.OptionDialog.CaretStyle1" xml:space="preserve">
     <value>竖线</value>
   </data>
-  <data name="Caption.OptionDialog.CaretStyle2">
+  <data name="Caption.OptionDialog.CaretStyle2" xml:space="preserve">
     <value>下划线</value>
   </data>
-  <data name="Message.OptionDialog.InvalidPictureFile">
+  <data name="Message.OptionDialog.InvalidPictureFile" xml:space="preserve">
     <value>{0}是无效的图片文件</value>
   </data>
-  <data name="Message.OptionDialog.InvalidItem">
+  <data name="Message.OptionDialog.InvalidItem" xml:space="preserve">
     <value>值{0}无效</value>
   </data>
-  <data name="Caption.OptionDialog.BufferLineCount">
+  <data name="Caption.OptionDialog.BufferLineCount" xml:space="preserve">
     <value>缓冲区大小</value>
   </data>
-  <data name="Caption.OptionDialog.MRUCount">
+  <data name="Caption.OptionDialog.MRUCount" xml:space="preserve">
     <value>保存最近的连接数量</value>
   </data>
-  <data name="Caption.OptionDialog.KeepAliveInterval">
+  <data name="Caption.OptionDialog.KeepAliveInterval" xml:space="preserve">
     <value>心跳包保持间隔</value>
   </data>
-  <data name="Message.OptionDialog.EmptyLogDirectory">
+  <data name="Message.OptionDialog.EmptyLogDirectory" xml:space="preserve">
     <value>日志目录为空</value>
   </data>
-  <data name="Message.OptionDialog.AskCreateDirectory">
+  <data name="Message.OptionDialog.AskCreateDirectory" xml:space="preserve">
     <value>路径{0}不存在，是否创建？</value>
   </data>
-  <data name="Message.OptionDialog.FailedCreateDirectory">
+  <data name="Message.OptionDialog.FailedCreateDirectory" xml:space="preserve">
     <value>创建路径失败</value>
   </data>
-  <data name="Message.OptionDialog.AltKeyOnWin9x">
+  <data name="Message.OptionDialog.AltKeyOnWin9x" xml:space="preserve">
     <value>在Windows98/Me上左右Alt键的作用必须相同</value>
   </data>
-  <data name="Caption.OptionDialog.MousewheelAmount">
+  <data name="Caption.OptionDialog.MousewheelAmount" xml:space="preserve">
     <value>鼠标滚轮每次滚动行数</value>
   </data>
-  <data name="Message.OptionDialog.InvalidWindowSize">
+  <data name="Message.OptionDialog.InvalidWindowSize" xml:space="preserve">
     <value>窗体尺寸无效</value>
   </data>
-  <data name="Message.OptionDialog.EmptySocksServer">
+  <data name="Message.OptionDialog.EmptySocksServer" xml:space="preserve">
     <value>SOCKS服务器名为空</value>
   </data>
-  <data name="Caption.OptionDialog.SOCKSPortNumber">
+  <data name="Caption.OptionDialog.SOCKSPortNumber" xml:space="preserve">
     <value>SOCKS端口号</value>
   </data>
-  <data name="Caption.OptionDialog.NetworkAddress">
+  <data name="Caption.OptionDialog.NetworkAddress" xml:space="preserve">
     <value>网络地址</value>
   </data>
-  <data name="Caption.OptionDialog.SerialPortCount">
+  <data name="Caption.OptionDialog.SerialPortCount" xml:space="preserve">
     <value>串口数量</value>
   </data>
-  <data name="Message.OptionDialog.RegistryWriteAuthWarning">
+  <data name="Message.OptionDialog.RegistryWriteAuthWarning" xml:space="preserve">
     <value>更改存储位置设置需要注册表修改权限.</value>
   </data>
-  <data name="Caption.OptionDialog.DefaultLogDirectory">
+  <data name="Caption.OptionDialog.DefaultLogDirectory" xml:space="preserve">
     <value>选择日志文件的存储位置</value>
   </data>
-  <data name="Message.OptionDialog.AskOverwriteToASCIIInput">
+  <data name="Message.OptionDialog.AskOverwriteToASCIIInput" xml:space="preserve">
     <value>按键{0} 已用于输入ASCII代码 {1} 字符. 你想让命令设置优先于ASCII代码吗?</value>
   </data>
-  <data name="Message.OptionDialog.AskOverwriteCommand">
+  <data name="Message.OptionDialog.AskOverwriteCommand" xml:space="preserve">
     <value>按键已分配给命令 "{0}". 你想覆盖吗?</value>
   </data>
-  <data name="Caption.OptionDialog.ActionOnLaunch.Nothing">
+  <data name="Caption.OptionDialog.ActionOnLaunch.Nothing" xml:space="preserve">
     <value>无动作</value>
   </data>
-  <data name="Caption.OptionDialog.ActionOnLaunch.NewConnection">
+  <data name="Caption.OptionDialog.ActionOnLaunch.NewConnection" xml:space="preserve">
     <value>打开新建连接对话框</value>
   </data>
-  <data name="Caption.OptionDialog.ActionOnLaunch.Macro">
+  <data name="Caption.OptionDialog.ActionOnLaunch.Macro" xml:space="preserve">
     <value>运行宏 - </value>
   </data>
-  <data name="Message.OptionDialog.InvalidAdditionalWordElement">
+  <data name="Message.OptionDialog.InvalidAdditionalWordElement" xml:space="preserve">
     <value>词语中有无效字符.</value>
   </data>
-  <data name="Message.OptionDialog.AskJapaneseFont">
+  <data name="Message.OptionDialog.AskJapaneseFont" xml:space="preserve">
     <value>If Japanese font is not installed in your computer, the window will be shown incorrectly. Do you wish to continue?</value>
   </data>
-  <data name="Message.HostKeyChecker.AskHostKeyRegister">
+  <data name="Message.HostKeyChecker.AskHostKeyRegister" xml:space="preserve">
     <value>SSH服务器的公匙不在已知SSH主机缓存中. 你想注册并继续吗?</value>
   </data>
-  <data name="Message.HostKeyChecker.AskHostKeyRenew">
+  <data name="Message.HostKeyChecker.AskHostKeyRenew" xml:space="preserve">
     <value>SSH服务器的公匙与已知SSH主机的旧匙不一至. 你想更新并继续吗?</value>
   </data>
-  <data name="Menu.GenerateKeyPair">
+  <data name="Menu.GenerateKeyPair" xml:space="preserve">
     <value>SSH密钥生成向导(&amp;K)...</value>
   </data>
-  <data name="Menu.ChangePassphrase">
+  <data name="Menu.ChangePassphrase" xml:space="preserve">
     <value>更改私钥密码(&amp;P)...</value>
   </data>
-  <data name="Menu.AgentKeyListDialog">
+  <data name="Menu.AgentKeyListDialog" xml:space="preserve">
     <value>代理转发(&amp;F)...</value>
   </data>
-  <data name="Form.KeyGenWizard._confirmLabel">
+  <data name="Form.KeyGenWizard._confirmLabel" xml:space="preserve">
     <value>确认(&amp;C)</value>
   </data>
-  <data name="Form.KeyGenWizard._passphraseLabel">
+  <data name="Form.KeyGenWizard._passphraseLabel" xml:space="preserve">
     <value>密码(&amp;P)</value>
   </data>
-  <data name="Form.KeyGenWizard._bitCountLabel">
+  <data name="Form.KeyGenWizard._bitCountLabel" xml:space="preserve">
     <value>位数(&amp;B)</value>
   </data>
-  <data name="Form.KeyGenWizard._algorithmLabel">
+  <data name="Form.KeyGenWizard._algorithmLabel" xml:space="preserve">
     <value>算法(&amp;A)</value>
   </data>
-  <data name="Form.KeyGenWizard._promptLabel1">
+  <data name="Form.KeyGenWizard._promptLabel1" xml:space="preserve">
     <value>该向导用于生成SSH2认证密钥。请输入算法、位数和密码。</value>
   </data>
-  <data name="Form.KeyGenWizard._nextButton">
+  <data name="Form.KeyGenWizard._nextButton" xml:space="preserve">
     <value>下一步</value>
   </data>
-  <data name="Form.KeyGenWizard._keygenLabel">
+  <data name="Form.KeyGenWizard._keygenLabel" xml:space="preserve">
     <value>正在生成。请在窗口内移动鼠标来生成随机数。</value>
   </data>
-  <data name="Form.KeyGenWizard._storePrivateKey">
+  <data name="Form.KeyGenWizard._storePrivateKey" xml:space="preserve">
     <value>私钥另存为(&amp;P)...</value>
   </data>
-  <data name="Form.KeyGenWizard._storeSECSHPublicKeyButton">
+  <data name="Form.KeyGenWizard._storeSECSHPublicKeyButton" xml:space="preserve">
     <value>以SECSH格式保存公钥(&amp;S)...</value>
   </data>
-  <data name="Form.KeyGenWizard._storeOpenSSHPublicKeyButton">
+  <data name="Form.KeyGenWizard._storeOpenSSHPublicKeyButton" xml:space="preserve">
     <value>以OpenSSH格式保存公钥(&amp;O)...</value>
   </data>
-  <data name="Form.KeyGenWizard._completeLabel">
+  <data name="Form.KeyGenWizard._completeLabel" xml:space="preserve">
     <value>向导已完成。请在本地保存私钥，远程主机保存公钥</value>
   </data>
-  <data name="Form.KeyGenWizard.Text">
+  <data name="Form.KeyGenWizard.Text" xml:space="preserve">
     <value>SSH密钥生成向导</value>
   </data>
-  <data name="Message.KeyGenWizard.NotMatch">
+  <data name="Message.KeyGenWizard.NotMatch" xml:space="preserve">
     <value>密码不一致</value>
   </data>
-  <data name="Message.KeyGenWizard.ConfirmEmptyPassphrase">
+  <data name="Message.KeyGenWizard.ConfirmEmptyPassphrase" xml:space="preserve">
     <value>确认生成无密码的密钥吗？</value>
   </data>
-  <data name="Message.KeyGenWizard.Finish">
+  <data name="Message.KeyGenWizard.Finish" xml:space="preserve">
     <value>结束</value>
   </data>
-  <data name="Message.KeyGenWizard.RandomNumberCompleted">
+  <data name="Message.KeyGenWizard.RandomNumberCompleted" xml:space="preserve">
     <value>已获取随机数，请等待几分钟以便生成密钥。</value>
   </data>
-  <data name="Message.KeyGenWizard.GenerationCompleted">
+  <data name="Message.KeyGenWizard.GenerationCompleted" xml:space="preserve">
     <value>密钥已生成</value>
   </data>
-  <data name="Caption.KeyGenWizard.SavePrivateKey">
+  <data name="Caption.KeyGenWizard.SavePrivateKey" xml:space="preserve">
     <value>保存私钥</value>
   </data>
-  <data name="Message.KeyGenWizard.KeySaveError">
+  <data name="Message.KeyGenWizard.KeySaveError" xml:space="preserve">
     <value>保存密钥失败。{0}</value>
   </data>
-  <data name="Caption.KeyGenWizard.SavePublicInSECSH">
+  <data name="Caption.KeyGenWizard.SavePublicInSECSH" xml:space="preserve">
     <value>以SECSH格式保存公钥</value>
   </data>
-  <data name="Caption.KeyGenWizard.SavePublicInOpenSSH">
+  <data name="Caption.KeyGenWizard.SavePublicInOpenSSH" xml:space="preserve">
     <value>以OpenSSH格式保存公钥</value>
   </data>
-  <data name="Form.AgentKeyListDialog.Text">
+  <data name="Form.AgentKeyListDialog.Text" xml:space="preserve">
     <value>用于代理转发的私匙列表</value>
   </data>
-  <data name="Form.AgentKeyListDialog._filenameHeader">
+  <data name="Form.AgentKeyListDialog._filenameHeader" xml:space="preserve">
     <value>文件名</value>
   </data>
-  <data name="Form.AgentKeyListDialog._statusHeader">
+  <data name="Form.AgentKeyListDialog._statusHeader" xml:space="preserve">
     <value>状态</value>
   </data>
-  <data name="Form.AgentKeyListDialog._commentHeader">
+  <data name="Form.AgentKeyListDialog._commentHeader" xml:space="preserve">
     <value>注释</value>
   </data>
-  <data name="Form.AgentKeyListDialog._addButton">
+  <data name="Form.AgentKeyListDialog._addButton" xml:space="preserve">
     <value>添加(&amp;A)...</value>
   </data>
-  <data name="Form.AgentKeyListDialog._removeButton">
+  <data name="Form.AgentKeyListDialog._removeButton" xml:space="preserve">
     <value>移除</value>
   </data>
-  <data name="Form.InputPassphraseDialog.Text">
+  <data name="Form.InputPassphraseDialog.Text" xml:space="preserve">
     <value>请输入密码</value>
   </data>
-  <data name="Form.InputPassphraseDialog._fileNameLabel">
+  <data name="Form.InputPassphraseDialog._fileNameLabel" xml:space="preserve">
     <value>文件名</value>
   </data>
-  <data name="Form.InputPassphraseDialog._passphraseLabel">
+  <data name="Form.InputPassphraseDialog._passphraseLabel" xml:space="preserve">
     <value>密码</value>
   </data>
-  <data name="Form.ChangePassphrase._lKeyFile">
+  <data name="Form.ChangePassphrase._lKeyFile" xml:space="preserve">
     <value>私钥文件</value>
   </data>
-  <data name="Form.ChangePassphrase._lCurrentPassphrase">
+  <data name="Form.ChangePassphrase._lCurrentPassphrase" xml:space="preserve">
     <value>当前密码</value>
   </data>
-  <data name="Form.ChangePassphrase._lNewPassphrase">
+  <data name="Form.ChangePassphrase._lNewPassphrase" xml:space="preserve">
     <value>新密码</value>
   </data>
-  <data name="Form.ChangePassphrase._lNewPassphraseAgain">
+  <data name="Form.ChangePassphrase._lNewPassphraseAgain" xml:space="preserve">
     <value>再次输入</value>
   </data>
-  <data name="Form.ChangePassphrase.Text">
+  <data name="Form.ChangePassphrase.Text" xml:space="preserve">
     <value>更改密码</value>
   </data>
-  <data name="Message.ChangePassphrase.PassphraseMismatch">
+  <data name="Message.ChangePassphrase.PassphraseMismatch" xml:space="preserve">
     <value>新密码不一致</value>
   </data>
-  <data name="Message.ChangePassphrase.AskEmptyPassphrase">
+  <data name="Message.ChangePassphrase.AskEmptyPassphrase" xml:space="preserve">
     <value>新密码为空，你确认吗？</value>
   </data>
-  <data name="Message.ChangePassphrase.NotifyChanged">
+  <data name="Message.ChangePassphrase.NotifyChanged" xml:space="preserve">
     <value>密码已更改</value>
   </data>
-  <data name="Message.KeyAgent.FileNotExist">
+  <data name="Message.KeyAgent.FileNotExist" xml:space="preserve">
     <value>{0} 是无效文件</value>
   </data>
-  <data name="Caption.PreferenceEditor.Bool">
+  <data name="Caption.PreferenceEditor.Bool" xml:space="preserve">
     <value>布尔</value>
   </data>
-  <data name="Caption.PreferenceEditor.Int">
+  <data name="Caption.PreferenceEditor.Int" xml:space="preserve">
     <value>整数</value>
   </data>
-  <data name="Caption.PreferenceEditor.String">
+  <data name="Caption.PreferenceEditor.String" xml:space="preserve">
     <value>字符串</value>
   </data>
-  <data name="Form.PreferenceEditor._nameHeader">
+  <data name="Form.PreferenceEditor._nameHeader" xml:space="preserve">
     <value>名称</value>
   </data>
-  <data name="Form.PreferenceEditor._typeHeader">
+  <data name="Form.PreferenceEditor._typeHeader" xml:space="preserve">
     <value>类型</value>
   </data>
-  <data name="Form.PreferenceEditor._valueHeader">
+  <data name="Form.PreferenceEditor._valueHeader" xml:space="preserve">
     <value>值</value>
   </data>
-  <data name="Form.PreferenceEditor._filterLabel">
+  <data name="Form.PreferenceEditor._filterLabel" xml:space="preserve">
     <value>过滤器</value>
   </data>
-  <data name="Form.PreferenceEditor._resetButton">
+  <data name="Form.PreferenceEditor._resetButton" xml:space="preserve">
     <value>全部重置</value>
   </data>
-  <data name="Form.PreferenceEditor.Text">
+  <data name="Form.PreferenceEditor.Text" xml:space="preserve">
     <value>详细选项编辑器</value>
   </data>
-  <data name="Command.PreferenceEditor">
+  <data name="Command.PreferenceEditor" xml:space="preserve">
     <value>详细选项编辑器</value>
   </data>
-  <data name="Menu.PreferenceEditor">
+  <data name="Menu.PreferenceEditor" xml:space="preserve">
     <value>详细选项编辑器。。。</value>
   </data>
-  <data name="Form.PreferenceItemEditor.Text">
+  <data name="Form.PreferenceItemEditor.Text" xml:space="preserve">
     <value>编辑条目</value>
   </data>
-  <data name="Form.PreferenceItemEditor._nameLabel">
+  <data name="Form.PreferenceItemEditor._nameLabel" xml:space="preserve">
     <value>名称</value>
   </data>
-  <data name="Form.PreferenceItemEditor._valueLabel">
+  <data name="Form.PreferenceItemEditor._valueLabel" xml:space="preserve">
     <value>值</value>
   </data>
-  <data name="Form.PreferenceItemEditor._resetButton">
+  <data name="Form.PreferenceItemEditor._resetButton" xml:space="preserve">
     <value>重置</value>
   </data>
-  <data name="Form.ShellSchemeEditor.Text">
+  <data name="Form.ShellSchemeEditor.Text" xml:space="preserve">
     <value>窗口配色编辑器</value>
   </data>
-  <data name="Form.ShellSchemeEditor._schemeCollectionGroup">
+  <data name="Form.ShellSchemeEditor._schemeCollectionGroup" xml:space="preserve">
     <value>窗口配色表</value>
   </data>
-  <data name="Form.ShellSchemeEditor._deleteSchemeButton">
+  <data name="Form.ShellSchemeEditor._deleteSchemeButton" xml:space="preserve">
     <value>删除</value>
   </data>
-  <data name="Form.ShellSchemeEditor._newSchemeButton">
+  <data name="Form.ShellSchemeEditor._newSchemeButton" xml:space="preserve">
     <value>新建</value>
   </data>
-  <data name="Form.ShellSchemeEditor._schemeLabel">
+  <data name="Form.ShellSchemeEditor._schemeLabel" xml:space="preserve">
     <value>方案</value>
   </data>
-  <data name="Form.ShellSchemeEditor._deleteCharLabel">
+  <data name="Form.ShellSchemeEditor._deleteCharLabel" xml:space="preserve">
     <value>删除一个字符</value>
   </data>
-  <data name="Form.ShellSchemeEditor._nameLabel">
+  <data name="Form.ShellSchemeEditor._nameLabel" xml:space="preserve">
     <value>名称</value>
   </data>
-  <data name="Form.ShellSchemeEditor._promptLabel">
+  <data name="Form.ShellSchemeEditor._promptLabel" xml:space="preserve">
     <value>提示(正则表达式)</value>
   </data>
-  <data name="Form.ShellSchemeEditor._deleteButton">
+  <data name="Form.ShellSchemeEditor._deleteButton" xml:space="preserve">
     <value>删除命令</value>
   </data>
-  <data name="Form.ShellSchemeEditor._alphabeticalSort">
+  <data name="Form.ShellSchemeEditor._alphabeticalSort" xml:space="preserve">
     <value>以字母方式排序</value>
   </data>
-  <data name="Form.ShellSchemeEditor._currentSchemeGroup">
+  <data name="Form.ShellSchemeEditor._currentSchemeGroup" xml:space="preserve">
     <value>方案 - {0}</value>
   </data>
-  <data name="Form.ShellSchemeEditor._itemLabel">
+  <data name="Form.ShellSchemeEditor._itemLabel" xml:space="preserve">
     <value>命令列表</value>
   </data>
-  <data name="Menu.ShellSchemeEditor">
+  <data name="Menu.ShellSchemeEditor" xml:space="preserve">
     <value>窗口配色编辑器...</value>
   </data>
-  <data name="Command.ShellSchemeEditor">
+  <data name="Command.ShellSchemeEditor" xml:space="preserve">
     <value>窗口配色编辑器</value>
   </data>
-  <data name="Message.ShellSchemeEditor.DuplicatedName">
+  <data name="Message.ShellSchemeEditor.DuplicatedName" xml:space="preserve">
     <value>已找到重复名称</value>
   </data>
-  <data name="Message.ShellSchemeEditor.EmptyName">
+  <data name="Message.ShellSchemeEditor.EmptyName" xml:space="preserve">
     <value>方法名称为空</value>
   </data>
-  <data name="Message.ShellSchemeEditor.PromptError">
+  <data name="Message.ShellSchemeEditor.PromptError" xml:space="preserve">
     <value>提示符必须是一个正确的正则表达式</value>
   </data>
-  <data name="Enum.StartupAction.DoNothing">
+  <data name="Enum.StartupAction.DoNothing" xml:space="preserve">
     <value>无动作</value>
   </data>
-  <data name="Enum.StartupAction.TelnetSSHDialog">
+  <data name="Enum.StartupAction.TelnetSSHDialog" xml:space="preserve">
     <value>打开Telnet/SSH登陆对话框</value>
   </data>
-  <data name="Enum.StartupAction.OpenCygwin">
+  <data name="Enum.StartupAction.OpenCygwin" xml:space="preserve">
     <value>打开Cygwin连接</value>
   </data>
-  <data name="Message.AboutBox.EnterGuevara">
+  <data name="Message.AboutBox.EnterGuevara" xml:space="preserve">
     <value>欢迎使用Guevara模式，它是Poderosa的旧称</value>
   </data>
-  <data name="Message.AboutBox.ExitGuevara">
+  <data name="Message.AboutBox.ExitGuevara" xml:space="preserve">
     <value>不使用Guevara模式</value>
   </data>
-  <data name="Form.AboutBox.Text">
+  <data name="Form.AboutBox.Text" xml:space="preserve">
     <value>关于Poderosa</value>
   </data>
 </root>

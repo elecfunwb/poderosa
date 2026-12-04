@@ -1,143 +1,249 @@
-﻿<root>
-  <resheader name="ResMimeType">
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
   </resheader>
-  <resheader name="Version">
-    <value>1.0.0.0</value>
+  <resheader name="version">
+    <value>2.0</value>
   </resheader>
-  <resheader name="Reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=1.0.3102.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <resheader name="Writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=1.0.3102.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Common.OK">
+  <data name="Common.OK" xml:space="preserve">
     <value>确定</value>
   </data>
-  <data name="Common.Cancel">
+  <data name="Common.Cancel" xml:space="preserve">
     <value>取消</value>
   </data>
-  <data name="Message.SSHConnector.Cancelled">
+  <data name="Message.SSHConnector.Cancelled" xml:space="preserve">
     <value>停止连接</value>
   </data>
-  <data name="Form.CygwinLoginDialog._homeDirectoryLabel">
+  <data name="Form.CygwinLoginDialog._homeDirectoryLabel" xml:space="preserve">
     <value>Home路径</value>
   </data>
-  <data name="Form.CygwinLoginDialog._lMessage">
+  <data name="Form.CygwinLoginDialog._lMessage" xml:space="preserve">
     <value>如果无法启动命令行，请重新编译CygTerm</value>
   </data>
-  <data name="Form.CygwinLoginDialog._advancedOptionCheck">
+  <data name="Form.CygwinLoginDialog._advancedOptionCheck" xml:space="preserve">
     <value>高级选项</value>
   </data>
-  <data name="Form.CygwinLoginDialog._shellLabel">
+  <data name="Form.CygwinLoginDialog._shellLabel" xml:space="preserve">
     <value>命令行</value>
   </data>
-  <data name="Form.CygwinLoginDialog.TextCygwin">
+  <data name="Form.CygwinLoginDialog.TextCygwin" xml:space="preserve">
     <value>连接cygwin</value>
   </data>
-  <data name="Form.CygwinLoginDialog.TextSFU">
+  <data name="Form.CygwinLoginDialog.TextSFU" xml:space="preserve">
     <value>连接SFU</value>
   </data>
-  <data name="Form.CygwinLoginDialog._logTypeLabel">
+  <data name="Form.CygwinLoginDialog._logTypeLabel" xml:space="preserve">
     <value>日志类型</value>
   </data>
-  <data name="Form.CygwinLoginDialog._logFileLabel">
+  <data name="Form.CygwinLoginDialog._logFileLabel" xml:space="preserve">
     <value>日志文件</value>
   </data>
-  <data name="Message.CygwinLoginDialog.EmptyHomeDirectory">
+  <data name="Message.CygwinLoginDialog.EmptyHomeDirectory" xml:space="preserve">
     <value>Home路径为空</value>
   </data>
-  <data name="Message.CygwinLoginDialog.EmptyShell">
+  <data name="Message.CygwinLoginDialog.EmptyShell" xml:space="preserve">
     <value>命令行为空</value>
   </data>
-  <data name="Caption.CygwinLoginDialog.ConnectingCygwin">
+  <data name="Caption.CygwinLoginDialog.ConnectingCygwin" xml:space="preserve">
     <value>正在连接到cygwin...(按Ctrl+C停止)</value>
   </data>
-  <data name="Caption.CygwinLoginDialog.ConnectingSFU">
+  <data name="Caption.CygwinLoginDialog.ConnectingSFU" xml:space="preserve">
     <value>正在连接到SFU...(按Ctrl+C停止)</value>
   </data>
-  <data name="Message.CygwinLoginDialog.ConnectionError">
+  <data name="Message.CygwinLoginDialog.ConnectionError" xml:space="preserve">
     <value>连接错误</value>
   </data>
-  <data name="Message.AddressNotResolved">
+  <data name="Message.AddressNotResolved" xml:space="preserve">
     <value>无法获取主机{0}的IP</value>
   </data>
-  <data name="Message.FailedToConnectPort">
+  <data name="Message.FailedToConnectPort" xml:space="preserve">
     <value>连接主机{0}的端口{1}失败</value>
   </data>
-  <data name="Message.FailedToConnectAddress">
+  <data name="Message.FailedToConnectAddress" xml:space="preserve">
     <value>连接主机{0}失败</value>
   </data>
-  <data name="Message.ConnectionTimedOut">
+  <data name="Message.ConnectionTimedOut" xml:space="preserve">
     <value>连接超时</value>
   </data>
-  <data name="Message.CygwinUtil.KeyNotFound">
+  <data name="Message.CygwinUtil.KeyNotFound" xml:space="preserve">
     <value>注册表中找不到Cygwin，它可能没有正确安装</value>
   </data>
-  <data name="Message.SFUUtil.KeyNotFound">
+  <data name="Message.SFUUtil.KeyNotFound" xml:space="preserve">
     <value>注册表中找不到{0}，Unix的服务可能没有正确安装</value>
   </data>
-  <data name="Message.CygwinUtil.CygtermExeNotFound">
+  <data name="Message.CygwinUtil.CygtermExeNotFound" xml:space="preserve">
     <value>找不到cygterm.exe</value>
   </data>
-  <data name="Message.CygwinUtil.FailedToRunCygterm">
+  <data name="Message.CygwinUtil.FailedToRunCygterm" xml:space="preserve">
     <value>运行cygterm失败</value>
   </data>
-  <data name="Message.CygwinUtil.FailedToConnect">
+  <data name="Message.CygwinUtil.FailedToConnect" xml:space="preserve">
     <value>连接到cygwin时发生错误</value>
   </data>
-  <data name="Message.SFUUtil.FailedToConnect">
+  <data name="Message.SFUUtil.FailedToConnect" xml:space="preserve">
     <value>连接到Unix的服务  时发生错误</value>
   </data>
-  <data name="Message.HostKeyChecker.AskHostKeyRegister">
+  <data name="Message.HostKeyChecker.AskHostKeyRegister" xml:space="preserve">
     <value>SSH服务器的公匙不在已知的SSH主机缓存中，是否注册后继续？</value>
   </data>
-  <data name="Message.HostKeyChecker.AskHostKeyRenew">
+  <data name="Message.HostKeyChecker.AskHostKeyRenew" xml:space="preserve">
     <value>SSH服务器的公匙与保存的不一至，是否更新后继续？</value>
   </data>
-  <data name="Message.SSHSocket.FailedToStartShell">
+  <data name="Message.SSHSocket.FailedToStartShell" xml:space="preserve">
     <value>命令行打开失败</value>
   </data>
-  <data name="Message.SSHSocket.AuthenticationFailed">
+  <data name="Message.SSHSocket.AuthenticationFailed" xml:space="preserve">
     <value>认证失败</value>
   </data>
-  <data name="Message.Telnet.FailedToSendTerminalType">
+  <data name="Message.Telnet.FailedToSendTerminalType" xml:space="preserve">
     <value>指定终端类型时失败</value>
   </data>
-  <data name="Message.Telnet.FailedToSendWidnowSize">
+  <data name="Message.Telnet.FailedToSendWidnowSize" xml:space="preserve">
     <value>指定窗口大小时失败</value>
   </data>
-  <data name="Message.Telnet.FailedToSendSuppressGoAhead">
+  <data name="Message.Telnet.FailedToSendSuppressGoAhead" xml:space="preserve">
     <value>指定SuppressGoAhead选项时失败</value>
   </data>
-  <data name="Caption.TCPTerminalConnection.UsingSOCKS">
+  <data name="Caption.TCPTerminalConnection.UsingSOCKS" xml:space="preserve">
     <value>(使用SOCKS)</value>
   </data>
-  <data name="Message.SSHTerminalconnection.BreakError">
+  <data name="Message.SSHTerminalconnection.BreakError" xml:space="preserve">
     <value>发送中止信号时失败。请确认SSH服务器是否支持中止信号</value>
   </data>
-  <data name="Message.SSHTerminalConnection.ReproduceErrorOnSSH1">
+  <data name="Message.SSHTerminalConnection.ReproduceErrorOnSSH1" xml:space="preserve">
     <value>重新创建SSH1连接时，必须设置SSH选项页中的“记住密码直到程序退出”选项</value>
   </data>
-  <data name="Message.SSHTerminalConnection.ReproduceErrorOnSSH2">
+  <data name="Message.SSHTerminalConnection.ReproduceErrorOnSSH2" xml:space="preserve">
     <value>重新创建已关闭的SSH2连接时，必须设置SSH选项页中的“记住密码直到程序退出”选项</value>
   </data>
-  <data name="Message.SerialTerminalConnection.ReproduceError">
+  <data name="Message.SerialTerminalConnection.ReproduceError" xml:space="preserve">
     <value>串口连接不能重新创建</value>
   </data>
-  <data name="Message.SerialTerminalConnection.ConfigError">
+  <data name="Message.SerialTerminalConnection.ConfigError" xml:space="preserve">
     <value>配置串口时失败</value>
   </data>
-  <data name="Message.SSHTerminalConnection.CloseError">
+  <data name="Message.SSHTerminalConnection.CloseError" xml:space="preserve">
     <value>关闭连接时出现错误</value>
   </data>
-  <data name="Enum.IPVersionPriority.Both">
+  <data name="Enum.IPVersionPriority.Both" xml:space="preserve">
     <value>无限制</value>
   </data>
-  <data name="Enum.IPVersionPriority.V4Only">
+  <data name="Enum.IPVersionPriority.V4Only" xml:space="preserve">
     <value>只使用IPv4</value>
   </data>
-  <data name="Enum.IPVersionPriority.V6Only">
+  <data name="Enum.IPVersionPriority.V6Only" xml:space="preserve">
     <value>只使用IPv6</value>
   </data>
 </root>
