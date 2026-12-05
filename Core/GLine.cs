@@ -1264,6 +1264,75 @@ namespace Poderosa.Document {
         }
 
         /// <summary>
+        /// 对文本区间应用高亮颜色。区间以 ToNormalString() 结果中的字符位置来指定。
+        /// </summary>
+        /// <param name="textStart">起始字符位置（包含）</param>
+        /// <param name="textLength">字符长度</param>
+        /// <param name="foreColor">文字颜色</param>
+        /// <param name="backColor">背景色</param>
+        internal void ApplyHighlight(int textStart, int textLength, Color foreColor, Color backColor) {
+            lock (this) {
+                if (textStart < 0 || textLength <= 0)
+                    return;
+
+                int lastNonNulIndex = _displayLength - 1;
+                while (lastNonNulIndex >= 0 && _cell[lastNonNulIndex].Char.CodePoint == 0) {
+                    lastNonNulIndex--;
+                }
+
+                if (lastNonNulIndex < 0)
+                    return;
+
+                int textIndex = 0;
+                int cellStart = -1;
+                int cellEnd = -1;
+                char[] temp = GetInternalTemporaryCharBuffer(2);
+
+                for (int i = 0; i <= lastNonNulIndex; i++) {
+                    GChar ch = _cell[i].Char;
+                    if (ch.IsRightHalf)
+                        continue;
+
+                    ch = NulToSpace(ch);
+                    int len = ch.WriteTo(temp, 0);
+
+                    if (textIndex + len <= textStart) {
+                        textIndex += len;
+                        continue;
+                    }
+
+                    if (textIndex >= textStart + textLength)
+                        break;
+
+                    if (cellStart < 0)
+                        cellStart = i;
+                    cellEnd = i + (ch.IsWideWidth ? 2 : 1);
+                    textIndex += len;
+                }
+
+                if (cellStart < 0 || cellEnd <= cellStart)
+                    return;
+
+                if (cellEnd > _cell.Length)
+                    cellEnd = _cell.Length;
+
+                if (_color24 == null)
+                    _color24 = new GColor24[_cell.Length];
+
+                for (int i = cellStart; i < cellEnd; i++) {
+                    GAttr attr = _cell[i].Attr;
+                    attr = attr.CopyWith24bitForeColor();
+                    attr = attr.CopyWith24bitBackColor();
+                    _cell[i].Attr = attr;
+                    _color24[i].ForeColor = foreColor;
+                    _color24[i].BackColor = backColor;
+                }
+
+                UpdateSameToPreviousForCellsChanged(cellStart, cellEnd);
+            }
+        }
+
+        /// <summary>
         /// Returns whether the specified cell is a right-half of a wide-width character.
         /// </summary>
         /// <param name="index">cell index</param>

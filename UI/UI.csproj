@@ -99,6 +99,7 @@
     <Compile Include="TabBar.cs">
       <SubType>UserControl</SubType>
     </Compile>
+    <Compile Include="ThemePalette.cs" />
     <Compile Include="ThreeButtonMessageBox.cs">
       <SubType>Form</SubType>
     </Compile>

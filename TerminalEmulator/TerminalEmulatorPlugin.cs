@@ -24,6 +24,7 @@ using Poderosa.Sessions;
 using Poderosa.Preferences;
 using Poderosa.Forms;
 using Poderosa.Commands;
+using Poderosa.View;
 
 [assembly: PluginDeclaration(typeof(Poderosa.Terminal.TerminalEmulatorPlugin))]
 
@@ -81,6 +82,7 @@ namespace Poderosa.Terminal {
             _shellSchemeCollection = new ShellSchemeCollection();
 
             GEnv.Init();
+            ThemePalette.CurrentChanged += new EventHandler(OnApplicationThemeChanged);
             IPluginManager pm = poderosa.PluginManager;
             ICoreServices cs = (ICoreServices)poderosa.GetAdapter(typeof(ICoreServices));
             Debug.Assert(cs != null);
@@ -140,6 +142,38 @@ namespace Poderosa.Terminal {
 
             // Preferences for XTerm
             cs.PreferenceExtensionPoint.RegisterExtension(XTermPreferences.Instance);
+        }
+
+        private static bool _defaultColorsCaptured;
+        private static Color _originalTerminalForeColor;
+        private static Color _originalTerminalBackColor;
+
+        /// <summary>
+        /// 应用程序配色方案改变时，同步默认终端前景色与背景色。
+        /// </summary>
+        private static void OnApplicationThemeChanged(object sender, EventArgs e) {
+            try {
+                RenderProfile profile = GEnv.DefaultRenderProfile;
+
+                if (!_defaultColorsCaptured) {
+                    _defaultColorsCaptured = true;
+                    _originalTerminalForeColor = profile.ForeColor;
+                    _originalTerminalBackColor = profile.BackColor;
+                }
+
+                ThemePalette palette = ThemePalette.Current;
+                if (palette.Kind == ThemeKind.Light) {
+                    // 浅色方案使用用户原来的终端配色
+                    profile.ForeColor = _originalTerminalForeColor;
+                    profile.BackColor = _originalTerminalBackColor;
+                }
+                else {
+                    profile.ForeColor = palette.TerminalForeColor;
+                    profile.BackColor = palette.TerminalBackColor;
+                }
+            }
+            catch (Exception) {
+            }
         }
 
         #region ITerminalEmulatorPlugin

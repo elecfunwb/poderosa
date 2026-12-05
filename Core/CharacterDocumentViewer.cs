@@ -520,6 +520,11 @@ namespace Poderosa.View {
 
             //以下、_transientLinesにはparam.LineFromから示される値が入っていることに注意
 
+            //キーワードハイライトの適用（描画用の一時行に対してのみ）
+            for (int i = 0; i < _transientLines.Count; i++) {
+                KeywordHighlightManager.Apply(_transientLines[i]);
+            }
+
             //選択領域の描画
             if (!_textSelection.IsEmpty) {
                 TextSelection.TextPoint from = _textSelection.HeadPoint;

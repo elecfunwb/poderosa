@@ -180,6 +180,15 @@ namespace Poderosa.Commands {
             cm.Register(new BasicCommand("org.poderosa.core.application.openweb",
                 "Command.PoderosaWeb", _dialog, Keys.None, new ExecuteDelegate(CmdOpenWeb)));
 
+            cm.Register(new GeneralCommandImpl("org.poderosa.core.appearance.highlightsettings",
+                null, "配置关键字高亮...", _dialog,
+                new ExecuteDelegate(CmdHighlightSettings),
+                new CanExecuteDelegate(delegate(ICommandTarget target) { return true; })));
+            cm.Register(new GeneralCommandImpl("org.poderosa.core.appearance.highlighttoggle",
+                null, "启用关键字高亮", _dialog,
+                new ExecuteDelegate(CmdToggleHighlight),
+                new CanExecuteDelegate(delegate(ICommandTarget target) { return true; })));
+
             //これはGeneralCommandではない
             _docActivationCommand = new DocActivationCommand();
         }
@@ -426,6 +435,24 @@ namespace Poderosa.Commands {
             catch (Exception) {
                 return CommandResult.Failed;
             }
+        }
+
+        //关键字高亮设置的菜单与命令
+        private static CommandResult CmdHighlightSettings(ICommandTarget target) {
+            IPoderosaMainWindow window = CommandTargetUtil.AsWindow(target);
+
+            using (HighlightSettingsDialog dialog = new HighlightSettingsDialog(KeywordHighlightManager.Settings)) {
+                DialogResult result = window != null ? dialog.ShowDialog(window.AsForm()) : dialog.ShowDialog();
+                if (result == DialogResult.OK)
+                    KeywordHighlightManager.UpdateSettings(dialog.Result);
+            }
+
+            return CommandResult.Succeeded;
+        }
+
+        private static CommandResult CmdToggleHighlight(ICommandTarget target) {
+            KeywordHighlightManager.SetEnabled(!KeywordHighlightManager.Enabled);
+            return CommandResult.Succeeded;
         }
 
         //delegate util

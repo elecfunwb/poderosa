@@ -106,13 +106,14 @@ namespace Poderosa.Forms {
             TabBarDrawing t = new TabBarDrawing();
             t._font = new Font(SystemFonts.DefaultFont.Name, 9f);
 
-            Color c = SystemColors.Control;
+            ThemePalette p = ThemePalette.Current;
+            Color c = p.TabInactiveBackColor;
             t._backgroundColor = c;
 
             t._roundRectColors = new DrawUtil.RoundRectColors();
-            t._roundRectColors.border_color = DrawUtil.ToCOLORREF(DrawUtil.DarkColor(Color.Orange));
-            t._roundRectColors.inner_color = DrawUtil.ToCOLORREF(SystemColors.Control);
-            t._roundRectColors.outer_color = DrawUtil.ToCOLORREF(SystemColors.Control);
+            t._roundRectColors.border_color = DrawUtil.ToCOLORREF(p.BorderColor);
+            t._roundRectColors.inner_color = DrawUtil.ToCOLORREF(c);
+            t._roundRectColors.outer_color = DrawUtil.ToCOLORREF(c);
             t._roundRectColors.lightlight_color = DrawUtil.MergeColor(t._roundRectColors.border_color, t._roundRectColors.outer_color);
             t._roundRectColors.light_color = DrawUtil.MergeColor(t._roundRectColors.lightlight_color, t._roundRectColors.border_color);
 
@@ -122,13 +123,14 @@ namespace Poderosa.Forms {
             TabBarDrawing t = new TabBarDrawing();
             t._font = new Font(normal.Font, normal.Font.Style | FontStyle.Bold);
 
-            Color c = SystemColors.ControlLightLight;
+            ThemePalette p = ThemePalette.Current;
+            Color c = p.TabActiveBackColor;
             t._backgroundColor = c;
 
             t._roundRectColors = new DrawUtil.RoundRectColors();
-            t._roundRectColors.border_color = DrawUtil.ToCOLORREF(SystemColors.ControlDarkDark);
+            t._roundRectColors.border_color = DrawUtil.ToCOLORREF(p.BorderColor);
             t._roundRectColors.inner_color = DrawUtil.ToCOLORREF(c);
-            t._roundRectColors.outer_color = DrawUtil.ToCOLORREF(SystemColors.Control);
+            t._roundRectColors.outer_color = DrawUtil.ToCOLORREF(p.TabInactiveBackColor);
             t._roundRectColors.lightlight_color = DrawUtil.MergeColor(t._roundRectColors.border_color, t._roundRectColors.outer_color);
             t._roundRectColors.light_color = DrawUtil.MergeColor(t._roundRectColors.lightlight_color, t._roundRectColors.border_color);
 
@@ -174,6 +176,29 @@ namespace Poderosa.Forms {
         static TabBar() {
             _widthComparer = new TabBarButton.WidthComparer();
             _dragAndDrop = new DragAndDropSupport();
+            ThemePalette.CurrentChanged += new EventHandler(OnThemePaletteChanged);
+        }
+
+        private static void OnThemePaletteChanged(object sender, EventArgs e) {
+            ResetDrawingCache();
+        }
+
+        private static void EnsureDrawingCache() {
+            if (_normalDrawing == null) {
+                _normalDrawing = TabBarDrawing.CreateNormalStyle(null);
+                _activeDrawing = TabBarDrawing.CreateActiveStyle(_normalDrawing, null);
+            }
+        }
+
+        private static void ResetDrawingCache() {
+            if (_normalDrawing != null) {
+                _normalDrawing.Dispose();
+                _normalDrawing = null;
+            }
+            if (_activeDrawing != null) {
+                _activeDrawing.Dispose();
+                _activeDrawing = null;
+            }
         }
 
         public TabBar(TabBarTable parent) {
@@ -185,25 +210,35 @@ namespace Poderosa.Forms {
             this.AllowDrop = true;
 #endif
             this.Height = UNITHEIGHT;
+            this.BackColor = ThemePalette.Current.TabBarBackColor;
+            ThemePalette.CurrentChanged += new EventHandler(OnTabBarThemeChanged);
+        }
+
+        private void OnTabBarThemeChanged(object sender, EventArgs e) {
+            this.BackColor = ThemePalette.Current.TabBarBackColor;
+            this.Invalidate(true);
+        }
+
+        protected override void Dispose(bool disposing) {
+            if (disposing)
+                ThemePalette.CurrentChanged -= new EventHandler(OnTabBarThemeChanged);
+            base.Dispose(disposing);
         }
         protected override void OnLoad(EventArgs e) {
             base.OnLoad(e);
-            if (_normalDrawing == null) {
-                Graphics g = this.CreateGraphics();
-                _normalDrawing = TabBarDrawing.CreateNormalStyle(g);
-                _activeDrawing = TabBarDrawing.CreateActiveStyle(_normalDrawing, g);
-                g.Dispose();
-            }
+            EnsureDrawingCache();
         }
 
         //プロパティ
         internal TabBarDrawing NormalDrawing {
             get {
+                EnsureDrawingCache();
                 return _normalDrawing;
             }
         }
         internal TabBarDrawing ActiveDrawing {
             get {
+                EnsureDrawingCache();
                 return _activeDrawing;
             }
         }
@@ -463,10 +498,13 @@ namespace Poderosa.Forms {
                 base.OnPaint(arg);
                 //上に区切り線を引く
                 Graphics g = arg.Graphics;
-                Pen p = SystemPens.WindowFrame;
-                g.DrawLine(p, 0, 0, Width, 0);
-                p = SystemPens.ControlLight;
-                g.DrawLine(p, 0, 1, Width, 1);
+                ThemePalette palette = ThemePalette.Current;
+                using (Pen p = new Pen(palette.BorderColor)) {
+                    g.DrawLine(p, 0, 0, Width, 0);
+                }
+                using (Pen p = new Pen(palette.TabInactiveBackColor)) {
+                    g.DrawLine(p, 0, 1, Width, 1);
+                }
 
                 //DropPoint Effect
                 if (_dragAndDrop.OwnsDropPoint(this)) {
@@ -747,6 +785,8 @@ namespace Poderosa.Forms {
         protected override void OnPaint(PaintEventArgs e) {
             //ToDo あとで選択性にする
             Graphics g = e.Graphics;
+            ThemePalette palette = ThemePalette.Current;
+            this.BackColor = GetDrawing().BackgroundColor;
 #if false //旧Poderosa風描画
             base.OnPaint(e);
             //border
@@ -758,24 +798,23 @@ namespace Poderosa.Forms {
             if (_selected) {
                 base.OnPaint(e); //背景塗る
                 DrawUtil.DrawRoundRect(g, 0, 0, this.Width - 1, this.Height - 1, _parent.ActiveDrawing.RoundRectColors);
-                DrawOrangeBar(g);
+                DrawAccentBar(g);
             }
             else {
-                DrawUtil.FillHorizontalGradation(g, 0, 0, this.Width - 1, this.Height - 1, SystemColors.ControlLightLight, SystemColors.Control);
+                DrawUtil.FillHorizontalGradation(g, 0, 0, this.Width - 1, this.Height - 1, palette.TabInactiveGradientBegin, palette.TabInactiveGradientEnd);
                 //常にボタン風にするため周りを常に描画
                 DrawUtil.DrawRoundRect(g, 0, 0, this.Width - 1, this.Height - 1, _parent.NormalDrawing.RoundRectColors);
                 if (_mouseEnter)
-                    DrawOrangeBar(g);
+                    DrawAccentBar(g);
             }
 #endif
 
             DrawButtonInternal(g);
         }
-        private void DrawOrangeBar(Graphics g) {
-            //オレンジキャプション
-            Brush b = new SolidBrush(Color.Orange);
-            g.FillRectangle(b, 1, 0, this.Width - 2, 2);
-            b.Dispose();
+        private void DrawAccentBar(Graphics g) {
+            using (Brush b = new SolidBrush(ThemePalette.Current.AccentColor)) {
+                g.FillRectangle(b, 1, 0, this.Width - 2, 2);
+            }
         }
 
 
@@ -826,15 +865,20 @@ namespace Poderosa.Forms {
             }
 
             TabBarDrawing drawing = GetDrawing();
+            ThemePalette palette = ThemePalette.Current;
+            Color indexColor = palette.TabTextColor;
+            Color captionColor = _selected ? palette.TabActiveTextColor : palette.TabTextColor;
 
             if (_showIndexText) {
                 SizeF indexTextSize = g.MeasureString(_indexText, drawing.Font);
-                g.DrawString(
-                    _indexText,
-                    drawing.Font,
-                    SystemBrushes.ControlDark,
-                    x,
-                    (clientSize.Height - (int)Math.Ceiling(indexTextSize.Height) + 1) / 2 + offsetY);
+                using (Brush b = new SolidBrush(indexColor)) {
+                    g.DrawString(
+                        _indexText,
+                        drawing.Font,
+                        b,
+                        x,
+                        (clientSize.Height - (int)Math.Ceiling(indexTextSize.Height) + 1) / 2 + offsetY);
+                }
                 x += (int)Math.Floor(indexTextSize.Width) + TEXT_MARGIN;
             }
 
@@ -845,12 +889,14 @@ namespace Poderosa.Forms {
                     Math.Max(0, clientSize.Width - x - TEXT_MARGIN),
                     clientSize.Height);
 
-            g.DrawString(
-                _tabKey.Caption,
-                drawing.Font,
-                SystemBrushes.ControlText,
-                captionRect,
-                _captionFormat);
+            using (Brush b = new SolidBrush(captionColor)) {
+                g.DrawString(
+                    _tabKey.Caption,
+                    drawing.Font,
+                    b,
+                    captionRect,
+                    _captionFormat);
+            }
         }
 
         private TabBarDrawing GetDrawing() {
@@ -1111,6 +1157,19 @@ namespace Poderosa.Forms {
             _bars = new List<TabBar>();
             _captureState = new CaptureStyleReplaceState(this);
             this.Enabled = true;
+            this.BackColor = ThemePalette.Current.TabBarBackColor;
+            ThemePalette.CurrentChanged += new EventHandler(OnTabBarThemeChanged);
+        }
+
+        private void OnTabBarThemeChanged(object sender, EventArgs e) {
+            this.BackColor = ThemePalette.Current.TabBarBackColor;
+            this.Invalidate(true);
+        }
+
+        protected override void Dispose(bool disposing) {
+            if (disposing)
+                ThemePalette.CurrentChanged -= new EventHandler(OnTabBarThemeChanged);
+            base.Dispose(disposing);
         }
         public TabKey ActiveTabKey {
             get {

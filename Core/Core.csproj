@@ -81,6 +81,7 @@
     <Reference Include="System.Drawing" />
     <Reference Include="System.ServiceModel" />
     <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AboutBox.cs">
@@ -89,6 +90,7 @@
     <Compile Include="AboutBoxEx.cs" />
     <Compile Include="BasicCommands.cs" />
     <Compile Include="BasicMenus.cs" />
+    <Compile Include="AppearanceSettings.cs" />
     <Compile Include="Caret.cs" />
     <Compile Include="CharacterDocument.cs" />
     <Compile Include="CharacterDocumentViewer.cs">
@@ -112,6 +114,11 @@
     </Compile>
     <Compile Include="GenericsUtil.cs" />
     <Compile Include="GLine.cs" />
+    <Compile Include="HighlightSettingsDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="KeywordHighlightManager.cs" />
+    <Compile Include="KeywordHighlightSettings.cs" />
     <Compile Include="ListenerList.cs" />
     <Compile Include="MacroEngineEx.cs" />
     <Compile Include="MainWindow.cs">

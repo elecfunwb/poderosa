@@ -176,6 +176,8 @@ namespace Poderosa.Forms {
                 _toolStripContainer.Reload();
 
             this.ResumeLayout();
+
+            AppearanceSettings.ApplyToWindow(this);
         }
         public void ReloadPreference(ICoreServicePreference pref) {
             IPoderosaAboutBoxFactory af = AboutBoxUtil.GetCurrentAboutBoxFactory();

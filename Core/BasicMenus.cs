@@ -158,6 +158,99 @@ namespace Poderosa.Commands {
         }
     }
 
+    // 关键字高亮与配色方案
+    internal class AppearanceMenuGroup : PoderosaMenuGroupImpl {
+        public AppearanceMenuGroup()
+            : base(CreateChildMenus()) {
+            _positionType = PositionType.Last;
+        }
+        private static IPoderosaMenu[] CreateChildMenus() {
+            return new IPoderosaMenu[] {
+                new LiteralMenuItem("org.poderosa.core.appearance.highlighttoggle", "启用关键字高亮",
+                    delegate(ICommandTarget target) { return KeywordHighlightManager.Enabled; }),
+                new LiteralMenuItem("org.poderosa.core.appearance.highlightsettings", "配置关键字高亮...", null),
+                new ThemeMenuFolder()
+            };
+        }
+    }
+
+    internal class LiteralMenuItem : PoderosaMenuItemImpl {
+        public LiteralMenuItem(string commandID, string text, CheckedDelegate checkedDelegate)
+            : base(commandID, text) {
+            if (checkedDelegate != null)
+                _checked = checkedDelegate;
+        }
+    }
+
+    internal class ThemeMenuFolder : IPoderosaMenuFolder {
+        public IPoderosaMenuGroup[] ChildGroups {
+            get {
+                return new IPoderosaMenuGroup[] {
+                    new PoderosaMenuGroupImpl(new IPoderosaMenu[] {
+                        new ThemeMenuItem(ThemeKind.Light, "浅色"),
+                        new ThemeMenuItem(ThemeKind.Dark, "深色"),
+                        new ThemeMenuItem(ThemeKind.Gray, "灰色")
+                    })
+                };
+            }
+        }
+
+        public string Text {
+            get { return "配色方案"; }
+        }
+
+        public bool IsEnabled(ICommandTarget target) {
+            return true;
+        }
+
+        public bool IsChecked(ICommandTarget target) {
+            return false;
+        }
+
+        public IAdaptable GetAdapter(Type adapter) {
+            return WindowManagerPlugin.Instance.PoderosaWorld.AdapterManager.GetAdapter(this, adapter);
+        }
+
+        private class ThemeMenuItem : IPoderosaMenuItem, IPoderosaCommand {
+            private readonly ThemeKind _kind;
+            private readonly string _text;
+
+            public ThemeMenuItem(ThemeKind kind, string text) {
+                _kind = kind;
+                _text = text;
+            }
+
+            public IPoderosaCommand AssociatedCommand {
+                get { return this; }
+            }
+
+            public string Text {
+                get { return _text; }
+            }
+
+            public bool IsEnabled(ICommandTarget target) {
+                return true;
+            }
+
+            public bool IsChecked(ICommandTarget target) {
+                return AppearanceSettings.CurrentTheme == _kind;
+            }
+
+            public IAdaptable GetAdapter(Type adapter) {
+                return WindowManagerPlugin.Instance.PoderosaWorld.AdapterManager.GetAdapter(this, adapter);
+            }
+
+            public CommandResult InternalExecute(ICommandTarget target, params IAdaptable[] args) {
+                AppearanceSettings.SetTheme(_kind);
+                return CommandResult.Succeeded;
+            }
+
+            public bool CanExecute(ICommandTarget target) {
+                return true;
+            }
+        }
+    }
+
     //ちょっと特殊な奴
     internal class SetTabRowCountMenu : IPoderosaMenuFolder {
         public IPoderosaMenuGroup[] ChildGroups {

@@ -54,6 +54,7 @@ namespace Poderosa.Forms {
 
             _splitMenuGroup = new SplitMenuGroup();
 #if !UNITTEST
+            _toolMenu.ExtensionPoint.RegisterExtension(new AppearanceMenuGroup());
             _windowMenu.ExtensionPoint.RegisterExtension(_splitMenuGroup);
             _windowMenu.ExtensionPoint.RegisterExtension(new CloseAllMenuGroup(_splitMenuGroup));
             _windowMenu.ExtensionPoint.RegisterExtension(new SetTabRowCountMenuGroup(_splitMenuGroup));
