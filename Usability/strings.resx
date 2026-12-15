@@ -351,6 +351,9 @@
   <data name="Form.OptionDialog._allowsScrollInAppMode" xml:space="preserve">
     <value>Allow &amp;scroll in application mode</value>
   </data>
+  <data name="Form.OptionDialog._scrollToLatestOnReception" xml:space="preserve">
+    <value>Scroll to latest position when characters are received</value>
+  </data>
   <data name="Form.OptionDialog._keepAliveCheck" xml:space="preserve">
     <value>Send &amp;keep-alive packet periodically (every</value>
   </data>

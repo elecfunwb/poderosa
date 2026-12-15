@@ -351,6 +351,9 @@
   <data name="Form.OptionDialog._allowsScrollInAppMode" xml:space="preserve">
     <value>アプリケーションモードでもスクロールを許可する(&amp;S)</value>
   </data>
+  <data name="Form.OptionDialog._scrollToLatestOnReception" xml:space="preserve">
+    <value>文字を受信したら最新位置へスクロールする(&amp;R)</value>
+  </data>
   <data name="Form.OptionDialog._keepAliveCheck" xml:space="preserve">
     <value>KeepAliveパケットを送信する(&amp;K)(</value>
   </data>

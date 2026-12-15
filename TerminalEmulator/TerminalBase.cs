@@ -388,6 +388,10 @@ namespace Poderosa.Terminal {
                     TerminalDocument document = _document;
                     lock (document) {
 
+                        // 受信前の表示位置と、現在行が見えているかどうかを記録する
+                        int topLineBeforeReception = document.TopLineNumber;
+                        bool viewWasAtBottom = document.CurrentLineNumber < document.TopLineNumber + document.TerminalHeight;
+
                         _manipulator.Load(document.CurrentLine, 0);
                         _manipulator.CaretColumn = document.CaretColumn;
 
@@ -405,12 +409,17 @@ namespace Poderosa.Terminal {
                             n = 0;
 
                         //Debug.WriteLine(String.Format("E={0} C={1} T={2} H={3} LC={4} MAX={5} n={6}", _transientScrollBarEnabled, _tag.Document.CurrentLineNumber, _tag.Document.TopLineNumber, _tag.Connection.TerminalHeight, _transientScrollBarLargeChange, _transientScrollBarMaximum, n));
-                        if (IsAutoScrollMode(n)) {
+                        if (IsAutoScrollMode(n, viewWasAtBottom)) {
                             _scrollBarValues.Value = n;
                             document.TopLineNumber = n + document.FirstLineNumber;
                         }
-                        else
+                        else {
+                            // 受信によって行送りが発生しても、ユーザーが過去の出力を閲覧している場合は表示位置を維持する
+                            if (topLineBeforeReception < document.FirstLineNumber)
+                                topLineBeforeReception = document.FirstLineNumber;
+                            document.TopLineNumber = topLineBeforeReception;
                             _scrollBarValues.Value = document.TopLineNumber - document.FirstLineNumber;
+                        }
 
                         //Invalidateをlockの外に出す。このほうが安全と思われた
 
@@ -484,8 +493,17 @@ namespace Poderosa.Terminal {
             }
         }
 
-        private bool IsAutoScrollMode(int value_candidate) {
+        private bool IsAutoScrollMode(int value_candidate, bool view_was_at_bottom) {
             TerminalDocument doc = _document;
+
+            // 設定がオンの場合は、閲覧位置にかかわらず最新位置へスクロールする
+            if (GEnv.Options.ScrollToLatestOnReception)
+                return _terminalMode == TerminalMode.Normal;
+
+            // 設定がオフの場合、受信前に現在行が見えていなければ表示位置を維持する
+            if (!view_was_at_bottom)
+                return false;
+
             return _terminalMode == TerminalMode.Normal &&
                 doc.CurrentLineNumber >= doc.TopLineNumber + doc.TerminalHeight - 1 &&
                 (!_scrollBarValues.Enabled || value_candidate + _scrollBarValues.LargeChange > _scrollBarValues.Maximum);

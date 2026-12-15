@@ -130,6 +130,14 @@ namespace Poderosa.Terminal {
             get;
             set;
         }
+        /// <summary>
+        /// 受信時に最新位置へスクロールするかどうか。
+        /// false の場合は現在の表示位置を維持します。
+        /// </summary>
+        bool ScrollToLatestOnReception {
+            get;
+            set;
+        }
         string AdditionalWordElement {
             get;
             set;
@@ -302,6 +310,7 @@ namespace Poderosa.Terminal {
         private EnumPreferenceItem<KeyboardStyle> _zone0x1F;
         private IStringPreferenceItem _customKeySettings;
         private IBoolPreferenceItem _allowsScrollInAppMode;
+        private IBoolPreferenceItem _scrollToLatestOnReception;
         private IIntPreferenceItem _keepAliveInterval;
         private IStringPreferenceItem _additionalWordElement;
 
@@ -373,6 +382,7 @@ namespace Poderosa.Terminal {
             _zone0x1F = new EnumPreferenceItem<KeyboardStyle>(builder.DefineStringValue(_folder, "zone0x1F", "None", null), KeyboardStyle.None);
             _customKeySettings = builder.DefineStringValue(_folder, "customKeySettings", "", null);
             _allowsScrollInAppMode = builder.DefineBoolValue(_folder, "allowsScrollInAppMode", false, null);
+            _scrollToLatestOnReception = builder.DefineBoolValue(_folder, "scrollToLatestOnReception", false, null);
             _keepAliveInterval = builder.DefineIntValue(_folder, "keepAliveInterval", 60000, PreferenceValidatorUtil.IntRangeValidator(0, 100 * 60000));
             _additionalWordElement = builder.DefineStringValue(_folder, "additionalWordElement", "", null);
 
@@ -433,6 +443,7 @@ namespace Poderosa.Terminal {
             _zone0x1F = ConvertItem<KeyboardStyle>(src._zone0x1F);
             _customKeySettings = ConvertItem(src._customKeySettings);
             _allowsScrollInAppMode = ConvertItem(src._allowsScrollInAppMode);
+            _scrollToLatestOnReception = ConvertItem(src._scrollToLatestOnReception);
             _keepAliveInterval = ConvertItem(src._keepAliveInterval);
             _additionalWordElement = ConvertItem(src._additionalWordElement);
 
@@ -555,6 +566,15 @@ namespace Poderosa.Terminal {
             }
             set {
                 _allowsScrollInAppMode.Value = value;
+            }
+        }
+
+        public bool ScrollToLatestOnReception {
+            get {
+                return _scrollToLatestOnReception.Value;
+            }
+            set {
+                _scrollToLatestOnReception.Value = value;
             }
         }
 

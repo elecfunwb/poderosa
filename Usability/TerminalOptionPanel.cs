@@ -39,6 +39,7 @@ namespace Poderosa.Forms {
         private CheckBox _closeOnDisconnect;
         private CheckBox _beepOnBellChar;
         private CheckBox _allowsScrollInAppMode;
+        private CheckBox _scrollToLatestOnReception;
         private CheckBox _keepAliveCheck;
         private TextBox _keepAliveIntervalBox;
         private Label _keepAliveLabel;
@@ -72,6 +73,7 @@ namespace Poderosa.Forms {
             this._closeOnDisconnect = new System.Windows.Forms.CheckBox();
             this._beepOnBellChar = new System.Windows.Forms.CheckBox();
             this._allowsScrollInAppMode = new System.Windows.Forms.CheckBox();
+            this._scrollToLatestOnReception = new System.Windows.Forms.CheckBox();
             this._keepAliveCheck = new System.Windows.Forms.CheckBox();
             this._keepAliveIntervalBox = new System.Windows.Forms.TextBox();
             this._keepAliveLabel = new System.Windows.Forms.Label();
@@ -179,6 +181,14 @@ namespace Poderosa.Forms {
             this._allowsScrollInAppMode.Name = "_allowsScrollInAppMode";
             this._allowsScrollInAppMode.Size = new System.Drawing.Size(288, 20);
             this._allowsScrollInAppMode.TabIndex = 11;
+            // 
+            // _scrollToLatestOnReception
+            // 
+            this._scrollToLatestOnReception.FlatStyle = System.Windows.Forms.FlatStyle.System;
+            this._scrollToLatestOnReception.Location = new System.Drawing.Point(24, 420);
+            this._scrollToLatestOnReception.Name = "_scrollToLatestOnReception";
+            this._scrollToLatestOnReception.Size = new System.Drawing.Size(392, 20);
+            this._scrollToLatestOnReception.TabIndex = 24;
             // 
             // _keepAliveCheck
             // 
@@ -342,6 +352,7 @@ namespace Poderosa.Forms {
             this.Controls.Add(this._closeOnDisconnect);
             this.Controls.Add(this._beepOnBellChar);
             this.Controls.Add(this._allowsScrollInAppMode);
+            this.Controls.Add(this._scrollToLatestOnReception);
             this.Controls.Add(this._autoLogCheckBox);
             this.Controls.Add(this._keepAliveCheck);
             this.Controls.Add(this._keepAliveIntervalBox);
@@ -349,7 +360,7 @@ namespace Poderosa.Forms {
             this.Controls.Add(this._defaultLogGroup);
             this.Controls.Add(this._shellSupportGroup);
             this.Name = "TerminalOptionPanel";
-            this.Size = new System.Drawing.Size(426, 423);
+            this.Size = new System.Drawing.Size(426, 452);
             this._defaultLogGroup.ResumeLayout(false);
             this._defaultLogGroup.PerformLayout();
             this._shellSupportGroup.ResumeLayout(false);
@@ -366,6 +377,7 @@ namespace Poderosa.Forms {
             this._closeOnDisconnect.Text = sr.GetString("Form.OptionDialog._closeOnDisconnect");
             this._beepOnBellChar.Text = sr.GetString("Form.OptionDialog._beepOnBellChar");
             this._allowsScrollInAppMode.Text = sr.GetString("Form.OptionDialog._allowsScrollInAppMode");
+            this._scrollToLatestOnReception.Text = sr.GetString("Form.OptionDialog._scrollToLatestOnReception");
             this._keepAliveCheck.Text = sr.GetString("Form.OptionDialog._keepAliveCheck");
             this._keepAliveLabel.Text = sr.GetString("Form.OptionDialog._keepAliveLabel");
             this._defaultLogTypeLabel.Text = sr.GetString("Form.OptionDialog._defaultLogTypeLabel");
@@ -389,6 +401,7 @@ namespace Poderosa.Forms {
             _beepOnBellChar.Checked = options.BeepOnBellChar;
             _charDecodeErrorBehaviorBox.SelectedItem = options.CharDecodeErrorBehavior; // select EnumListItem<T> by T
             _allowsScrollInAppMode.Checked = options.AllowsScrollInAppMode;
+            _scrollToLatestOnReception.Checked = options.ScrollToLatestOnReception;
             _keepAliveCheck.Checked = options.KeepAliveInterval != 0;
             _keepAliveIntervalBox.Enabled = _keepAliveCheck.Checked;
             _keepAliveIntervalBox.Text = (options.KeepAliveInterval / 60000).ToString();
@@ -409,6 +422,7 @@ namespace Poderosa.Forms {
                 options.CloseOnDisconnect = _closeOnDisconnect.Checked;
                 options.BeepOnBellChar = _beepOnBellChar.Checked;
                 options.AllowsScrollInAppMode = _allowsScrollInAppMode.Checked;
+                options.ScrollToLatestOnReception = _scrollToLatestOnReception.Checked;
                 itemname = sr.GetString("Caption.OptionDialog.BufferLineCount");
                 options.TerminalBufferSize = Int32.Parse(_bufferSize.Text);
                 itemname = sr.GetString("Caption.OptionDialog.MRUCount");
