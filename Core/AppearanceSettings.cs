@@ -54,8 +54,15 @@ namespace Poderosa.Forms {
             catch (Exception) {
             }
 
-            string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Poderosa");
-            return dir;
+            string dir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Profile");
+            try {
+                if (!Directory.Exists(dir))
+                    Directory.CreateDirectory(dir);
+                return dir;
+            }
+            catch (Exception) {
+                return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Poderosa");
+            }
         }
 
         private static string ConfigPath {

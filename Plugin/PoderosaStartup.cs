@@ -43,7 +43,7 @@ namespace Poderosa.Boot {
 
         public static IPoderosaApplication CreatePoderosaApplication(string[] args, bool isMonolithic) {
             string home_directory = AppDomain.CurrentDomain.BaseDirectory;
-            string preference_home = ResolveProfileDirectory("appdata");
+            string preference_home = ResolveDefaultProfileDirectory();
             string open_file = null;
 
             PluginManifest pm;
@@ -103,6 +103,20 @@ namespace Poderosa.Boot {
             string home_directory = Directory.GetCurrentDirectory();
             InternalPoderosaWorld w = new InternalPoderosaWorld(new PoderosaStartupContext(PluginManifest.CreateByText(plugin_manifest), home_directory, preference, args, null));
             return w;
+        }
+
+        //アプリケーションディレクトリ配下のプロファイルフォルダ
+        private static string ResolveDefaultProfileDirectory() {
+            try {
+                string dir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Profile");
+                if (!Directory.Exists(dir))
+                    Directory.CreateDirectory(dir);
+                return dir;
+            }
+            catch (Exception) {
+                // アプリケーションディレクトリに書き込めない場合はユーザー設定ディレクトリに退避する
+                return ResolveProfileDirectory("appdata");
+            }
         }
 
         //特殊指定のパスをチェック
