@@ -860,6 +860,26 @@ namespace Poderosa.View {
             return UIHandleResult.Capture;
 
         }
+        public override UIHandleResult OnMouseWheel(MouseEventArgs args) {
+            // ドラッグ選択の終了時に MouseUp を取りこぼすとマウスキャプチャが残り、
+            // ホイールイベントがこのハンドラに消費されてスクロールできなくなる。
+            // ホイール操作を選択操作の終了とみなし、表示をスクロールしてキャプチャを解除する。
+            VScrollBar scrollBar = _viewer.VScrollBar;
+            if (scrollBar.Enabled) {
+                int d = args.Delta / 120;
+                d *= 3;
+
+                int newval = scrollBar.Value - d;
+                if (newval < 0)
+                    newval = 0;
+                if (newval > scrollBar.Maximum - scrollBar.LargeChange)
+                    newval = scrollBar.Maximum - scrollBar.LargeChange + 1;
+                scrollBar.Value = newval;
+            }
+
+            return UIHandleResult.EndCapture;
+        }
+
         public override UIHandleResult OnMouseUp(MouseEventArgs args) {
             TextSelection sel = _viewer.TextSelection;
             if (args.Button == MouseButtons.Left) {
