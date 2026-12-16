@@ -837,8 +837,8 @@ namespace Poderosa.Document {
         /// </summary>
         /// <param name="dec">text decoration for specifying the background color, or null for using default attributes.</param>
         public void Clear(TextDecoration dec) {
-            GAttr attr = dec.Attr;
-            GColor24 color = dec.Color24;
+            GAttr attr = dec != null ? dec.Attr : GAttr.Default;
+            GColor24 color = dec != null ? dec.Color24 : new GColor24();
 
             lock (this) {
                 Fill(0, _cell.Length, GChar.ASCII_NUL, attr, color);
