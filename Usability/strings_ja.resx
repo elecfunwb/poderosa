@@ -327,6 +327,21 @@
   <data name="Form.OptionDialog._pixelsLabel" xml:space="preserve">
     <value>ピクセル</value>
   </data>
+  <data name="Form.OptionDialog._showLineNumber" xml:space="preserve">
+    <value>行番号を表示する(&amp;L)</value>
+  </data>
+  <data name="Form.OptionDialog._lineNumberGutterStyleLabel" xml:space="preserve">
+    <value>行番号欄のスタイル:</value>
+  </data>
+  <data name="Form.OptionDialog._lineNumberStyleLine" xml:space="preserve">
+    <value>縦線のみ</value>
+  </data>
+  <data name="Form.OptionDialog._lineNumberStyleBackgroundAndLine" xml:space="preserve">
+    <value>背景色 + 縦線 (推奨)</value>
+  </data>
+  <data name="Form.OptionDialog._lineNumberStyleBackground" xml:space="preserve">
+    <value>背景色のみ</value>
+  </data>
   <data name="Form.OptionDialog._terminalPanel" xml:space="preserve">
     <value>ターミナル</value>
   </data>

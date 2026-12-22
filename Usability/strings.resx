@@ -327,6 +327,21 @@
   <data name="Form.OptionDialog._pixelsLabel" xml:space="preserve">
     <value>pixels</value>
   </data>
+  <data name="Form.OptionDialog._showLineNumber" xml:space="preserve">
+    <value>Show line nu&amp;mbers</value>
+  </data>
+  <data name="Form.OptionDialog._lineNumberGutterStyleLabel" xml:space="preserve">
+    <value>Line number style:</value>
+  </data>
+  <data name="Form.OptionDialog._lineNumberStyleLine" xml:space="preserve">
+    <value>Separator line only</value>
+  </data>
+  <data name="Form.OptionDialog._lineNumberStyleBackgroundAndLine" xml:space="preserve">
+    <value>Background + separator (Recommended)</value>
+  </data>
+  <data name="Form.OptionDialog._lineNumberStyleBackground" xml:space="preserve">
+    <value>Background only</value>
+  </data>
   <data name="Form.OptionDialog._terminalPanel" xml:space="preserve">
     <value>Terminal</value>
   </data>

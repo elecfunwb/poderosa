@@ -67,6 +67,8 @@ namespace Poderosa.Terminal {
 
         private bool _inIMEComposition; //IMEによる文字入力の最中であればtrueになる
         private bool _ignoreValueChangeEvent;
+        private bool _showLineNumber;
+        private int _lineNumberGutterStyle = 1;
 
         private bool _escForVI;
 
@@ -134,6 +136,8 @@ namespace Poderosa.Terminal {
             _caret.Color = opt.CaretColor;
             _caret.Style = opt.CaretType;
             _caret.Reset();
+            _showLineNumber = opt.ShowLineNumber;
+            _lineNumberGutterStyle = opt.LineNumberGutterStyle;
 
             //KeepAliveタイマ起動は最も遅らせた場合でココ
             TerminalEmulatorPlugin.Instance.KeepAlive.Refresh(opt.KeepAliveInterval);
@@ -660,10 +664,22 @@ namespace Poderosa.Terminal {
             }
         }
 
+        public override bool ShowLineNumber {
+            get {
+                return _session != null && _showLineNumber;
+            }
+        }
+
+        public override int LineNumberGutterStyle {
+            get {
+                return _lineNumberGutterStyle;
+            }
+        }
+
         public Size CalcTerminalSize(RenderProfile prof) {
             SizeF charPitch = prof.Pitch;
             Win32.SystemMetrics sm = GEnv.SystemMetrics;
-            int width = (int)Math.Floor((float)(this.ClientSize.Width - sm.ScrollBarWidth - CharacterDocumentViewer.BORDER * 2) / charPitch.Width);
+            int width = (int)Math.Floor((float)(this.ClientSize.Width - sm.ScrollBarWidth - CharacterDocumentViewer.BORDER * 2 - this.LineNumberGutterWidth) / charPitch.Width);
             int height = (int)Math.Floor((float)(this.ClientSize.Height - CharacterDocumentViewer.BORDER * 2 + prof.LineSpacing) / (charPitch.Height + prof.LineSpacing));
             if (width <= 0)
                 width = 1; //極端なリサイズをすると負の値になることがある
@@ -745,7 +761,7 @@ namespace Poderosa.Terminal {
             form.dwStyle = Win32.CFS_POINT;
             Win32.SystemMetrics sm = GEnv.SystemMetrics;
             //Debug.WriteLine(String.Format("{0} {1} {2}", document.CaretColumn, charwidth, document.CurrentLine.CharPosToDisplayPos(document.CaretColumn)));
-            form.ptCurrentPos.x = sm.ControlBorderWidth + (int)(prof.Pitch.Width * (document.CaretColumn));
+            form.ptCurrentPos.x = sm.ControlBorderWidth + this.LineNumberGutterWidth + (int)(prof.Pitch.Width * (document.CaretColumn));
             form.ptCurrentPos.y = sm.ControlBorderHeight + (int)((prof.Pitch.Height + prof.LineSpacing) * (document.CurrentLineNumber - document.TopLineNumber));
             bool r = Win32.ImmSetCompositionWindow(hIMC, ref form);
             Debug.Assert(r);
@@ -777,6 +793,20 @@ namespace Poderosa.Terminal {
                 _caret.Blink = opt.CaretBlink;
                 _caret.Color = opt.CaretColor;
                 _caret.Reset();
+
+                if (_showLineNumber != opt.ShowLineNumber) {
+                    _showLineNumber = opt.ShowLineNumber;
+                    lock (GetDocument()) {
+                        Size ts = CalcTerminalSize(GetRenderProfile());
+                        if (ts.Width != GetDocument().TerminalWidth || ts.Height != GetDocument().TerminalHeight)
+                            ResizeTerminal(ts.Width, ts.Height);
+                    }
+                    Invalidate(true);
+                }
+                if (_lineNumberGutterStyle != opt.LineNumberGutterStyle) {
+                    _lineNumberGutterStyle = opt.LineNumberGutterStyle;
+                    Invalidate(true);
+                }
             }
         }
 

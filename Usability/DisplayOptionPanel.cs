@@ -60,6 +60,9 @@ namespace Poderosa.Forms {
         private System.Windows.Forms.Label _lineSpacingLabel;
         private CheckBox _darkenEsColorForBackground;
         private Label _pixelsLabel;
+        private CheckBox _showLineNumber;
+        private Label _lineNumberGutterStyleLabel;
+        private ComboBox _lineNumberGutterStyle;
 
         public DisplayOptionPanel() {
             InitializeComponent();
@@ -68,6 +71,9 @@ namespace Poderosa.Forms {
         private void InitializeComponent() {
             this._colorFontGroup = new System.Windows.Forms.GroupBox();
             this._darkenEsColorForBackground = new System.Windows.Forms.CheckBox();
+            this._showLineNumber = new System.Windows.Forms.CheckBox();
+            this._lineNumberGutterStyleLabel = new System.Windows.Forms.Label();
+            this._lineNumberGutterStyle = new System.Windows.Forms.ComboBox();
             this._bgColorLabel = new System.Windows.Forms.Label();
             this._bgColorBox = new Poderosa.UI.ColorButton();
             this._textColorLabel = new System.Windows.Forms.Label();
@@ -350,13 +356,39 @@ namespace Poderosa.Forms {
             this._caretColorLabel.Size = new System.Drawing.Size(100, 23);
             this._caretColorLabel.TabIndex = 0;
             // 
+            // _showLineNumber
+            // 
+            this._showLineNumber.FlatStyle = System.Windows.Forms.FlatStyle.System;
+            this._showLineNumber.Location = new System.Drawing.Point(9, 300);
+            this._showLineNumber.Name = "_showLineNumber";
+            this._showLineNumber.Size = new System.Drawing.Size(416, 20);
+            this._showLineNumber.TabIndex = 17;
+            // 
+            // _lineNumberGutterStyleLabel
+            // 
+            this._lineNumberGutterStyleLabel.Location = new System.Drawing.Point(9, 330);
+            this._lineNumberGutterStyleLabel.Name = "_lineNumberGutterStyleLabel";
+            this._lineNumberGutterStyleLabel.Size = new System.Drawing.Size(100, 20);
+            this._lineNumberGutterStyleLabel.TabIndex = 18;
+            // 
+            // _lineNumberGutterStyle
+            // 
+            this._lineNumberGutterStyle.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this._lineNumberGutterStyle.Location = new System.Drawing.Point(115, 327);
+            this._lineNumberGutterStyle.Name = "_lineNumberGutterStyle";
+            this._lineNumberGutterStyle.Size = new System.Drawing.Size(180, 21);
+            this._lineNumberGutterStyle.TabIndex = 19;
+            // 
             // DisplayOptionPanel
             // 
             this.BackColor = System.Drawing.SystemColors.Window;
+            this.Controls.Add(this._lineNumberGutterStyle);
+            this.Controls.Add(this._lineNumberGutterStyleLabel);
+            this.Controls.Add(this._showLineNumber);
             this.Controls.Add(this._caretGroup);
             this.Controls.Add(this._colorFontGroup);
             this.Name = "DisplayOptionPanel";
-            this.Size = new System.Drawing.Size(448, 348);
+            this.Size = new System.Drawing.Size(448, 380);
             this._colorFontGroup.ResumeLayout(false);
             this._colorFontGroup.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this._lineSpacingBox)).EndInit();
@@ -383,6 +415,12 @@ namespace Poderosa.Forms {
             this._caretBlink.Text = sr.GetString("Form.OptionDialog._caretBlink");
             this._lineSpacingLabel.Text = sr.GetString("Form.OptionDialog._lineSpacingLabel");
             this._pixelsLabel.Text = sr.GetString("Form.OptionDialog._pixelsLabel");
+            this._showLineNumber.Text = sr.GetString("Form.OptionDialog._showLineNumber");
+            this._lineNumberGutterStyleLabel.Text = sr.GetString("Form.OptionDialog._lineNumberGutterStyleLabel");
+            this._lineNumberGutterStyle.Items.Clear();
+            this._lineNumberGutterStyle.Items.Add(sr.GetString("Form.OptionDialog._lineNumberStyleLine"));
+            this._lineNumberGutterStyle.Items.Add(sr.GetString("Form.OptionDialog._lineNumberStyleBackgroundAndLine"));
+            this._lineNumberGutterStyle.Items.Add(sr.GetString("Form.OptionDialog._lineNumberStyleBackground"));
 
             this._caretStyleBox.Items.AddRange(GetCaretStyleDescriptions());
             this._imageStyleBox.Items.AddRange(EnumListItem<ImageStyle>.GetListItems());
@@ -412,6 +450,8 @@ namespace Poderosa.Forms {
             _cjkFont = options.CJKFont;
             _forceBoldStyle = options.ForceBoldStyle;
             _lineSpacingBox.Text = options.LineSpacing.ToString();
+            _showLineNumber.Checked = options.ShowLineNumber;
+            _lineNumberGutterStyle.SelectedIndex = Math.Max(0, Math.Min(2, options.LineNumberGutterStyle));
         }
         public bool Commit(ITerminalEmulatorOptions options) {
             StringResource sr = OptionDialogPlugin.Instance.Strings;
@@ -444,6 +484,8 @@ namespace Poderosa.Forms {
                 options.LineSpacing = int.Parse(this._lineSpacingBox.Text);
                 options.Font = _font;
                 options.CJKFont = _cjkFont;
+                options.ShowLineNumber = _showLineNumber.Checked;
+                options.LineNumberGutterStyle = _lineNumberGutterStyle.SelectedIndex;
 
                 options.DarkenEsColorForBackground = _darkenEsColorForBackground.Checked;
 

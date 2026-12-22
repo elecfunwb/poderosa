@@ -138,6 +138,21 @@ namespace Poderosa.Terminal {
             get;
             set;
         }
+        /// <summary>
+        /// セッションウィンドウに行番号を表示するかどうか。
+        /// </summary>
+        bool ShowLineNumber {
+            get;
+            set;
+        }
+        /// <summary>
+        /// 行番号欄の表示スタイル。
+        /// 0: 縦線のみ, 1: 背景色 + 縦線, 2: 背景色のみ
+        /// </summary>
+        int LineNumberGutterStyle {
+            get;
+            set;
+        }
         string AdditionalWordElement {
             get;
             set;
@@ -311,6 +326,8 @@ namespace Poderosa.Terminal {
         private IStringPreferenceItem _customKeySettings;
         private IBoolPreferenceItem _allowsScrollInAppMode;
         private IBoolPreferenceItem _scrollToLatestOnReception;
+        private IBoolPreferenceItem _showLineNumber;
+        private IIntPreferenceItem _lineNumberGutterStyle;
         private IIntPreferenceItem _keepAliveInterval;
         private IStringPreferenceItem _additionalWordElement;
 
@@ -383,6 +400,8 @@ namespace Poderosa.Terminal {
             _customKeySettings = builder.DefineStringValue(_folder, "customKeySettings", "", null);
             _allowsScrollInAppMode = builder.DefineBoolValue(_folder, "allowsScrollInAppMode", false, null);
             _scrollToLatestOnReception = builder.DefineBoolValue(_folder, "scrollToLatestOnReception", false, null);
+            _showLineNumber = builder.DefineBoolValue(_folder, "showLineNumber", true, null);
+            _lineNumberGutterStyle = builder.DefineIntValue(_folder, "lineNumberGutterStyle", 1, null);
             _keepAliveInterval = builder.DefineIntValue(_folder, "keepAliveInterval", 60000, PreferenceValidatorUtil.IntRangeValidator(0, 100 * 60000));
             _additionalWordElement = builder.DefineStringValue(_folder, "additionalWordElement", "", null);
 
@@ -444,6 +463,8 @@ namespace Poderosa.Terminal {
             _customKeySettings = ConvertItem(src._customKeySettings);
             _allowsScrollInAppMode = ConvertItem(src._allowsScrollInAppMode);
             _scrollToLatestOnReception = ConvertItem(src._scrollToLatestOnReception);
+            _showLineNumber = ConvertItem(src._showLineNumber);
+            _lineNumberGutterStyle = ConvertItem(src._lineNumberGutterStyle);
             _keepAliveInterval = ConvertItem(src._keepAliveInterval);
             _additionalWordElement = ConvertItem(src._additionalWordElement);
 
@@ -575,6 +596,24 @@ namespace Poderosa.Terminal {
             }
             set {
                 _scrollToLatestOnReception.Value = value;
+            }
+        }
+
+        public bool ShowLineNumber {
+            get {
+                return _showLineNumber.Value;
+            }
+            set {
+                _showLineNumber.Value = value;
+            }
+        }
+
+        public int LineNumberGutterStyle {
+            get {
+                return _lineNumberGutterStyle.Value;
+            }
+            set {
+                _lineNumberGutterStyle.Value = value;
             }
         }
 

@@ -44,6 +44,7 @@ namespace Poderosa.View {
 
         public const int BORDER = 2; //内側の枠線のサイズ
         internal const int TIMER_INTERVAL = 50; //再描画最適化とキャレット処理を行うタイマーの間隔
+        private const int LINE_NUMBER_DIGITS = 5; //行番号表示領域の桁数
 
         private CharacterDocument _document;
         private bool _errorRaisedInDrawing;
@@ -257,6 +258,46 @@ namespace Poderosa.View {
             return _privateRenderProfile;
         }
 
+        /// <summary>
+        /// 行番号を表示するかどうか。派生クラスで上書きする。
+        /// </summary>
+        public virtual bool ShowLineNumber {
+            get {
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// 行番号欄の表示スタイル。
+        /// 0: 縦線のみ, 1: 背景色 + 縦線, 2: 背景色のみ
+        /// </summary>
+        public virtual int LineNumberGutterStyle {
+            get {
+                return 1;
+            }
+        }
+
+        /// <summary>
+        /// 行番号表示領域の幅(ピクセル)。行番号を表示しない場合は 0。
+        /// </summary>
+        public int LineNumberGutterWidth {
+            get {
+                if (!ShowLineNumber)
+                    return 0;
+                RenderProfile prof = GetRenderProfile();
+                return (int)Math.Ceiling(prof.Pitch.Width * (LINE_NUMBER_DIGITS + 1));
+            }
+        }
+
+        /// <summary>
+        /// 本文の描画を開始する X 座標。
+        /// </summary>
+        public int TextOriginX {
+            get {
+                return BORDER + LineNumberGutterWidth;
+            }
+        }
+
         protected virtual void CommitTransientScrollBar() {
             //ViewerはUIによってしか切り取れないからここでは何もしなくていい
         }
@@ -276,13 +317,13 @@ namespace Poderosa.View {
 
         public void MousePosToTextPos(int mouseX, int mouseY, out int textX, out int textY) {
             SizeF pitch = GetRenderProfile().Pitch;
-            textX = RuntimeUtil.AdjustIntRange((int)Math.Floor((mouseX - CharacterDocumentViewer.BORDER) / pitch.Width), 0, Int32.MaxValue);
+            textX = RuntimeUtil.AdjustIntRange((int)Math.Floor((mouseX - TextOriginX) / pitch.Width), 0, Int32.MaxValue);
             textY = RuntimeUtil.AdjustIntRange((int)Math.Floor((mouseY - CharacterDocumentViewer.BORDER) / (pitch.Height + GetRenderProfile().LineSpacing)), 0, Int32.MaxValue);
         }
 
         public void MousePosToTextPos_AllowNegative(int mouseX, int mouseY, out int textX, out int textY) {
             SizeF pitch = GetRenderProfile().Pitch;
-            textX = (int)Math.Floor((mouseX - CharacterDocumentViewer.BORDER) / pitch.Width);
+            textX = (int)Math.Floor((mouseX - TextOriginX) / pitch.Width);
             textY = (int)Math.Floor((mouseY - CharacterDocumentViewer.BORDER) / (pitch.Height + GetRenderProfile().LineSpacing));
         }
 
@@ -570,6 +611,15 @@ namespace Poderosa.View {
         private void DrawLines(Graphics g, RenderParameter param, Color baseBackColor) {
             RenderProfile prof = GetRenderProfile();
             Caret caret = _caret;
+            int originX = TextOriginX;
+            int gutterWidth = LineNumberGutterWidth;
+
+            if (gutterWidth > 0 && LineNumberGutterStyle != 0) {
+                using (Brush gutterBrush = new SolidBrush(BlendColor(baseBackColor, prof.ForeColor, 0.08))) {
+                    g.FillRectangle(gutterBrush, 0, 0, gutterWidth, ClientSize.Height);
+                }
+            }
+
             //Rendering Core
             if (param.LineFrom <= _document.LastLineNumber) {
                 IntPtr hdc = g.GetHdc();
@@ -577,7 +627,7 @@ namespace Poderosa.View {
                     float y = (prof.Pitch.Height + prof.LineSpacing) * param.LineFrom + BORDER;
                     for (int i = 0; i < _transientLines.Count; i++) {
                         GLine line = _transientLines[i];
-                        line.Render(hdc, prof, caret, baseBackColor, BORDER, (int)y);
+                        line.Render(hdc, prof, caret, baseBackColor, originX, (int)y);
                         if (line.IsPeriodicRedrawRequired()) {
                             _requiresPeriodicRedraw = true;
                         }
@@ -588,11 +638,51 @@ namespace Poderosa.View {
                     g.ReleaseHdc(hdc);
                 }
             }
+
+            if (ShowLineNumber)
+                DrawLineNumbers(g, prof, param, baseBackColor);
+        }
+
+        private void DrawLineNumbers(Graphics g, RenderProfile prof, RenderParameter param, Color baseBackColor) {
+            int gutterWidth = LineNumberGutterWidth;
+            if (gutterWidth <= 0)
+                return;
+
+            float y = (prof.Pitch.Height + prof.LineSpacing) * param.LineFrom + BORDER;
+            float lineHeight = prof.Pitch.Height;
+            Color color = Color.FromArgb(170, prof.ForeColor);
+
+            using (Brush brush = new SolidBrush(color))
+            using (StringFormat format = new StringFormat()) {
+                format.Alignment = StringAlignment.Far;
+                format.LineAlignment = StringAlignment.Near;
+                for (int i = 0; i < _transientLines.Count; i++) {
+                    GLine line = _transientLines[i];
+                    g.DrawString((line.ID + 1).ToString(), prof.DefaultFont, brush,
+                        new RectangleF(BORDER, y, gutterWidth - 2, lineHeight), format);
+                    y += prof.Pitch.Height + prof.LineSpacing;
+                }
+            }
+
+            //行番号欄と本文を区切る縦線
+            if (LineNumberGutterStyle != 2) {
+                using (Pen pen = new Pen(BlendColor(baseBackColor, prof.ForeColor, 0.30))) {
+                    int x = gutterWidth - 1;
+                    g.DrawLine(pen, x, 0, x, ClientSize.Height);
+                }
+            }
+        }
+
+        private static Color BlendColor(Color back, Color fore, double ratio) {
+            return Color.FromArgb(
+                (int)(back.R + (fore.R - back.R) * ratio),
+                (int)(back.G + (fore.G - back.G) * ratio),
+                (int)(back.B + (fore.B - back.B) * ratio));
         }
 
         private void DrawBarCaret(Graphics g, RenderParameter param, int x, int y) {
             RenderProfile profile = GetRenderProfile();
-            PointF pt1 = new PointF(profile.Pitch.Width * x + BORDER, (profile.Pitch.Height + profile.LineSpacing) * y + BORDER + 2);
+            PointF pt1 = new PointF(profile.Pitch.Width * x + TextOriginX, (profile.Pitch.Height + profile.LineSpacing) * y + BORDER + 2);
             PointF pt2 = new PointF(pt1.X, pt1.Y + profile.Pitch.Height - 2);
             Pen p = _caret.ToPen(profile);
             g.DrawLine(p, pt1, pt2);
@@ -602,7 +692,7 @@ namespace Poderosa.View {
         }
         private void DrawUnderLineCaret(Graphics g, RenderParameter param, int x, int y) {
             RenderProfile profile = GetRenderProfile();
-            PointF pt1 = new PointF(profile.Pitch.Width * x + BORDER + 2, (profile.Pitch.Height + profile.LineSpacing) * y + BORDER + profile.Pitch.Height);
+            PointF pt1 = new PointF(profile.Pitch.Width * x + TextOriginX + 2, (profile.Pitch.Height + profile.LineSpacing) * y + BORDER + profile.Pitch.Height);
             PointF pt2 = new PointF(pt1.X + profile.Pitch.Width - 2, pt1.Y);
             Pen p = _caret.ToPen(profile);
             g.DrawLine(p, pt1, pt2);

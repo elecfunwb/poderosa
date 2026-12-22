@@ -327,6 +327,21 @@
   <data name="Form.OptionDialog._pixelsLabel" xml:space="preserve">
     <value>像素</value>
   </data>
+  <data name="Form.OptionDialog._showLineNumber" xml:space="preserve">
+    <value>显示行号(&amp;L)</value>
+  </data>
+  <data name="Form.OptionDialog._lineNumberGutterStyleLabel" xml:space="preserve">
+    <value>行号栏样式：</value>
+  </data>
+  <data name="Form.OptionDialog._lineNumberStyleLine" xml:space="preserve">
+    <value>仅竖线</value>
+  </data>
+  <data name="Form.OptionDialog._lineNumberStyleBackgroundAndLine" xml:space="preserve">
+    <value>背景色 + 竖线（推荐）</value>
+  </data>
+  <data name="Form.OptionDialog._lineNumberStyleBackground" xml:space="preserve">
+    <value>仅背景色</value>
+  </data>
   <data name="Form.OptionDialog._terminalPanel" xml:space="preserve">
     <value>终端</value>
   </data>
