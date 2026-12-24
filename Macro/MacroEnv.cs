@@ -87,12 +87,28 @@ namespace Poderosa.MacroInternal {
         }
 
         public override void Transmit(string data) {
-            _session.TerminalTransmission.SendString(data.ToCharArray());
+            TerminalTransmission transmission = _session.TerminalTransmission;
+            bool suppressed = transmission.SuppressDataTransmittedEvent;
+            transmission.SuppressDataTransmittedEvent = true;    // avoid recording the macro's own output
+            try {
+                transmission.SendString(data.ToCharArray());
+            }
+            finally {
+                transmission.SuppressDataTransmittedEvent = suppressed;
+            }
         }
         public override void TransmitLn(string data) {
-            if (data.Length > 0)
-                _session.TerminalTransmission.SendString(data.ToCharArray());
-            _session.TerminalTransmission.SendLineBreak();
+            TerminalTransmission transmission = _session.TerminalTransmission;
+            bool suppressed = transmission.SuppressDataTransmittedEvent;
+            transmission.SuppressDataTransmittedEvent = true;    // avoid recording the macro's own output
+            try {
+                if (data.Length > 0)
+                    transmission.SendString(data.ToCharArray());
+                transmission.SendLineBreak();
+            }
+            finally {
+                transmission.SuppressDataTransmittedEvent = suppressed;
+            }
         }
         public override void SendBreak() {
             _session.TerminalTransmission.Connection.TerminalOutput.SendBreak();

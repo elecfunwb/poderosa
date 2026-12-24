@@ -26,6 +26,56 @@ $Id: stringresource.xml,v 1.4 2011/10/30 13:41:37 kzmi Exp $
   <en>&amp;Environment...</en>
   <zh>环境设置</zh>
 </record>
+<record name="Menu.MacroRun">
+  <ja>実行(&amp;R)...</ja>
+  <en>&amp;Run...</en>
+  <zh>执行(&amp;R)...</zh>
+</record>
+<record name="Menu.MacroCancel">
+  <ja>中止(&amp;C)</ja>
+  <en>&amp;Cancel</en>
+  <zh>取消(&amp;C)</zh>
+</record>
+<record name="Menu.MacroRecordStart">
+  <ja>スクリプトの記録を開始(&amp;S)</ja>
+  <en>Start &amp;Recording</en>
+  <zh>开始录制脚本(&amp;S)</zh>
+</record>
+<record name="Menu.MacroRecordStop">
+  <ja>スクリプトの記録を停止(&amp;T)...</ja>
+  <en>S&amp;top Recording...</en>
+  <zh>停止录制脚本(&amp;T)...</zh>
+</record>
+<record name="Menu.MacroRecordCancel">
+  <ja>スクリプトの記録を中止(&amp;A)</ja>
+  <en>C&amp;ancel Recording</en>
+  <zh>取消录制脚本(&amp;A)</zh>
+</record>
+<record name="Command.MacroRun">
+  <ja>マクロスクリプトを選択して実行</ja>
+  <en>Select and run a macro script</en>
+  <zh>选择并运行宏脚本</zh>
+</record>
+<record name="Command.MacroCancel">
+  <ja>実行中のマクロを中止</ja>
+  <en>Cancel the running macro</en>
+  <zh>取消正在运行的宏</zh>
+</record>
+<record name="Command.MacroRecordStart">
+  <ja>マクロスクリプトの記録を開始</ja>
+  <en>Start recording a macro script</en>
+  <zh>开始录制宏脚本</zh>
+</record>
+<record name="Command.MacroRecordStop">
+  <ja>記録を停止してマクロスクリプトを保存</ja>
+  <en>Stop recording and save the macro script</en>
+  <zh>停止录制并保存宏脚本</zh>
+</record>
+<record name="Command.MacroRecordCancel">
+  <ja>マクロスクリプトの記録を中止</ja>
+  <en>Cancel recording the macro script</en>
+  <zh>取消录制宏脚本</zh>
+</record>
 <record name="Menu._menuStopMacro">
   <ja>実行中のマクロの停止(&amp;S)</ja>
   <en>&amp;Stop executing macro</en>
@@ -185,6 +235,21 @@ To see the detail of the exception, please set the trace window display option o
   <ja>マクロの種別が判別できません。</ja>
   <en>The type of macro is unknown.</en>
   <zh>未知的宏类型</zh>
+</record>
+<record name="Message.MacroModule.FileNotFound">
+  <ja>マクロファイル {0} は存在しません。</ja>
+  <en>The macro file {0} does not exist.</en>
+  <zh>宏脚本文件 {0} 不存在。</zh>
+</record>
+<record name="Message.MacroRecorder.NoTerminal">
+  <ja>記録できるアクティブなターミナルがありません。</ja>
+  <en>There is no active terminal session to record.</en>
+  <zh>没有可录制脚本的活动会话窗口。</zh>
+</record>
+<record name="Caption.MacroRecorder.SelectSaveFile">
+  <ja>記録したマクロスクリプトの保存</ja>
+  <en>Save recorded macro script</en>
+  <zh>保存录制的宏脚本</zh>
 </record>
 <record name="Caption.MacroModule.SampleTitleHelloWorld">
   <ja>サンプル - Hello World</ja>

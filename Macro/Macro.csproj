@@ -100,6 +100,7 @@
     </Compile>
     <Compile Include="MacroModule.cs" />
     <Compile Include="MacroPlugin.cs" />
+    <Compile Include="MacroRecorder.cs" />
     <Compile Include="MacroTrace.cs">
       <SubType>Form</SubType>
     </Compile>

@@ -129,6 +129,21 @@
   <data name="Menu.MacroList" xml:space="preserve">
     <value>&amp;Environment...</value>
   </data>
+  <data name="Menu.MacroRun" xml:space="preserve">
+    <value>&amp;Run...</value>
+  </data>
+  <data name="Menu.MacroCancel" xml:space="preserve">
+    <value>&amp;Cancel</value>
+  </data>
+  <data name="Menu.MacroRecordStart" xml:space="preserve">
+    <value>Start &amp;Recording</value>
+  </data>
+  <data name="Menu.MacroRecordStop" xml:space="preserve">
+    <value>S&amp;top Recording...</value>
+  </data>
+  <data name="Menu.MacroRecordCancel" xml:space="preserve">
+    <value>C&amp;ancel Recording</value>
+  </data>
   <data name="Menu._menuStopMacro" xml:space="preserve">
     <value>&amp;Stop executing macro</value>
   </data>
@@ -137,6 +152,30 @@
   </data>
   <data name="Command.StopMacro" xml:space="preserve">
     <value>Stop executing macro</value>
+  </data>
+  <data name="Command.MacroRun" xml:space="preserve">
+    <value>Select and run a macro script</value>
+  </data>
+  <data name="Command.MacroCancel" xml:space="preserve">
+    <value>Cancel the running macro</value>
+  </data>
+  <data name="Command.MacroRecordStart" xml:space="preserve">
+    <value>Start recording a macro script</value>
+  </data>
+  <data name="Command.MacroRecordStop" xml:space="preserve">
+    <value>Stop recording and save the macro script</value>
+  </data>
+  <data name="Command.MacroRecordCancel" xml:space="preserve">
+    <value>Cancel recording the macro script</value>
+  </data>
+  <data name="Message.MacroModule.FileNotFound" xml:space="preserve">
+    <value>The macro file {0} does not exist.</value>
+  </data>
+  <data name="Message.MacroRecorder.NoTerminal" xml:space="preserve">
+    <value>There is no active terminal session to record.</value>
+  </data>
+  <data name="Caption.MacroRecorder.SelectSaveFile" xml:space="preserve">
+    <value>Save recorded macro script</value>
   </data>
   <data name="Message.MacroEnv.WidthIsOutOfRange" xml:space="preserve">
     <value>The width must be between 1 and 255.</value>

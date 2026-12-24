@@ -129,6 +129,21 @@
   <data name="Menu.MacroList" xml:space="preserve">
     <value>環境設定(&amp;C)...</value>
   </data>
+  <data name="Menu.MacroRun" xml:space="preserve">
+    <value>実行(&amp;R)...</value>
+  </data>
+  <data name="Menu.MacroCancel" xml:space="preserve">
+    <value>中止(&amp;C)</value>
+  </data>
+  <data name="Menu.MacroRecordStart" xml:space="preserve">
+    <value>スクリプトの記録を開始(&amp;S)</value>
+  </data>
+  <data name="Menu.MacroRecordStop" xml:space="preserve">
+    <value>スクリプトの記録を停止(&amp;T)...</value>
+  </data>
+  <data name="Menu.MacroRecordCancel" xml:space="preserve">
+    <value>スクリプトの記録を中止(&amp;A)</value>
+  </data>
   <data name="Menu._menuStopMacro" xml:space="preserve">
     <value>実行中のマクロの停止(&amp;S)</value>
   </data>
@@ -137,6 +152,30 @@
   </data>
   <data name="Command.StopMacro" xml:space="preserve">
     <value>実行中のマクロを強制終了</value>
+  </data>
+  <data name="Command.MacroRun" xml:space="preserve">
+    <value>マクロスクリプトを選択して実行</value>
+  </data>
+  <data name="Command.MacroCancel" xml:space="preserve">
+    <value>実行中のマクロを中止</value>
+  </data>
+  <data name="Command.MacroRecordStart" xml:space="preserve">
+    <value>マクロスクリプトの記録を開始</value>
+  </data>
+  <data name="Command.MacroRecordStop" xml:space="preserve">
+    <value>記録を停止してマクロスクリプトを保存</value>
+  </data>
+  <data name="Command.MacroRecordCancel" xml:space="preserve">
+    <value>マクロスクリプトの記録を中止</value>
+  </data>
+  <data name="Message.MacroModule.FileNotFound" xml:space="preserve">
+    <value>マクロファイル {0} は存在しません。</value>
+  </data>
+  <data name="Message.MacroRecorder.NoTerminal" xml:space="preserve">
+    <value>記録できるアクティブなターミナルがありません。</value>
+  </data>
+  <data name="Caption.MacroRecorder.SelectSaveFile" xml:space="preserve">
+    <value>記録したマクロスクリプトの保存</value>
   </data>
   <data name="Message.MacroEnv.WidthIsOutOfRange" xml:space="preserve">
     <value>幅は1から255までが指定できます。</value>

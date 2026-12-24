@@ -129,6 +129,21 @@
   <data name="Menu.MacroList" xml:space="preserve">
     <value>环境设置</value>
   </data>
+  <data name="Menu.MacroRun" xml:space="preserve">
+    <value>执行(&amp;R)...</value>
+  </data>
+  <data name="Menu.MacroCancel" xml:space="preserve">
+    <value>取消(&amp;C)</value>
+  </data>
+  <data name="Menu.MacroRecordStart" xml:space="preserve">
+    <value>开始录制脚本(&amp;S)</value>
+  </data>
+  <data name="Menu.MacroRecordStop" xml:space="preserve">
+    <value>停止录制脚本(&amp;T)...</value>
+  </data>
+  <data name="Menu.MacroRecordCancel" xml:space="preserve">
+    <value>取消录制脚本(&amp;A)</value>
+  </data>
   <data name="Menu._menuStopMacro" xml:space="preserve">
     <value>停止执行宏</value>
   </data>
@@ -137,6 +152,30 @@
   </data>
   <data name="Command.StopMacro" xml:space="preserve">
     <value>停止执行宏</value>
+  </data>
+  <data name="Command.MacroRun" xml:space="preserve">
+    <value>选择并运行宏脚本</value>
+  </data>
+  <data name="Command.MacroCancel" xml:space="preserve">
+    <value>取消正在运行的宏</value>
+  </data>
+  <data name="Command.MacroRecordStart" xml:space="preserve">
+    <value>开始录制宏脚本</value>
+  </data>
+  <data name="Command.MacroRecordStop" xml:space="preserve">
+    <value>停止录制并保存宏脚本</value>
+  </data>
+  <data name="Command.MacroRecordCancel" xml:space="preserve">
+    <value>取消录制宏脚本</value>
+  </data>
+  <data name="Message.MacroModule.FileNotFound" xml:space="preserve">
+    <value>宏脚本文件 {0} 不存在。</value>
+  </data>
+  <data name="Message.MacroRecorder.NoTerminal" xml:space="preserve">
+    <value>没有可录制脚本的活动会话窗口。</value>
+  </data>
+  <data name="Caption.MacroRecorder.SelectSaveFile" xml:space="preserve">
+    <value>保存录制的宏脚本</value>
   </data>
   <data name="Message.MacroEnv.WidthIsOutOfRange" xml:space="preserve">
     <value>宽度必须在1~255间</value>

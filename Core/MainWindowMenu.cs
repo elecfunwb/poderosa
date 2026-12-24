@@ -34,6 +34,7 @@ namespace Poderosa.Forms {
         private MainMenuItem _editMenu;
         private MainMenuItem _consoleMenu;
         private MainMenuItem _toolMenu;
+        private MainMenuItem _macroMenu;
         private MainMenuItem _windowMenu;
         private MainMenuItem _pluginMenu;
         private MainMenuItem _helpMenu;
@@ -48,6 +49,7 @@ namespace Poderosa.Forms {
             _editMenu = CreateMainMenu("Menu.Edit", "org.poderosa.menu.edit");
             _consoleMenu = CreateMainMenu("Menu.Console", "org.poderosa.menu.console");
             _toolMenu = CreateMainMenu("Menu.Tool", "org.poderosa.menu.tool");
+            _macroMenu = CreateMainMenu("Menu.Macro", "org.poderosa.menu.macro");
             _windowMenu = CreateMainMenu("Menu.Window", "org.poderosa.menu.window");
             _pluginMenu = CreateMainMenu("Menu.Plugin", "org.poderosa.menu.plugin");
             _helpMenu = CreateMainMenu("Menu.Help", "org.poderosa.menu.help");

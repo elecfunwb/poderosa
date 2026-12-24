@@ -535,6 +535,15 @@ namespace Poderosa.Terminal {
             }
             GetTerminalTransmission().Transmit(data);
         }
+
+        /// <summary>
+        /// Transmission of this terminal.
+        /// </summary>
+        public TerminalTransmission Transmission {
+            get {
+                return _session != null ? _session.TerminalTransmission : null;
+            }
+        }
         private bool IsAcceptableUserInput() {
             //TODO: ModalTerminalTaskの存在が理由で拒否するときはステータスバーか何かに出すのがよいかも
             if (!this.EnabledEx || IsConnectionClosed() || _session.Terminal.CurrentModalTerminalTask != null)

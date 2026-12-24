@@ -25,6 +25,51 @@ using Poderosa.Protocols;
 using Poderosa.Forms;
 
 namespace Poderosa.Terminal {
+
+    /// <summary>
+    /// Event data for <see cref="TerminalTransmission.DataTransmitted"/>.
+    /// </summary>
+    public class TerminalDataSentEventArgs : EventArgs {
+        private readonly TerminalTransmission _transmission;
+        private readonly byte[] _data;
+        private readonly int _offset;
+        private readonly int _length;
+
+        public TerminalDataSentEventArgs(TerminalTransmission transmission, byte[] data, int offset, int length) {
+            _transmission = transmission;
+            _data = data;
+            _offset = offset;
+            _length = length;
+        }
+
+        public TerminalTransmission Transmission {
+            get {
+                return _transmission;
+            }
+        }
+
+        /// <summary>
+        /// Transmitted bytes. This array is valid only during the event handler.
+        /// </summary>
+        public byte[] Data {
+            get {
+                return _data;
+            }
+        }
+
+        public int Offset {
+            get {
+                return _offset;
+            }
+        }
+
+        public int Length {
+            get {
+                return _length;
+            }
+        }
+    }
+
     //もとTerminalControlとAbstractTerminalにごちゃごちゃしていた送信機能を抜き出し
     /// <summary>
     /// <ja>
@@ -43,6 +88,19 @@ namespace Poderosa.Terminal {
 
         private readonly CacheByEncodingType<EncodingProfile.Encoder> _encoderCache =
             new CacheByEncodingType<EncodingProfile.Encoder>((encodingProfile) => encodingProfile.CreateEncoder());
+
+        /// <summary>
+        /// Occurs when the data is transmitted to the terminal.
+        /// </summary>
+        public event EventHandler<TerminalDataSentEventArgs> DataTransmitted;
+
+        /// <summary>
+        /// Suppresses <see cref="DataTransmitted"/> while true. Used to avoid recording the macro's own output.
+        /// </summary>
+        public bool SuppressDataTransmittedEvent {
+            get;
+            set;
+        }
 
         /// <summary>
         /// 
@@ -142,7 +200,32 @@ namespace Poderosa.Terminal {
         /// </summary>
         /// <param name="data"><ja>送信するデータが格納されたバイト配列</ja><en>Byte array that contains data to send.</en></param>
         public void Transmit(byte[] data) {
+            RaiseDataTransmitted(data, 0, data.Length);
             TransmitInternal(data, 0, data.Length, true);
+        }
+
+        /// <summary>
+        /// Converts the transmitted bytes into a text with the current terminal encoding.
+        /// </summary>
+        public string DecodeData(byte[] data, int offset, int length) {
+            EncodingProfile profile = EncodingProfile.Create(_settings.Encoding);
+            return profile != null ? profile.Encoding.GetString(data, offset, length) : Encoding.UTF8.GetString(data, offset, length);
+        }
+
+        private void RaiseDataTransmitted(byte[] data, int offset, int length) {
+            if (SuppressDataTransmittedEvent || length <= 0)
+                return;
+
+            EventHandler<TerminalDataSentEventArgs> handler = DataTransmitted;
+            if (handler == null)
+                return;
+
+            try {
+                handler(this, new TerminalDataSentEventArgs(this, data, offset, length));
+            }
+            catch (Exception ex) {
+                Debug.WriteLine("TerminalTransmission.DataTransmitted: " + ex.Message);
+            }
         }
 
         /// <summary>
@@ -152,6 +235,7 @@ namespace Poderosa.Terminal {
         /// <param name="offset">Offset in data</param>
         /// <param name="length">Length of bytes to transmit</param>
         internal void Transmit(byte[] data, int offset, int length) {
+            RaiseDataTransmitted(data, offset, length);
             TransmitInternal(data, offset, length, true);
         }
 

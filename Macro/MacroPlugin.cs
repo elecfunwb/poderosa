@@ -38,6 +38,12 @@ namespace Poderosa.MacroInternal {
 
         private MacroListCommand _macroListCommand;
         private MacroManager _macroManager;
+        private MacroRecorder _macroRecorder;
+        private MacroRunCommand _macroRunCommand;
+        private MacroCancelCommand _macroCancelCommand;
+        private MacroRecordStartCommand _macroRecordStartCommand;
+        private MacroRecordStopCommand _macroRecordStopCommand;
+        private MacroRecordCancelCommand _macroRecordCancelCommand;
         private ICoreServices _coreServices;
         private StringResource _stringResource;
 
@@ -58,11 +64,27 @@ namespace Poderosa.MacroInternal {
             IPluginManager pm = poderosa.PluginManager;
             _coreServices = (ICoreServices)poderosa.GetAdapter(typeof(ICoreServices));
             _macroManager = new MacroManager();
+            _macroRecorder = new MacroRecorder();
 
             _macroListCommand = new MacroListCommand();
             _coreServices.CommandManager.Register(_macroListCommand);
+            _macroRunCommand = new MacroRunCommand();
+            _coreServices.CommandManager.Register(_macroRunCommand);
+            _macroCancelCommand = new MacroCancelCommand();
+            _coreServices.CommandManager.Register(_macroCancelCommand);
+            _macroRecordStartCommand = new MacroRecordStartCommand();
+            _coreServices.CommandManager.Register(_macroRecordStartCommand);
+            _macroRecordStopCommand = new MacroRecordStopCommand();
+            _coreServices.CommandManager.Register(_macroRecordStopCommand);
+            _macroRecordCancelCommand = new MacroRecordCancelCommand();
+            _coreServices.CommandManager.Register(_macroRecordCancelCommand);
 
-            pm.FindExtensionPoint("org.poderosa.menu.tool").RegisterExtension(new MacroMenuGroup());
+            IExtensionPoint macroMenu = pm.FindExtensionPoint("org.poderosa.menu.macro");
+            macroMenu.RegisterExtension(new MacroMenuGroup());
+            macroMenu.RegisterExtension(new MacroRecordMenuGroup());
+            macroMenu.RegisterExtension(new MacroRecentMenuGroup());
+            macroMenu.RegisterExtension(new MacroItemsMenuGroup());
+            macroMenu.RegisterExtension(new MacroSettingsMenuGroup());
 
             _coreServices.PreferenceExtensionPoint.RegisterExtension(_macroManager);
 
@@ -85,6 +107,38 @@ namespace Poderosa.MacroInternal {
         public MacroManager MacroManager {
             get {
                 return _macroManager;
+            }
+        }
+
+        public MacroRecorder Recorder {
+            get {
+                return _macroRecorder;
+            }
+        }
+
+        public MacroRunCommand MacroRunCommand {
+            get {
+                return _macroRunCommand;
+            }
+        }
+        public MacroCancelCommand MacroCancelCommand {
+            get {
+                return _macroCancelCommand;
+            }
+        }
+        public MacroRecordStartCommand MacroRecordStartCommand {
+            get {
+                return _macroRecordStartCommand;
+            }
+        }
+        public MacroRecordStopCommand MacroRecordStopCommand {
+            get {
+                return _macroRecordStopCommand;
+            }
+        }
+        public MacroRecordCancelCommand MacroRecordCancelCommand {
+            get {
+                return _macroRecordCancelCommand;
             }
         }
 
@@ -193,47 +247,156 @@ namespace Poderosa.MacroInternal {
         }
     }
 
+    internal class MacroRunCommand : GeneralCommandImpl {
+        public MacroRunCommand()
+            : base("org.poderosa.macro.run", MacroPlugin.Instance.Strings, "Command.MacroRun", MacroPlugin.Instance.CommandManager.CommandCategories.Dialogs) {
+        }
+
+        public override CommandResult InternalExecute(ICommandTarget target, params IAdaptable[] args) {
+            IPoderosaMainWindow window = CommandTargetUtil.AsWindow(target);
+            Form owner = window.AsForm();
+
+            string path = MacroPlugin.Instance.SelectMacro(owner);
+            if (path == null)
+                return CommandResult.Ignored;
+
+            MacroModule module = new MacroModule(0, path, Path.GetFileNameWithoutExtension(path));
+            MacroPlugin.Instance.MacroManager.Execute(owner, module);
+            return CommandResult.Succeeded;
+        }
+    }
+
+    internal class MacroCancelCommand : GeneralCommandImpl {
+        public MacroCancelCommand()
+            : base("org.poderosa.macro.cancel", MacroPlugin.Instance.Strings, "Command.MacroCancel", MacroPlugin.Instance.CommandManager.CommandCategories.Dialogs) {
+        }
+
+        public override CommandResult InternalExecute(ICommandTarget target, params IAdaptable[] args) {
+            MacroPlugin.Instance.MacroManager.StopMacro();
+            return CommandResult.Succeeded;
+        }
+
+        public override bool CanExecute(ICommandTarget target) {
+            return MacroPlugin.Instance.MacroManager.MacroIsRunning;
+        }
+    }
+
+    internal class MacroRecordStartCommand : GeneralCommandImpl {
+        public MacroRecordStartCommand()
+            : base("org.poderosa.macro.recordStart", MacroPlugin.Instance.Strings, "Command.MacroRecordStart", MacroPlugin.Instance.CommandManager.CommandCategories.Dialogs) {
+        }
+
+        public override CommandResult InternalExecute(ICommandTarget target, params IAdaptable[] args) {
+            IPoderosaMainWindow window = CommandTargetUtil.AsWindow(target);
+            Form owner = window.AsForm();
+
+            TerminalControl terminal = TerminalCommandTarget.AsTerminalControl(target);
+            if (terminal == null || !MacroPlugin.Instance.Recorder.Start(terminal)) {
+                GUtil.Warning(owner, MacroPlugin.Instance.Strings.GetString("Message.MacroRecorder.NoTerminal"));
+                return CommandResult.Ignored;
+            }
+
+            return CommandResult.Succeeded;
+        }
+
+        public override bool CanExecute(ICommandTarget target) {
+            return !MacroPlugin.Instance.Recorder.IsRecording;
+        }
+    }
+
+    internal class MacroRecordStopCommand : GeneralCommandImpl {
+        public MacroRecordStopCommand()
+            : base("org.poderosa.macro.recordStop", MacroPlugin.Instance.Strings, "Command.MacroRecordStop", MacroPlugin.Instance.CommandManager.CommandCategories.Dialogs) {
+        }
+
+        public override CommandResult InternalExecute(ICommandTarget target, params IAdaptable[] args) {
+            string script = MacroPlugin.Instance.Recorder.StopAndGetScript();
+            if (script == null)
+                return CommandResult.Ignored;
+
+            IPoderosaMainWindow window = CommandTargetUtil.AsWindow(target);
+            Form owner = window.AsForm();
+
+            SaveFileDialog dlg = new SaveFileDialog();
+            dlg.Title = MacroPlugin.Instance.Strings.GetString("Caption.MacroRecorder.SelectSaveFile");
+            dlg.Filter = "JScript.NET Files(*.js)|*.js";
+            dlg.DefaultExt = "js";
+            dlg.FileName = "recorded_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".js";
+            dlg.InitialDirectory = GetRecordedScriptDirectory();
+            if (dlg.ShowDialog(owner) != DialogResult.OK)
+                return CommandResult.Ignored;
+
+            try {
+                File.WriteAllText(dlg.FileName, script, Encoding.UTF8);
+            }
+            catch (Exception ex) {
+                GUtil.Warning(owner, ex.Message);
+                return CommandResult.Ignored;
+            }
+
+            MacroPlugin.Instance.MacroManager.AddRecentScript(dlg.FileName);
+            return CommandResult.Succeeded;
+        }
+
+        public override bool CanExecute(ICommandTarget target) {
+            return MacroPlugin.Instance.Recorder.IsRecording;
+        }
+
+        private static string GetRecordedScriptDirectory() {
+            string dir = MacroPlugin.Instance.PoderosaApplication.ProfileHomeDirectory + "Macro";
+            try {
+                if (!Directory.Exists(dir))
+                    Directory.CreateDirectory(dir);
+                return dir;
+            }
+            catch (Exception) {
+                return MacroPlugin.Instance.PoderosaApplication.ProfileHomeDirectory;
+            }
+        }
+    }
+
+    internal class MacroRecordCancelCommand : GeneralCommandImpl {
+        public MacroRecordCancelCommand()
+            : base("org.poderosa.macro.recordCancel", MacroPlugin.Instance.Strings, "Command.MacroRecordCancel", MacroPlugin.Instance.CommandManager.CommandCategories.Dialogs) {
+        }
+
+        public override CommandResult InternalExecute(ICommandTarget target, params IAdaptable[] args) {
+            MacroPlugin.Instance.Recorder.Cancel();
+            return CommandResult.Succeeded;
+        }
+
+        public override bool CanExecute(ICommandTarget target) {
+            return MacroPlugin.Instance.Recorder.IsRecording;
+        }
+    }
+
     internal class MacroMenuGroup : PoderosaMenuGroupImpl {
         public MacroMenuGroup()
-            : base(new MacroTopMenu()) {
+            : base(new IPoderosaMenu[] {
+                new PoderosaMenuItemImpl(MacroPlugin.Instance.MacroRunCommand, MacroPlugin.Instance.Strings, "Menu.MacroRun"),
+                new PoderosaMenuItemImpl(MacroPlugin.Instance.MacroCancelCommand, MacroPlugin.Instance.Strings, "Menu.MacroCancel"),
+            }, false) {
         }
+    }
 
-        private class MacroTopMenu : IPoderosaMenuFolder {
-            private IPoderosaMenuGroup[] _childGroups;
-            public MacroTopMenu() {
-                _childGroups = new IPoderosaMenuGroup[] {
-                    new PoderosaMenuGroupImpl(new PoderosaMenuItemImpl(MacroPlugin.Instance.MacroListCommand, MacroPlugin.Instance.Strings, "Menu.MacroList")),
-                    new MacroItemsMenuGroup()
-                };
-            }
-
-            public IPoderosaMenuGroup[] ChildGroups {
-                get {
-                    return _childGroups;
-                }
-            }
-
-            public string Text {
-                get {
-                    return MacroPlugin.Instance.Strings.GetString("Menu.Macro");
-                }
-            }
-
-            public bool IsEnabled(ICommandTarget target) {
-                return true;
-            }
-
-            public bool IsChecked(ICommandTarget target) {
-                return false;
-            }
-
-            public IAdaptable GetAdapter(Type adapter) {
-                return MacroPlugin.Instance.PoderosaWorld.AdapterManager.GetAdapter(this, adapter);
-            }
+    internal class MacroRecordMenuGroup : PoderosaMenuGroupImpl {
+        public MacroRecordMenuGroup()
+            : base(new IPoderosaMenu[] {
+                new PoderosaMenuItemImpl(MacroPlugin.Instance.MacroRecordStartCommand, MacroPlugin.Instance.Strings, "Menu.MacroRecordStart"),
+                new PoderosaMenuItemImpl(MacroPlugin.Instance.MacroRecordStopCommand, MacroPlugin.Instance.Strings, "Menu.MacroRecordStop"),
+                new PoderosaMenuItemImpl(MacroPlugin.Instance.MacroRecordCancelCommand, MacroPlugin.Instance.Strings, "Menu.MacroRecordCancel"),
+            }) {
         }
+    }
+
+    internal class MacroSettingsMenuGroup : PoderosaMenuGroupImpl {
+        public MacroSettingsMenuGroup()
+            : base(new PoderosaMenuItemImpl(MacroPlugin.Instance.MacroListCommand, MacroPlugin.Instance.Strings, "Menu.MacroList")) {
+        }
+    }
 
         //個々のマクロのアイテムを記述
-        private class MacroItemsMenuGroup : IPoderosaMenuGroup {
+    internal class MacroItemsMenuGroup : IPoderosaMenuGroup {
             public IPoderosaMenu[] ChildMenus {
                 get {
                     List<MacroExecMenu> t = new List<MacroExecMenu>();
@@ -260,11 +423,43 @@ namespace Poderosa.MacroInternal {
             }
         }
 
-        private class MacroExecCommand : IPoderosaCommand {
-            private MacroModule _module;
-            public MacroExecCommand(MacroModule module) {
-                _module = module;
+        //最近実行したスクリプト
+    internal class MacroRecentMenuGroup : IPoderosaMenuGroup {
+            public IPoderosaMenu[] ChildMenus {
+                get {
+                    List<IPoderosaMenu> t = new List<IPoderosaMenu>();
+                    int index = 0;
+                    foreach (string path in MacroPlugin.Instance.MacroManager.RecentScripts) {
+                        index++;
+                        MacroModule m = new MacroModule(0, path, Path.GetFileNameWithoutExtension(path));
+                        t.Add(new MacroExecMenu(new MacroExecCommand(m), index.ToString() + "  " + m.Title));
+                    }
+                    return t.ToArray();
+                }
             }
+
+            public bool IsVolatileContent {
+                get {
+                    return true;
+                }
+            }
+
+            public bool ShowSeparator {
+                get {
+                    return MacroPlugin.Instance.MacroManager.RecentScripts.Count > 0;
+                }
+            }
+
+            public IAdaptable GetAdapter(Type adapter) {
+                return MacroPlugin.Instance.PoderosaWorld.AdapterManager.GetAdapter(this, adapter);
+            }
+        }
+
+    internal class MacroExecCommand : IPoderosaCommand {
+        private MacroModule _module;
+        public MacroExecCommand(MacroModule module) {
+            _module = module;
+        }
 
             public MacroModule Module {
                 get {
@@ -289,10 +484,14 @@ namespace Poderosa.MacroInternal {
             }
         }
 
-        private class MacroExecMenu : PoderosaMenuItemImpl, IPoderosaMenuItemWithArgs {
+    internal class MacroExecMenu : PoderosaMenuItemImpl, IPoderosaMenuItemWithArgs {
             private MacroExecCommand _exec;
             public MacroExecMenu(MacroExecCommand command)
                 : base(command, command.Module.Title) {
+                _exec = command;
+            }
+            public MacroExecMenu(MacroExecCommand command, string text)
+                : base(command, text) {
                 _exec = command;
             }
 
@@ -306,6 +505,5 @@ namespace Poderosa.MacroInternal {
                 return _exec.CanExecute(target);
             }
         }
-    }
 
 }
