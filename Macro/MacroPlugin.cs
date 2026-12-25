@@ -245,6 +245,10 @@ namespace Poderosa.MacroInternal {
             dlg.ShowDialog(window.AsForm());
             return CommandResult.Succeeded;
         }
+
+        public override bool CanExecute(ICommandTarget target) {
+            return !MacroPlugin.Instance.MacroManager.MacroIsRunning;
+        }
     }
 
     internal class MacroRunCommand : GeneralCommandImpl {
@@ -263,6 +267,10 @@ namespace Poderosa.MacroInternal {
             MacroModule module = new MacroModule(0, path, Path.GetFileNameWithoutExtension(path));
             MacroPlugin.Instance.MacroManager.Execute(owner, module);
             return CommandResult.Succeeded;
+        }
+
+        public override bool CanExecute(ICommandTarget target) {
+            return !MacroPlugin.Instance.MacroManager.MacroIsRunning;
         }
     }
 
@@ -300,7 +308,7 @@ namespace Poderosa.MacroInternal {
         }
 
         public override bool CanExecute(ICommandTarget target) {
-            return !MacroPlugin.Instance.Recorder.IsRecording;
+            return !MacroPlugin.Instance.MacroManager.MacroIsRunning && !MacroPlugin.Instance.Recorder.IsRecording;
         }
     }
 
@@ -339,7 +347,7 @@ namespace Poderosa.MacroInternal {
         }
 
         public override bool CanExecute(ICommandTarget target) {
-            return MacroPlugin.Instance.Recorder.IsRecording;
+            return !MacroPlugin.Instance.MacroManager.MacroIsRunning && MacroPlugin.Instance.Recorder.IsRecording;
         }
 
         private static string GetRecordedScriptDirectory() {
@@ -366,7 +374,7 @@ namespace Poderosa.MacroInternal {
         }
 
         public override bool CanExecute(ICommandTarget target) {
-            return MacroPlugin.Instance.Recorder.IsRecording;
+            return !MacroPlugin.Instance.MacroManager.MacroIsRunning && MacroPlugin.Instance.Recorder.IsRecording;
         }
     }
 
@@ -476,7 +484,7 @@ namespace Poderosa.MacroInternal {
             }
 
             public bool CanExecute(ICommandTarget target) {
-                return true;
+                return !MacroPlugin.Instance.MacroManager.MacroIsRunning;
             }
 
             public IAdaptable GetAdapter(Type adapter) {
