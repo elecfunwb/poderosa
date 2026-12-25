@@ -185,7 +185,7 @@ namespace Poderosa.MacroInternal {
             while (_recentScripts.Count > MAX_RECENT_SCRIPTS)
                 _recentScripts.RemoveAt(_recentScripts.Count - 1);
 
-            SaveToPreference();
+            SaveRecentScripts();
         }
 
         public void RemoveRecentScript(string path) {
@@ -193,7 +193,50 @@ namespace Poderosa.MacroInternal {
                 if (String.Compare(_recentScripts[i], path, StringComparison.OrdinalIgnoreCase) == 0)
                     _recentScripts.RemoveAt(i);
             }
-            SaveToPreference();
+            SaveRecentScripts();
+        }
+
+        private static string GetRecentScriptFileName() {
+            return MacroPlugin.Instance.PoderosaApplication.ProfileHomeDirectory + "MacroRecent.txt";
+        }
+
+        private void LoadRecentScripts() {
+            _recentScripts.Clear();
+
+            //最近実行したスクリプトは専用ファイルに保存する（終了時の設定保存に依存しない）
+            try {
+                string fileName = GetRecentScriptFileName();
+                if (File.Exists(fileName)) {
+                    foreach (string line in File.ReadAllLines(fileName, Encoding.UTF8)) {
+                        string path = line.Trim();
+                        if (path.Length > 0 && !_recentScripts.Contains(path))
+                            _recentScripts.Add(path);
+                    }
+                    return;
+                }
+            }
+            catch (Exception ex) {
+                Debug.WriteLine("MacroManager.LoadRecentScripts: " + ex.Message);
+            }
+
+            //旧形式（設定ファイル内の recentScripts）からの移行
+            IPreferenceFolderArray ra = _rootPreference.FindChildFolderArray(_recentScriptDefinitionTemplate.Id);
+            if (ra != null) {
+                foreach (IPreferenceFolder f in ra.Folders) {
+                    string path = ra.ConvertItem(f, _recentScriptPathPreferenceTemplate).AsString().Value;
+                    if (!String.IsNullOrEmpty(path) && !_recentScripts.Contains(path))
+                        _recentScripts.Add(path);
+                }
+            }
+        }
+
+        private void SaveRecentScripts() {
+            try {
+                File.WriteAllLines(GetRecentScriptFileName(), _recentScripts.ToArray(), new UTF8Encoding(false));
+            }
+            catch (Exception ex) {
+                Debug.WriteLine("MacroManager.SaveRecentScripts: " + ex.Message);
+            }
         }
 
         /*
@@ -308,15 +351,7 @@ namespace Poderosa.MacroInternal {
                 }
             }
 
-            _recentScripts.Clear();
-            IPreferenceFolderArray ra = _rootPreference.FindChildFolderArray(_recentScriptDefinitionTemplate.Id);
-            if (ra != null) {
-                foreach (IPreferenceFolder f in ra.Folders) {
-                    string path = ra.ConvertItem(f, _recentScriptPathPreferenceTemplate).AsString().Value;
-                    if (!String.IsNullOrEmpty(path) && !_recentScripts.Contains(path))
-                        _recentScripts.Add(path);
-                }
-            }
+            LoadRecentScripts();
 
             _touchedPreference = true;
         }
@@ -332,13 +367,6 @@ namespace Poderosa.MacroInternal {
                 ma.ConvertItem(f, _titlePreferenceTemplate).AsString().Value = m.Title;
                 ma.ConvertItem(f, _additionalAssembliesPreferenceTemplate).AsString().Value = m.FormatAdditionalAssemblies();
                 ma.ConvertItem(f, _tracePreferenceTemplate).AsBool().Value = m.DebugMode;
-            }
-
-            IPreferenceFolderArray ra = _rootPreference.FindChildFolderArray(_recentScriptDefinitionTemplate.Id);
-            ra.Clear();
-            foreach (string path in _recentScripts) {
-                IPreferenceFolder f = ra.CreateNewFolder();
-                ra.ConvertItem(f, _recentScriptPathPreferenceTemplate).AsString().Value = path;
             }
         }
 
